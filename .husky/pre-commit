@@ -1,0 +1,6 @@
+#!/usr/bin/env sh
+# Run lint-staged on staged files
+bunx lint-staged
+
+# Run full lint and format check
+bun run check
