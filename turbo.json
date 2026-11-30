@@ -1,0 +1,39 @@
+{
+	"$schema": "https://turbo.build/schema.json",
+	"tasks": {
+		"generate": {
+			"outputs": ["src/generated/**"]
+		},
+		"build": {
+			"dependsOn": ["^build", "generate"],
+			"outputs": [".next/**", "!.next/cache/**", "dist/**", "storybook-static/**"],
+			"passThroughEnv": ["SKIP_ENV_VALIDATION"]
+		},
+		"dev": {
+			"dependsOn": ["^build"],
+			"cache": false,
+			"persistent": true
+		},
+		"start": {
+			"dependsOn": ["^build"],
+			"cache": false,
+			"persistent": true
+		},
+		"typecheck": {
+			"dependsOn": ["^build"],
+			"outputs": ["tsconfig.tsbuildinfo"],
+			"passThroughEnv": ["SKIP_ENV_VALIDATION"]
+		},
+		"check": {
+			"outputs": []
+		},
+		"test": {
+			"dependsOn": ["^build"],
+			"outputs": []
+		},
+		"test:coverage": {
+			"dependsOn": ["^build"],
+			"outputs": []
+		}
+	}
+}
