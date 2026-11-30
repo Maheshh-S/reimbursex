@@ -1,0 +1,16 @@
+{
+	"CORSRules": [
+		{
+			"AllowedOrigins": [
+				"https://app.maheshs.site",
+				"https://staging.maheshs.site",
+				"https://new.staging.maheshs.site",
+				"http://localhost:3000"
+			],
+			"AllowedMethods": ["GET", "PUT", "POST", "HEAD"],
+			"AllowedHeaders": ["*"],
+			"ExposeHeaders": ["ETag"],
+			"MaxAgeSeconds": 3000
+		}
+	]
+}
