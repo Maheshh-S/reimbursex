@@ -1,0 +1,45 @@
+{
+	"name": "@reimbursex/db",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"files": [
+		"dist"
+	],
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./enums": {
+			"types": "./dist/generated/prisma/enums.d.ts",
+			"default": "./dist/generated/prisma/enums.js"
+		}
+	},
+	"scripts": {
+		"build": "prisma generate && tsc --build",
+		"clean": "rm -rf dist tsconfig.tsbuildinfo",
+		"generate": "prisma generate",
+		"db:migrate": "prisma migrate deploy --config prisma.config.ts",
+		"db:push": "prisma db push --config prisma.config.ts",
+		"db:studio": "prisma studio --config prisma.config.ts",
+		"postinstall": "prisma generate",
+		"typecheck": "tsc --noEmit",
+		"check": "biome check .",
+		"test": "vitest run",
+		"test:coverage": "vitest run --coverage"
+	},
+	"dependencies": {
+		"@prisma/client": "^7.2.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.2.5",
+		"@types/node": "^26.0.0",
+		"@vitest/coverage-v8": "^3.0.4",
+		"@reimbursex/typescript-config": "workspace:*",
+		"dotenv": "^17.2.3",
+		"prisma": "^7.2.0",
+		"typescript": "^5.8.2",
+		"vitest": "^3.0.4"
+	}
+}
