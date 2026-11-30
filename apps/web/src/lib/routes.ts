@@ -27,6 +27,7 @@ export const ROUTES = {
 	USER_REPORTS_LIST: () => "/reports",
 	USER_REPORT_DETAILS: (reportId: string) => `/reports/${reportId}`,
 	USER_DASHBOARD: () => "/",
+	MCP: () => "/mcp",
 
 	AUTH: () => "/auth",
 	// Encoded, because an address is not path-safe: a `+` in a query string

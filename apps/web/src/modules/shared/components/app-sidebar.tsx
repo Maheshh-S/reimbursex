@@ -18,6 +18,7 @@ import {
 	HomeIcon,
 	ListIcon,
 	SettingsIcon,
+	SparklesIcon,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -43,6 +44,14 @@ const sidebarItems = [
 		icon: FileIcon,
 		active: (pathname: string) => {
 			return pathname.startsWith(ROUTES.USER_REPORTS_LIST());
+		},
+	},
+	{
+		label: "Connect AI (MCP)",
+		href: ROUTES.MCP(),
+		icon: SparklesIcon,
+		active: (pathname: string) => {
+			return pathname.startsWith(ROUTES.MCP());
 		},
 	},
 	{
