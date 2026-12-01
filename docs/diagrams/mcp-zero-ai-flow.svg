@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 380" width="1100" height="380" style="background:#ffffff;font-family:'Segoe Print','Comic Sans MS','Chalkboard SE',sans-serif;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+
+  <text x="550" y="42" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">Zero AI Inside — Streamable HTTP MCP Flow</text>
+  <text x="550" y="66" text-anchor="middle" font-size="13" fill="#64748b" font-family="system-ui,sans-serif">Customer brings their own Claude / Cursor / ChatGPT • ReimburseX pays ₹0 in AI inference</text>
+
+  <!-- Step 1 -->
+  <rect x="35" y="115" width="225" height="195" rx="14" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>
+  <text x="147" y="148" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">1. User Prompts AI</text>
+  <text x="147" y="180" text-anchor="middle" font-size="12" fill="#1e293b" font-family="system-ui,sans-serif">"I spent ₹2,450 on snacks</text>
+  <text x="147" y="198" text-anchor="middle" font-size="12" fill="#1e293b" font-family="system-ui,sans-serif">&amp; handouts for our VVIET</text>
+  <text x="147" y="216" text-anchor="middle" font-size="12" fill="#1e293b" font-family="system-ui,sans-serif">x Volopay workshop."</text>
+  <rect x="55" y="245" width="185" height="44" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.4"/>
+  <text x="147" y="272" text-anchor="middle" font-size="11" fill="#1d4ed8" font-family="system-ui,sans-serif">Plain English or Receipt Photo</text>
+
+  <!-- Step 2 -->
+  <rect x="305" y="115" width="225" height="195" rx="14" fill="#f3e8ff" stroke="#6d28d9" stroke-width="2.2"/>
+  <text x="417" y="148" text-anchor="middle" font-size="15" font-weight="700" fill="#5b21b6">2. Claude / AI Thinks</text>
+  <text x="417" y="180" text-anchor="middle" font-size="12" fill="#3b0764" font-family="system-ui,sans-serif">Extracts ₹ amount, vendor,</text>
+  <text x="417" y="198" text-anchor="middle" font-size="12" fill="#3b0764" font-family="system-ui,sans-serif">date, &amp; matches club</text>
+  <text x="417" y="216" text-anchor="middle" font-size="12" fill="#3b0764" font-family="system-ui,sans-serif">Cost Center policy.</text>
+  <rect x="325" y="245" width="185" height="44" rx="8" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.4"/>
+  <text x="417" y="272" text-anchor="middle" font-size="11" font-weight="700" fill="#6d28d9" font-family="system-ui,sans-serif">Uses User's Plan (₹0 Server Cost)</text>
+
+  <!-- Step 3 -->
+  <rect x="575" y="115" width="235" height="195" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/>
+  <text x="692" y="148" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">3. /api/mcp (9 Tools)</text>
+  <text x="692" y="178" text-anchor="middle" font-size="11" fill="#166534" font-family="monospace">list_cost_centers()</text>
+  <text x="692" y="198" text-anchor="middle" font-size="11" fill="#166534" font-family="monospace">list_bank_accounts()</text>
+  <text x="692" y="218" text-anchor="middle" font-size="11" fill="#166534" font-family="monospace">create_expense_report()</text>
+  <text x="692" y="238" text-anchor="middle" font-size="11" fill="#166534" font-family="monospace">submit_expense_report()</text>
+  <rect x="595" y="254" width="195" height="36" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.4"/>
+  <text x="692" y="276" text-anchor="middle" font-size="11" fill="#15803d" font-family="monospace">HMAC Bearer / ?token=demo</text>
+
+  <!-- Step 4 -->
+  <rect x="855" y="115" width="210" height="195" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.2"/>
+  <text x="960" y="148" text-anchor="middle" font-size="15" font-weight="700" fill="#78350f">4. Live in ReimburseX</text>
+  <text x="960" y="180" text-anchor="middle" font-size="12" fill="#451a03" font-family="system-ui,sans-serif">Lands in Neon Postgres</text>
+  <text x="960" y="200" text-anchor="middle" font-size="12" fill="#451a03" font-family="system-ui,sans-serif">Chairman / Treasurer</text>
+  <text x="960" y="220" text-anchor="middle" font-size="12" fill="#451a03" font-family="system-ui,sans-serif">reviews &amp; approves</text>
+  <rect x="875" y="245" width="170" height="44" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.4"/>
+  <text x="960" y="272" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309" font-family="system-ui,sans-serif">Instant UPI QR Payout (₹)</text>
+
+  <!-- Arrows -->
+  <path d="M 260 212 L 301 212" fill="none" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <path d="M 530 212 L 571 212" fill="none" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <path d="M 810 212 L 851 212" fill="none" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arrow)"/>
+
+  <text x="550" y="352" text-anchor="middle" font-size="12" fill="#475569" font-family="system-ui,sans-serif">Full audit trail, encrypted UPI/IFSC snapshots, and PDF exports handled deterministically by ReimburseX.</text>
+</svg>

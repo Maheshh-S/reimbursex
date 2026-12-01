@@ -76,8 +76,15 @@ skills-lock.json
 
 # Reference docs, changelogs & changesets (local only, never pushed)
 .changeset/
-docs/
+docs/*
+!docs/diagrams/
+!docs/architecture.md
+!docs/mcp-guide.md
+!docs/decisions.md
+!docs/timeline.md
+!docs/future-plans.md
 CHANGELOG.md
 **/CHANGELOG.md
 
 graphify-out/
+.kilo

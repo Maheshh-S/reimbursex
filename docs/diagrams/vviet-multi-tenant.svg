@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" width="1100" height="500" style="background:#ffffff;font-family:'Segoe Print','Comic Sans MS','Chalkboard SE',sans-serif;">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 2 L 9 5 L 1 8 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+
+  <text x="550" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#0f172a">VVIET Multi-Club RBAC &amp; Cost Center Hierarchy</text>
+  <text x="550" y="64" text-anchor="middle" font-size="13" fill="#64748b" font-family="system-ui,sans-serif">Two college-wide administrators oversee three isolated club workspaces, groups, and student cohorts</text>
+
+  <!-- College Admins Top Box -->
+  <rect x="290" y="88" width="520" height="82" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2.2"/>
+  <text x="550" y="118" text-anchor="middle" font-size="16" font-weight="700" fill="#78350f">College Administrators (All 3 Clubs)</text>
+  <text x="550" y="142" text-anchor="middle" font-size="12" fill="#92400e" font-family="system-ui,sans-serif">Chairman (Owner): demo@maheshs.site  •  Treasurer (Admin): treasurer@vviet.edu.in</text>
+
+  <!-- Club 1: Vistara -->
+  <rect x="45" y="220" width="315" height="240" rx="16" fill="#fce7f3" stroke="#be185d" stroke-width="2.2"/>
+  <text x="202" y="252" text-anchor="middle" font-size="16" font-weight="700" fill="#831843">Vistara — College Fest</text>
+  <text x="202" y="274" text-anchor="middle" font-size="11" fill="#9d174d" font-family="monospace">vistara-vviet • 11 Members</text>
+  <rect x="65" y="292" width="275" height="62" rx="10" fill="#ffffff" stroke="#f472b6" stroke-width="1.5"/>
+  <text x="202" y="314" text-anchor="middle" font-size="12" font-weight="700" fill="#831843">Groups &amp; Cost Centers</text>
+  <text x="202" y="334" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,sans-serif">Stage &amp; Production: VST-STG, VST-DEC</text>
+  <text x="202" y="348" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,sans-serif">Logistics &amp; Hosp: VST-LOG, VST-HOS</text>
+  <rect x="65" y="368" width="275" height="72" rx="10" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="1.5"/>
+  <text x="202" y="392" text-anchor="middle" font-size="12" font-weight="700" fill="#9d174d">9 Student Coordinators</text>
+  <text x="202" y="412" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,sans-serif">6 Reports • 6 S3 GST/Petrol Bills</text>
+  <text x="202" y="428" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,sans-serif">ProSound, Flex Print, IndianOil, HPCL</text>
+
+  <!-- Club 2: Gravviety -->
+  <rect x="392" y="220" width="315" height="240" rx="16" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2.2"/>
+  <text x="550" y="252" text-anchor="middle" font-size="16" font-weight="700" fill="#581c87">Gravviety — Cultural Club</text>
+  <text x="550" y="274" text-anchor="middle" font-size="11" fill="#6b21a8" font-family="monospace">gravviety-vviet • 8 Members</text>
+  <rect x="412" y="292" width="275" height="62" rx="10" fill="#ffffff" stroke="#c084fc" stroke-width="1.5"/>
+  <text x="550" y="314" text-anchor="middle" font-size="12" font-weight="700" fill="#581c87">Groups &amp; Cost Centers</text>
+  <text x="550" y="334" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,sans-serif">Cultural Events: GRV-MUS, GRV-DAN</text>
+  <text x="550" y="348" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,sans-serif">Guest Relations: GRV-GST, GRV-REF</text>
+  <rect x="412" y="368" width="275" height="72" rx="10" fill="#faf5ff" stroke="#d8b4fe" stroke-width="1.5"/>
+  <text x="550" y="392" text-anchor="middle" font-size="12" font-weight="700" fill="#6b21a8">6 Student Coordinators</text>
+  <text x="550" y="412" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,sans-serif">5 Reports • 5 S3 GST/Hotel/Dining Bills</text>
+  <text x="550" y="428" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,sans-serif">Rio Meridian, Plan B, Stage Monitors</text>
+
+  <!-- Club 3: GDGoC VVIET -->
+  <rect x="740" y="220" width="315" height="240" rx="16" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2.2"/>
+  <text x="897" y="252" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">GDGoC VVIET</text>
+  <text x="897" y="274" text-anchor="middle" font-size="11" fill="#1e40af" font-family="monospace">gdgoc-vviet • 9 Members</text>
+  <rect x="760" y="292" width="275" height="62" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="897" y="314" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">Groups &amp; Cost Centers</text>
+  <text x="897" y="334" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,sans-serif">Hackathons &amp; Jams: GDG-HCK, GDG-WS</text>
+  <text x="897" y="348" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,sans-serif">Community &amp; Swag: GDG-SWG, GDG-SPK</text>
+  <rect x="760" y="368" width="275" height="72" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="897" y="392" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">7 Student Coordinators</text>
+  <text x="897" y="412" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,sans-serif">6 Reports • 6 S3 Swag/Fuel/Snack Bills</text>
+  <text x="897" y="428" text-anchor="middle" font-size="11" fill="#475569" font-family="system-ui,sans-serif">DevPrint Swag, Mysuru Bakery, GDE Stay</text>
+
+  <!-- Arrows from Admins to 3 Clubs -->
+  <path d="M 380 170 Q 260 190 210 216" fill="none" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <path d="M 550 170 L 550 216" fill="none" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arrow)"/>
+  <path d="M 720 170 Q 840 190 890 216" fill="none" stroke="#1e293b" stroke-width="2.2" marker-end="url(#arrow)"/>
+</svg>
