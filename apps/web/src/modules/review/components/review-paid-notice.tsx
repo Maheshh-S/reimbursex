@@ -32,7 +32,7 @@ function ReviewPaidNotice({
 	}
 
 	const date = review.report.paidAt
-		? ` am ${formatDate(review.report.paidAt, "dd.MM.yyyy 'um' HH:mm")}`
+		? `${formatDate(review.report.paidAt, "dd MMM yyyy 'at' hh:mm a")}`
 		: "";
 
 	return (

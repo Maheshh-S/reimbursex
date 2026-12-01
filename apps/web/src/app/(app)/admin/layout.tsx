@@ -1,14 +1,11 @@
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { ROUTES } from "@/lib/consts";
 import { isOrganizationAdminRole } from "@/lib/organization";
-import { auth } from "@/server/better-auth";
+import { getCurrentSession } from "@/server/better-auth/session";
 import { db } from "@/server/db";
 
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
-	const session = await auth.api.getSession({
-		headers: await headers(),
-	});
+	const session = await getCurrentSession();
 
 	// When the user is not logged in, redirect to the login page
 	if (!session) {

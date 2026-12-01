@@ -6,8 +6,9 @@ import {
 	SheetTrigger,
 	SidebarTrigger,
 } from "@reimbursex/ui";
-import { CirclePlusIcon, LifeBuoyIcon, SettingsIcon } from "lucide-react";
+import { CirclePlusIcon, SettingsIcon } from "lucide-react";
 import Link from "next/link";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { CreateReport } from "@/modules/report";
@@ -26,9 +27,7 @@ function AppNavbar({ className, ...props }: React.ComponentProps<"nav">) {
 					<AppCommandTrigger className={"hidden sm:flex"} />
 				</AppCommandProvider>
 				<div className="ml-auto flex flex-nowrap items-center justify-center gap-1">
-					<Button className={"rounded-full"} size={"icon-lg"} variant={"ghost"}>
-						<LifeBuoyIcon />
-					</Button>
+					<ThemeToggle className={"rounded-full"} />
 					<Link
 						className={buttonVariants({
 							size: "icon-lg",

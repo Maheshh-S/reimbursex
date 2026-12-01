@@ -251,11 +251,11 @@
 				"emptyDescription": "The user has not uploaded any documents.",
 				"downloadAllLoading": "Preparing downloads…",
 				"downloadAllSuccess": "Downloads started",
-				"downloadAllError": "Downloads fehlgeschlagen",
+				"downloadAllError": "Downloads failed",
 				"downloadAction": "Download",
 				"downloadLoading": "Preparing download…",
 				"downloadSuccess": "Download started",
-				"downloadError": "Download fehlgeschlagen"
+				"downloadError": "Download failed"
 			},
 			"details": {
 				"loadErrorTitle": "Details could not be loaded",
@@ -271,7 +271,7 @@
 			},
 			"reasoning": {
 				"title": "Reason",
-				"loadErrorTitle": "Fehler beim Laden des Reports",
+				"loadErrorTitle": "Error loading report",
 				"unknownError": "An unknown error occurred",
 				"emptyTitle": "No reason provided",
 				"emptyDescription": "The user provided no explanation for this report.",
@@ -353,7 +353,7 @@
 				},
 				"toasts": {
 					"unexpectedError": "An unexpected error occurred",
-					"uploadFailedTitle": "Upload fehlgeschlagen",
+					"uploadFailedTitle": "Upload failed",
 					"uploadCleanupFailedDescription": "Partially uploaded files could not be cleaned up",
 					"uploadPartialFailureDescription": "Not all files could be uploaded",
 					"downloadPreparing": "Preparing download…",
@@ -467,12 +467,12 @@
 					"resubmittedWord": "again",
 					"submittedSuffix": "submitted",
 					"revisionRequestedPrefix": "Revision requested by",
-					"acceptedPrefix": "Report was submitted by",
-					"acceptedSuffix": "als akzeptiert markiert",
-					"paidPrefix": "Report was submitted by",
-					"paidSuffix": "als ausgezahlt markiert",
-					"rejectedPrefix": "Report was submitted by",
-					"rejectedSuffix": "rejected",
+					"acceptedPrefix": "Report was marked as accepted by",
+					"acceptedSuffix": "",
+					"paidPrefix": "Report was marked as paid by",
+					"paidSuffix": "",
+					"rejectedPrefix": "Report was rejected by",
+					"rejectedSuffix": "",
 					"commented": "commented",
 					"expenseAddedPrefix": "added an expense of type",
 					"expenseAddedSuffix": "added",
@@ -610,7 +610,7 @@
 						"addErrorTitle": "Error adding attachments",
 						"deleteSuccess": "Attachment deleted successfully",
 						"deleteErrorTitle": "Error deleting attachment",
-						"downloadFailed": "Download fehlgeschlagen"
+						"downloadFailed": "Download failed"
 					}
 				}
 			}
@@ -796,7 +796,7 @@
 					"savedToast": "Reviewer email saved",
 					"invalid": "Invalid email address"
 				},
-				"saveErrorTitle": "Fehler beim Speichern",
+				"saveErrorTitle": "Error saving",
 				"saveErrorFallback": "An unexpected error occurred"
 			},
 			"allowances": {
@@ -1027,7 +1027,7 @@
 					"avatarAriaLabel": "Avatar",
 					"avatarDescription": "Your avatar is managed by your provider and cannot be changed here.",
 					"savedToast": "Name saved",
-					"saveErrorTitle": "Fehler beim Speichern",
+					"saveErrorTitle": "Error saving",
 					"saveErrorFallback": "An unexpected error occurred"
 				},
 				"notifications": {
@@ -1350,7 +1350,7 @@
 					"createSuccess": "Receipt expense created successfully",
 					"createError": "Error creating receipt expense",
 					"attachmentsLabel": "Attachments",
-					"uploadFailedTitle": "Upload fehlgeschlagen",
+					"uploadFailedTitle": "Upload failed",
 					"uploadFailedCleanupDescription": "Partially uploaded files could not be cleaned up",
 					"uploadFailedDescription": "Not all files could be uploaded"
 				}
