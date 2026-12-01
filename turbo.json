@@ -1,5 +1,24 @@
 {
 	"$schema": "https://turbo.build/schema.json",
+	"globalPassThroughEnv": [
+		"SKIP_ENV_VALIDATION",
+		"DATABASE_URL",
+		"BETTER_AUTH_URL",
+		"API_URL",
+		"BETTER_AUTH_SECRET",
+		"INTERNAL_API_SECRET",
+		"SECRET_ENCRYPTION_KEY",
+		"STORAGE_HOST",
+		"STORAGE_REGION",
+		"STORAGE_BUCKET",
+		"STORAGE_ACCESS_KEY_ID",
+		"STORAGE_ACCESS_KEY",
+		"STORAGE_SECURE",
+		"STORAGE_FORCE_PATH_STYLE",
+		"RESEND_API_KEY",
+		"EMAIL_FROM",
+		"NODE_ENV"
+	],
 	"tasks": {
 		"generate": {
 			"outputs": ["src/generated/**"]
