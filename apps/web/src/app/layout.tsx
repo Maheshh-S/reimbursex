@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
+import { FloatingPitchWidget } from "@/components/floating-pitch-widget";
 import { Providers } from "@/components/providers";
 import { Toaster } from "@/components/ui/sonner";
 import { PublicEnvScript } from "@/lib/runtime-env/public-env-script";
@@ -65,6 +66,7 @@ export default async function RootLayout({
 							<ReactQueryDevtools />
 						</TRPCReactProvider>
 						<Toaster />
+						<FloatingPitchWidget />
 					</Providers>
 				</NextIntlClientProvider>
 			</body>
