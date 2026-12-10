@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { env } from "@/env";
 import { db } from "@/server/db";
 
 const DEMO_EMAIL = "demo@maheshs.site";
@@ -91,6 +92,7 @@ export async function resolveMcpAuth(
 	if (!token) return null;
 
 	if (token === "demo") {
+		if (!env.DEMO_MODE) return null;
 		const user = await db.user.findUnique({
 			where: { email: DEMO_EMAIL },
 			select: {

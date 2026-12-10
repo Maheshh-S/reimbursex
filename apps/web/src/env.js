@@ -247,6 +247,7 @@ export const env = createEnv({
 		UPSTASH_REDIS_REST_TOKEN: z.string().min(1).optional(),
 		RAZORPAY_KEY_ID: z.string().min(1).optional(),
 		RAZORPAY_KEY_SECRET: z.string().min(1).optional(),
+		DEMO_MODE: z.stringbool().default(false),
 
 		// =================================================================
 		// Local Development Tuning
@@ -315,6 +316,7 @@ export const env = createEnv({
 		UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,
 		RAZORPAY_KEY_ID: process.env.RAZORPAY_KEY_ID,
 		RAZORPAY_KEY_SECRET: process.env.RAZORPAY_KEY_SECRET,
+		DEMO_MODE: process.env.DEMO_MODE,
 
 		// Local development tuning
 		TURBOPACK_MEMORY_LIMIT_MB: process.env.TURBOPACK_MEMORY_LIMIT_MB,

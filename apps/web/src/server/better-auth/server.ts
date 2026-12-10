@@ -63,6 +63,12 @@ export const auth = betterAuth({
 		enabled: true,
 		requireEmailVerification: false,
 	},
+	session: {
+		cookieCache: {
+			enabled: true,
+			maxAge: 5 * 60,
+		},
+	},
 
 	/**
 	 * An address is verified by ReimburseX or not at all (ADR-0008).

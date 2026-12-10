@@ -9,6 +9,7 @@ import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { z } from "zod";
 import { ROUTES } from "@/lib/routes";
+import { getPublicRuntimeEnv } from "@/lib/runtime-env/public";
 import { cn } from "@/lib/utils";
 import { authClient } from "@/server/better-auth/client";
 
@@ -108,8 +109,8 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 	const emailPasswordForm = useForm({
 		defaultValues: {
 			name: "",
-			email: DEMO_EMAIL,
-			password: DEMO_PASSWORD,
+			email: "",
+			password: "",
 		},
 		validators: { onSubmit: emailPasswordSchema },
 		onSubmit: async ({ value }) => {
@@ -148,24 +149,50 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 		},
 	});
 
+	const [demoMode, setDemoMode] = useState(false);
+
+	useEffect(() => {
+		const isDemo = getPublicRuntimeEnv().demoMode;
+		setDemoMode(isDemo);
+		if (isDemo) {
+			emailPasswordForm.setFieldValue("email", DEMO_EMAIL);
+			emailPasswordForm.setFieldValue("password", DEMO_PASSWORD);
+		}
+	}, [emailPasswordForm]);
+
 	const switchMode = (mode: "signin" | "signup") => {
 		setAuthMode(mode);
 		if (mode === "signup") {
 			emailPasswordForm.setFieldValue("email", "");
 			emailPasswordForm.setFieldValue("password", "");
-		} else {
+		} else if (demoMode) {
 			emailPasswordForm.setFieldValue("email", DEMO_EMAIL);
 			emailPasswordForm.setFieldValue("password", DEMO_PASSWORD);
+		} else {
+			emailPasswordForm.setFieldValue("email", "");
+			emailPasswordForm.setFieldValue("password", "");
 		}
 	};
 
 	return (
 		<div className={cn("flex flex-col gap-5", className)} {...props}>
 			{/* ── Demo & Email/Password Box ───────────────────────────── */}
-			<div className="rounded-xl border border-amber-300/90 bg-amber-50/70 p-4 shadow-xs dark:border-amber-700/80 dark:bg-amber-950/30">
-				<DemoCountdownBadge />
+			<div
+				className={cn(
+					"rounded-xl border p-4 shadow-xs",
+					demoMode
+						? "border-amber-300/90 bg-amber-50/70 dark:border-amber-700/80 dark:bg-amber-950/30"
+						: "border-border bg-card",
+				)}
+			>
+				{demoMode ? <DemoCountdownBadge /> : null}
 
-				<div className="mb-3 grid grid-cols-2 gap-1 rounded-lg bg-amber-100/70 p-1 dark:bg-amber-900/30">
+				<div
+					className={cn(
+						"mb-3 grid grid-cols-2 gap-1 rounded-lg p-1",
+						demoMode ? "bg-amber-100/70 dark:bg-amber-900/30" : "bg-muted",
+					)}
+				>
 					<button
 						className={cn(
 							"rounded-md py-1.5 font-semibold text-xs transition-colors",
@@ -176,7 +203,7 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 						onClick={() => switchMode("signin")}
 						type="button"
 					>
-						Sign In (Demo)
+						{demoMode ? "Sign In (Demo)" : "Sign In"}
 					</button>
 					<button
 						className={cn(
@@ -273,13 +300,15 @@ export function AuthForm({ className, ...props }: React.ComponentProps<"div">) {
 										: "Signing in…"
 									: authMode === "signup"
 										? "Sign Up with Email"
-										: "Sign In with Demo / Password"}
+										: demoMode
+											? "Sign In with Demo / Password"
+											: "Sign In with Password"}
 							</Button>
 						)}
 					</emailPasswordForm.Subscribe>
 				</form>
 
-				{authMode === "signin" && (
+				{demoMode && authMode === "signin" && (
 					<p className="mt-2.5 text-center text-amber-800 text-xs dark:text-amber-300">
 						Demo Email: <strong className="select-all">{DEMO_EMAIL}</strong> ·
 						Password: <strong className="select-all">{DEMO_PASSWORD}</strong>

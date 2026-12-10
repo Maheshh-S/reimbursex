@@ -16,10 +16,11 @@ import { useQueries, useSuspenseQuery } from "@tanstack/react-query";
 import { TriangleAlertIcon } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import { toast } from "sonner";
 import { StatusIcons } from "@/lib/icons";
+import { getPublicRuntimeEnv } from "@/lib/runtime-env/public";
 import { cn } from "@/lib/utils";
 import { api } from "@/trpc/react";
 import { generateEPCCode } from "../lib/epc-code";
@@ -143,21 +144,41 @@ function ReviewPay({
 						{tHeader("markPaidAction")}
 						<StatusIcons.PAID />
 					</Button>
-					<Button
+					<DemoRazorpayButton
 						disabled={isUpdatingStatus || isSimulatingRazorpay || !reportQuery.data}
-						onClick={() => simulateRazorpay({ id: reportId })}
-						variant="outline"
-					>
-						{isSimulatingRazorpay
-							? "Processing Razorpay..."
-							: "Pay via Razorpay (Test Mode)"}
-					</Button>
+						isSimulating={isSimulatingRazorpay}
+						onPay={() => simulateRazorpay({ id: reportId })}
+					/>
 					<p className="text-muted-foreground text-xs">
 						{tHeader("markPaidWarning")}
 					</p>
 				</DialogFooter>
 			</DialogContent>
 		</Dialog>
+	);
+}
+
+function DemoRazorpayButton({
+	disabled,
+	isSimulating,
+	onPay,
+}: {
+	disabled: boolean;
+	isSimulating: boolean;
+	onPay: () => void;
+}) {
+	const [enabled, setEnabled] = useState(false);
+
+	useEffect(() => {
+		setEnabled(getPublicRuntimeEnv().demoMode);
+	}, []);
+
+	if (!enabled) return null;
+
+	return (
+		<Button disabled={disabled} onClick={onPay} variant="outline">
+			{isSimulating ? "Processing Razorpay..." : "Pay via Razorpay (Test Mode)"}
+		</Button>
 	);
 }
 

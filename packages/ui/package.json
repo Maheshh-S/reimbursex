@@ -12,7 +12,8 @@
 	},
 	"scripts": {
 		"dev": "storybook dev -p 6006 --no-open",
-		"build": "storybook build",
+		"build": "echo 'ui transpiled from source'",
+		"storybook:build": "storybook build",
 		"clean": "rm -rf storybook-static tsconfig.tsbuildinfo",
 		"typecheck": "tsc --noEmit",
 		"check": "biome check .",

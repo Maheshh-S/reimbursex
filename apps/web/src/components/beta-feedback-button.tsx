@@ -13,14 +13,22 @@ import {
 } from "@reimbursex/ui";
 import { MessageSquarePlusIcon } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { getPublicRuntimeEnv } from "@/lib/runtime-env/public";
 
 export function BetaFeedbackButton() {
 	const pathname = usePathname();
+	const [enabled, setEnabled] = useState(false);
 	const [open, setOpen] = useState(false);
 	const [message, setMessage] = useState("");
 	const [sending, setSending] = useState(false);
+
+	useEffect(() => {
+		setEnabled(getPublicRuntimeEnv().demoMode);
+	}, []);
+
+	if (!enabled) return null;
 
 	async function handleSubmit(e: React.FormEvent) {
 		e.preventDefault();

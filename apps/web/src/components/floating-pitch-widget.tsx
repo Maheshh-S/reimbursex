@@ -3,6 +3,7 @@
 import { Button, Dialog, DialogContent, DialogTitle } from "@reimbursex/ui";
 import { PlayIcon, XIcon } from "lucide-react";
 import { useEffect, useState } from "react";
+import { getPublicRuntimeEnv } from "@/lib/runtime-env/public";
 
 const DRIVE_VIEW_URL =
 	"https://drive.google.com/file/d/19rLxze4qbM_v54W3-2w7iES14Dp6BFGp/view?usp=sharing";
@@ -52,17 +53,24 @@ function GoogleDriveLogo({ className }: { className?: string }) {
 }
 
 export function FloatingPitchWidget() {
+	const [enabled, setEnabled] = useState(false);
 	const [open, setOpen] = useState(false);
 	const [minimized, setMinimized] = useState(false);
 	const [captionIndex, setCaptionIndex] = useState(0);
 
 	useEffect(() => {
-		if (minimized || open) return;
+		setEnabled(getPublicRuntimeEnv().demoMode);
+	}, []);
+
+	useEffect(() => {
+		if (!enabled || minimized || open) return;
 		const id = setInterval(() => {
 			setCaptionIndex((prev) => (prev + 1) % CAPTIONS.length);
 		}, 4500);
 		return () => clearInterval(id);
-	}, [minimized, open]);
+	}, [enabled, minimized, open]);
+
+	if (!enabled) return null;
 
 	return (
 		<>

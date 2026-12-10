@@ -36,11 +36,17 @@ const config = {
 			},
 		],
 	},
-	...(turbopackMemoryLimitMb !== undefined && {
-		experimental: {
+	experimental: {
+		optimizePackageImports: [
+			"lucide-react",
+			"@reimbursex/ui",
+			"date-fns",
+			"recharts",
+		],
+		...(turbopackMemoryLimitMb !== undefined && {
 			turbopackMemoryLimit: turbopackMemoryLimitMb * 1024 * 1024,
-		},
-	}),
+		}),
+	},
 };
 
 export default withNextIntl(config);

@@ -8,5 +8,6 @@ export function getPublicRuntimeEnvFromServer(): PublicRuntimeEnv {
 	return {
 		appsignalFrontendKey: env.APPSIGNAL_FRONTEND_KEY,
 		appsignalRevision: env.APP_REVISION,
+		demoMode: env.DEMO_MODE,
 	};
 }

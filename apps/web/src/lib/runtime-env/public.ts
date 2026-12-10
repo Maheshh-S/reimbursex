@@ -12,6 +12,7 @@ import { z } from "zod";
 const publicRuntimeEnvSchema = z.object({
 	appsignalFrontendKey: z.string().min(1).optional(),
 	appsignalRevision: z.string().min(1).optional(),
+	demoMode: z.boolean().default(false),
 });
 
 export type PublicRuntimeEnv = z.infer<typeof publicRuntimeEnvSchema>;

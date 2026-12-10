@@ -9,6 +9,10 @@ const feedbackSchema = z.object({
 });
 
 export async function POST(req: Request) {
+	if (!env.DEMO_MODE) {
+		return NextResponse.json({ error: "Not found" }, { status: 404 });
+	}
+
 	const session = await getCurrentSession();
 	if (!session?.user) {
 		return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

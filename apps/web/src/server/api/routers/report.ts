@@ -1,5 +1,6 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
+import { env } from "@/env";
 import { createReportSchema } from "@/lib/validators";
 import {
 	createTRPCRouter,
@@ -166,6 +167,12 @@ export const reportRouter = createTRPCRouter({
 
 	simulateRazorpayPayout: reportProcedure("transition").mutation(
 		async ({ ctx }) => {
+			if (!env.DEMO_MODE) {
+				throw new TRPCError({
+					code: "NOT_FOUND",
+					message: "Demo Razorpay simulation is disabled.",
+				});
+			}
 			const payoutReference = `pout_rzp_test_${ctx.report.id.slice(0, 8)}`;
 			const updated = await reportService.transition(
 				toReportServiceContext(ctx),
