@@ -1,4 +1,5 @@
 import { TRPCError } from "@trpc/server";
+import { z } from "zod";
 import { logger } from "@/lib/logger";
 import {
 	createTRPCRouter,
@@ -87,4 +88,55 @@ export const organizationRouter = createTRPCRouter({
 
 			return organization;
 		}),
+
+	joiningRules: createTRPCRouter({
+		list: orgAdminProcedure.query(({ ctx }) =>
+			ctx.db.joiningRule.findMany({
+				where: { organizationId: ctx.organizationId, type: "EMAIL_DOMAIN" },
+				orderBy: { createdAt: "desc" },
+				select: { id: true, value: true, mode: true, createdAt: true },
+			}),
+		),
+
+		addDomain: orgAdminProcedure
+			.input(
+				z.object({
+					domain: z
+						.string()
+						.trim()
+						.toLowerCase()
+						.regex(
+							/^[a-z0-9.-]+\.[a-z]{2,}$/,
+							"Enter a valid domain like vviet.edu.in",
+						),
+				}),
+			)
+			.mutation(({ ctx, input }) =>
+				ctx.db.joiningRule.upsert({
+					where: {
+						organizationId_type_value: {
+							organizationId: ctx.organizationId,
+							type: "EMAIL_DOMAIN",
+							value: input.domain,
+						},
+					},
+					update: {},
+					create: {
+						organizationId: ctx.organizationId,
+						type: "EMAIL_DOMAIN",
+						value: input.domain,
+						mode: "AUTO_JOIN",
+					},
+					select: { id: true, value: true, mode: true, createdAt: true },
+				}),
+			),
+
+		remove: orgAdminProcedure
+			.input(z.object({ id: z.string() }))
+			.mutation(({ ctx, input }) =>
+				ctx.db.joiningRule.deleteMany({
+					where: { id: input.id, organizationId: ctx.organizationId },
+				}),
+			),
+	}),
 });

@@ -4,6 +4,7 @@ import { createAppTranslator } from "@reimbursex/i18n";
 import {
 	BanknoteIcon,
 	BellIcon,
+	BookOpenIcon,
 	BuildingIcon,
 	CreditCardIcon,
 	FolderTreeIcon,
@@ -130,6 +131,22 @@ const settingsRoutes: SettingsGroup[] = [
 			},
 		],
 	},
+	...(process.env.NODE_ENV === "development"
+		? [
+				{
+					label: t("groups.developer"),
+					hasPermission: () => true,
+					items: [
+						{
+							label: t("items.projectMap.label"),
+							href: ROUTES.SETTINGS_DEVELOPER_PROJECT_MAP(),
+							icon: BookOpenIcon,
+							description: t("items.projectMap.description"),
+						},
+					],
+				},
+			]
+		: []),
 ];
 
 export { settingsRoutes };

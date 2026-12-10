@@ -47,6 +47,7 @@ export type SettingsMinAggregateOutputType = {
   organizationId: string | null
   kilometerRate: runtime.Decimal | null
   reviewerEmail: string | null
+  webhookUrl: string | null
   costUnitInfoUrl: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -61,6 +62,7 @@ export type SettingsMaxAggregateOutputType = {
   organizationId: string | null
   kilometerRate: runtime.Decimal | null
   reviewerEmail: string | null
+  webhookUrl: string | null
   costUnitInfoUrl: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -75,6 +77,7 @@ export type SettingsCountAggregateOutputType = {
   organizationId: number
   kilometerRate: number
   reviewerEmail: number
+  webhookUrl: number
   costUnitInfoUrl: number
   createdAt: number
   updatedAt: number
@@ -107,6 +110,7 @@ export type SettingsMinAggregateInputType = {
   organizationId?: true
   kilometerRate?: true
   reviewerEmail?: true
+  webhookUrl?: true
   costUnitInfoUrl?: true
   createdAt?: true
   updatedAt?: true
@@ -121,6 +125,7 @@ export type SettingsMaxAggregateInputType = {
   organizationId?: true
   kilometerRate?: true
   reviewerEmail?: true
+  webhookUrl?: true
   costUnitInfoUrl?: true
   createdAt?: true
   updatedAt?: true
@@ -135,6 +140,7 @@ export type SettingsCountAggregateInputType = {
   organizationId?: true
   kilometerRate?: true
   reviewerEmail?: true
+  webhookUrl?: true
   costUnitInfoUrl?: true
   createdAt?: true
   updatedAt?: true
@@ -236,6 +242,7 @@ export type SettingsGroupByOutputType = {
   organizationId: string
   kilometerRate: runtime.Decimal
   reviewerEmail: string | null
+  webhookUrl: string | null
   costUnitInfoUrl: string | null
   createdAt: Date
   updatedAt: Date
@@ -273,6 +280,7 @@ export type SettingsWhereInput = {
   organizationId?: Prisma.StringFilter<"Settings"> | string
   kilometerRate?: Prisma.DecimalFilter<"Settings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   reviewerEmail?: Prisma.StringNullableFilter<"Settings"> | string | null
+  webhookUrl?: Prisma.StringNullableFilter<"Settings"> | string | null
   costUnitInfoUrl?: Prisma.StringNullableFilter<"Settings"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Settings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Settings"> | Date | string
@@ -288,6 +296,7 @@ export type SettingsOrderByWithRelationInput = {
   organizationId?: Prisma.SortOrder
   kilometerRate?: Prisma.SortOrder
   reviewerEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  webhookUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   costUnitInfoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -306,6 +315,7 @@ export type SettingsWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.SettingsWhereInput | Prisma.SettingsWhereInput[]
   kilometerRate?: Prisma.DecimalFilter<"Settings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   reviewerEmail?: Prisma.StringNullableFilter<"Settings"> | string | null
+  webhookUrl?: Prisma.StringNullableFilter<"Settings"> | string | null
   costUnitInfoUrl?: Prisma.StringNullableFilter<"Settings"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Settings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Settings"> | Date | string
@@ -321,6 +331,7 @@ export type SettingsOrderByWithAggregationInput = {
   organizationId?: Prisma.SortOrder
   kilometerRate?: Prisma.SortOrder
   reviewerEmail?: Prisma.SortOrderInput | Prisma.SortOrder
+  webhookUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   costUnitInfoUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -343,6 +354,7 @@ export type SettingsScalarWhereWithAggregatesInput = {
   organizationId?: Prisma.StringWithAggregatesFilter<"Settings"> | string
   kilometerRate?: Prisma.DecimalWithAggregatesFilter<"Settings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   reviewerEmail?: Prisma.StringNullableWithAggregatesFilter<"Settings"> | string | null
+  webhookUrl?: Prisma.StringNullableWithAggregatesFilter<"Settings"> | string | null
   costUnitInfoUrl?: Prisma.StringNullableWithAggregatesFilter<"Settings"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Settings"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Settings"> | Date | string
@@ -356,6 +368,7 @@ export type SettingsCreateInput = {
   id?: string
   kilometerRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   reviewerEmail?: string | null
+  webhookUrl?: string | null
   costUnitInfoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -371,6 +384,7 @@ export type SettingsUncheckedCreateInput = {
   organizationId: string
   kilometerRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   reviewerEmail?: string | null
+  webhookUrl?: string | null
   costUnitInfoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -384,6 +398,7 @@ export type SettingsUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kilometerRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reviewerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  webhookUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costUnitInfoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -399,6 +414,7 @@ export type SettingsUncheckedUpdateInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   kilometerRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reviewerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  webhookUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costUnitInfoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -413,6 +429,7 @@ export type SettingsCreateManyInput = {
   organizationId: string
   kilometerRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   reviewerEmail?: string | null
+  webhookUrl?: string | null
   costUnitInfoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -426,6 +443,7 @@ export type SettingsUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kilometerRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reviewerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  webhookUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costUnitInfoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -440,6 +458,7 @@ export type SettingsUncheckedUpdateManyInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   kilometerRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reviewerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  webhookUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costUnitInfoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -459,6 +478,7 @@ export type SettingsCountOrderByAggregateInput = {
   organizationId?: Prisma.SortOrder
   kilometerRate?: Prisma.SortOrder
   reviewerEmail?: Prisma.SortOrder
+  webhookUrl?: Prisma.SortOrder
   costUnitInfoUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -481,6 +501,7 @@ export type SettingsMaxOrderByAggregateInput = {
   organizationId?: Prisma.SortOrder
   kilometerRate?: Prisma.SortOrder
   reviewerEmail?: Prisma.SortOrder
+  webhookUrl?: Prisma.SortOrder
   costUnitInfoUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -495,6 +516,7 @@ export type SettingsMinOrderByAggregateInput = {
   organizationId?: Prisma.SortOrder
   kilometerRate?: Prisma.SortOrder
   reviewerEmail?: Prisma.SortOrder
+  webhookUrl?: Prisma.SortOrder
   costUnitInfoUrl?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -548,6 +570,7 @@ export type SettingsCreateWithoutOrganizationInput = {
   id?: string
   kilometerRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   reviewerEmail?: string | null
+  webhookUrl?: string | null
   costUnitInfoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -561,6 +584,7 @@ export type SettingsUncheckedCreateWithoutOrganizationInput = {
   id?: string
   kilometerRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
   reviewerEmail?: string | null
+  webhookUrl?: string | null
   costUnitInfoUrl?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -590,6 +614,7 @@ export type SettingsUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kilometerRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reviewerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  webhookUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costUnitInfoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -603,6 +628,7 @@ export type SettingsUncheckedUpdateWithoutOrganizationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   kilometerRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   reviewerEmail?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  webhookUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costUnitInfoUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -619,6 +645,7 @@ export type SettingsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   organizationId?: boolean
   kilometerRate?: boolean
   reviewerEmail?: boolean
+  webhookUrl?: boolean
   costUnitInfoUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -634,6 +661,7 @@ export type SettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   organizationId?: boolean
   kilometerRate?: boolean
   reviewerEmail?: boolean
+  webhookUrl?: boolean
   costUnitInfoUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -649,6 +677,7 @@ export type SettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   organizationId?: boolean
   kilometerRate?: boolean
   reviewerEmail?: boolean
+  webhookUrl?: boolean
   costUnitInfoUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -664,6 +693,7 @@ export type SettingsSelectScalar = {
   organizationId?: boolean
   kilometerRate?: boolean
   reviewerEmail?: boolean
+  webhookUrl?: boolean
   costUnitInfoUrl?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -673,7 +703,7 @@ export type SettingsSelectScalar = {
   dinnerDeduction?: boolean
 }
 
-export type SettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "kilometerRate" | "reviewerEmail" | "costUnitInfoUrl" | "createdAt" | "updatedAt" | "dailyFoodAllowance" | "breakfastDeduction" | "lunchDeduction" | "dinnerDeduction", ExtArgs["result"]["settings"]>
+export type SettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "kilometerRate" | "reviewerEmail" | "webhookUrl" | "costUnitInfoUrl" | "createdAt" | "updatedAt" | "dailyFoodAllowance" | "breakfastDeduction" | "lunchDeduction" | "dinnerDeduction", ExtArgs["result"]["settings"]>
 export type SettingsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }
@@ -694,6 +724,7 @@ export type $SettingsPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     organizationId: string
     kilometerRate: runtime.Decimal
     reviewerEmail: string | null
+    webhookUrl: string | null
     costUnitInfoUrl: string | null
     createdAt: Date
     updatedAt: Date
@@ -1129,6 +1160,7 @@ export interface SettingsFieldRefs {
   readonly organizationId: Prisma.FieldRef<"Settings", 'String'>
   readonly kilometerRate: Prisma.FieldRef<"Settings", 'Decimal'>
   readonly reviewerEmail: Prisma.FieldRef<"Settings", 'String'>
+  readonly webhookUrl: Prisma.FieldRef<"Settings", 'String'>
   readonly costUnitInfoUrl: Prisma.FieldRef<"Settings", 'String'>
   readonly createdAt: Prisma.FieldRef<"Settings", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Settings", 'DateTime'>

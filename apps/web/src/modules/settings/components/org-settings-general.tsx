@@ -1,6 +1,6 @@
 "use client";
 
-import { Input } from "@reimbursex/ui";
+import { Button, Input } from "@reimbursex/ui";
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -48,6 +48,15 @@ function OrgSettingsGeneral() {
 					</p>
 				</div>
 				<ReviewerEMail />
+			</div>
+
+			<div className="mt-12">
+				<div className="mb-3 flex flex-wrap items-end justify-between gap-4">
+					<p className="font-medium text-xs text-zinc-600">
+						Slack / Discord Webhook Notifications
+					</p>
+				</div>
+				<WebhookSettings />
 			</div>
 		</main>
 	);
@@ -175,6 +184,83 @@ function ReviewerEMail() {
 					{showError && (
 						<p className="text-red-500 text-xs">{t("reviewerEmail.invalid")}</p>
 					)}
+				</div>
+			</BoxItem>
+		</Box>
+	);
+}
+
+function WebhookSettings() {
+	const utils = api.useUtils();
+	const { data: webhookData } = api.settings.getWebhook.useQuery();
+	const [webhookUrl, setWebhookUrl] = useState("");
+
+	useEffect(() => {
+		if (webhookData?.webhookUrl !== undefined) {
+			setWebhookUrl(webhookData.webhookUrl ?? "");
+		}
+	}, [webhookData?.webhookUrl]);
+
+	const updateWebhook = api.settings.updateWebhook.useMutation({
+		onSuccess: () => {
+			toast.success("Webhook URL saved");
+			void utils.settings.getWebhook.invalidate();
+		},
+		onError: (err) => {
+			toast.error("Invalid webhook URL", { description: err.message });
+		},
+	});
+
+	const testWebhook = api.settings.testWebhook.useMutation({
+		onSuccess: (res) => {
+			if (res.ok) toast.success("Test notification sent!");
+			else toast.error("Webhook endpoint returned an error");
+		},
+		onError: (err) => {
+			toast.error("Could not reach webhook URL", { description: err.message });
+		},
+	});
+
+	return (
+		<Box>
+			<BoxItem variant="grid">
+				<BoxItemContent>
+					<BoxItemTitle>Webhook URL</BoxItemTitle>
+					<BoxItemDescription>
+						Receive instant Slack or Discord alerts when claims are submitted,
+						accepted, or paid.
+					</BoxItemDescription>
+				</BoxItemContent>
+				<div className="flex w-full flex-col gap-2">
+					<Input
+						onChange={(e) => setWebhookUrl(e.target.value)}
+						placeholder="https://discord.com/api/webhooks/... or https://hooks.slack.com/..."
+						value={webhookUrl}
+					/>
+					<div className="flex items-center gap-2">
+						<Button
+							disabled={updateWebhook.isPending}
+							onClick={() =>
+								updateWebhook.mutate({
+									webhookUrl: webhookUrl.trim() || null,
+								})
+							}
+							size="sm"
+							type="button"
+							variant="outline"
+						>
+							{updateWebhook.isPending ? "Saving..." : "Save Webhook"}
+						</Button>
+						<Button
+							disabled={testWebhook.isPending || !webhookUrl.trim()}
+							onClick={() => testWebhook.mutate({ webhookUrl: webhookUrl.trim() })}
+							size="sm"
+							type="button"
+							variant="ghost"
+						>
+							{testWebhook.isPending ? "Sending..." : "Send Test"}
+						</Button>
+					</div>
 				</div>
 			</BoxItem>
 		</Box>

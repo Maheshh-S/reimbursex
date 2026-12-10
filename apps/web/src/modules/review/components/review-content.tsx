@@ -7,6 +7,7 @@ import { api } from "@/trpc/react";
 import { ReviewAttachments } from "./review-attachments";
 import { ReviewExpenses } from "./review-expenses";
 import { ExpensesHeader } from "./review-header";
+import { ReviewInsights } from "./review-insights";
 import { ReviewNavbar } from "./review-navbar";
 import { ReviewPaidNotice } from "./review-paid-notice";
 import { ReviewSidebar } from "./review-sidebar";
@@ -32,6 +33,7 @@ function ReviewContent({
 				<div className="mx-auto mt-12 w-full max-w-5xl grow px-8">
 					<ReviewPaidNotice className="mb-8" reportId={reportId} />
 					<ExpensesHeader reportId={reportId} />
+					<ReviewInsights reportId={reportId} />
 
 					<ReviewExpenses
 						className="mt-20"

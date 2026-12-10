@@ -2321,6 +2321,7 @@ export const CostUnitScalarFieldEnum = {
   organizationId: 'organizationId',
   status: 'status',
   color: 'color',
+  budgetLimit: 'budgetLimit',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   costUnitGroupId: 'costUnitGroupId'
@@ -2400,6 +2401,7 @@ export const ReportScalarFieldEnum = {
   description: 'description',
   status: 'status',
   paidAt: 'paidAt',
+  payoutReference: 'payoutReference',
   organizationId: 'organizationId',
   costUnitId: 'costUnitId',
   ownerId: 'ownerId',
@@ -2466,6 +2468,7 @@ export const SettingsScalarFieldEnum = {
   organizationId: 'organizationId',
   kilometerRate: 'kilometerRate',
   reviewerEmail: 'reviewerEmail',
+  webhookUrl: 'webhookUrl',
   costUnitInfoUrl: 'costUnitInfoUrl',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
@@ -2634,6 +2637,20 @@ export type ListEnumCostUnitColorFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
+ * Reference to a field of type 'Decimal'
+ */
+export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal[]'
+ */
+export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+/**
  * Reference to a field of type 'JoiningRuleType'
  */
 export type EnumJoiningRuleTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'JoiningRuleType'>
@@ -2686,20 +2703,6 @@ export type EnumReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$Pri
  * Reference to a field of type 'ReportStatus[]'
  */
 export type ListEnumReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportStatus[]'>
-    
-
-
-/**
- * Reference to a field of type 'Decimal'
- */
-export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
-    
-
-
-/**
- * Reference to a field of type 'Decimal[]'
- */
-export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
     
 
 

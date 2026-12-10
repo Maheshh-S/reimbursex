@@ -20,8 +20,18 @@ export type CostUnitModel = runtime.Types.Result.DefaultSelection<Prisma.$CostUn
 
 export type AggregateCostUnit = {
   _count: CostUnitCountAggregateOutputType | null
+  _avg: CostUnitAvgAggregateOutputType | null
+  _sum: CostUnitSumAggregateOutputType | null
   _min: CostUnitMinAggregateOutputType | null
   _max: CostUnitMaxAggregateOutputType | null
+}
+
+export type CostUnitAvgAggregateOutputType = {
+  budgetLimit: runtime.Decimal | null
+}
+
+export type CostUnitSumAggregateOutputType = {
+  budgetLimit: runtime.Decimal | null
 }
 
 export type CostUnitMinAggregateOutputType = {
@@ -31,6 +41,7 @@ export type CostUnitMinAggregateOutputType = {
   organizationId: string | null
   status: $Enums.CostUnitStatus | null
   color: $Enums.CostUnitColor | null
+  budgetLimit: runtime.Decimal | null
   createdAt: Date | null
   updatedAt: Date | null
   costUnitGroupId: string | null
@@ -43,6 +54,7 @@ export type CostUnitMaxAggregateOutputType = {
   organizationId: string | null
   status: $Enums.CostUnitStatus | null
   color: $Enums.CostUnitColor | null
+  budgetLimit: runtime.Decimal | null
   createdAt: Date | null
   updatedAt: Date | null
   costUnitGroupId: string | null
@@ -56,12 +68,21 @@ export type CostUnitCountAggregateOutputType = {
   organizationId: number
   status: number
   color: number
+  budgetLimit: number
   createdAt: number
   updatedAt: number
   costUnitGroupId: number
   _all: number
 }
 
+
+export type CostUnitAvgAggregateInputType = {
+  budgetLimit?: true
+}
+
+export type CostUnitSumAggregateInputType = {
+  budgetLimit?: true
+}
 
 export type CostUnitMinAggregateInputType = {
   id?: true
@@ -70,6 +91,7 @@ export type CostUnitMinAggregateInputType = {
   organizationId?: true
   status?: true
   color?: true
+  budgetLimit?: true
   createdAt?: true
   updatedAt?: true
   costUnitGroupId?: true
@@ -82,6 +104,7 @@ export type CostUnitMaxAggregateInputType = {
   organizationId?: true
   status?: true
   color?: true
+  budgetLimit?: true
   createdAt?: true
   updatedAt?: true
   costUnitGroupId?: true
@@ -95,6 +118,7 @@ export type CostUnitCountAggregateInputType = {
   organizationId?: true
   status?: true
   color?: true
+  budgetLimit?: true
   createdAt?: true
   updatedAt?: true
   costUnitGroupId?: true
@@ -139,6 +163,18 @@ export type CostUnitAggregateArgs<ExtArgs extends runtime.Types.Extensions.Inter
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: CostUnitAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: CostUnitSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: CostUnitMinAggregateInputType
@@ -169,6 +205,8 @@ export type CostUnitGroupByArgs<ExtArgs extends runtime.Types.Extensions.Interna
   take?: number
   skip?: number
   _count?: CostUnitCountAggregateInputType | true
+  _avg?: CostUnitAvgAggregateInputType
+  _sum?: CostUnitSumAggregateInputType
   _min?: CostUnitMinAggregateInputType
   _max?: CostUnitMaxAggregateInputType
 }
@@ -181,10 +219,13 @@ export type CostUnitGroupByOutputType = {
   organizationId: string
   status: $Enums.CostUnitStatus
   color: $Enums.CostUnitColor
+  budgetLimit: runtime.Decimal | null
   createdAt: Date
   updatedAt: Date
   costUnitGroupId: string | null
   _count: CostUnitCountAggregateOutputType | null
+  _avg: CostUnitAvgAggregateOutputType | null
+  _sum: CostUnitSumAggregateOutputType | null
   _min: CostUnitMinAggregateOutputType | null
   _max: CostUnitMaxAggregateOutputType | null
 }
@@ -215,6 +256,7 @@ export type CostUnitWhereInput = {
   organizationId?: Prisma.StringFilter<"CostUnit"> | string
   status?: Prisma.EnumCostUnitStatusFilter<"CostUnit"> | $Enums.CostUnitStatus
   color?: Prisma.EnumCostUnitColorFilter<"CostUnit"> | $Enums.CostUnitColor
+  budgetLimit?: Prisma.DecimalNullableFilter<"CostUnit"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFilter<"CostUnit"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CostUnit"> | Date | string
   costUnitGroupId?: Prisma.StringNullableFilter<"CostUnit"> | string | null
@@ -231,6 +273,7 @@ export type CostUnitOrderByWithRelationInput = {
   organizationId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   color?: Prisma.SortOrder
+  budgetLimit?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   costUnitGroupId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -251,6 +294,7 @@ export type CostUnitWhereUniqueInput = Prisma.AtLeast<{
   organizationId?: Prisma.StringFilter<"CostUnit"> | string
   status?: Prisma.EnumCostUnitStatusFilter<"CostUnit"> | $Enums.CostUnitStatus
   color?: Prisma.EnumCostUnitColorFilter<"CostUnit"> | $Enums.CostUnitColor
+  budgetLimit?: Prisma.DecimalNullableFilter<"CostUnit"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFilter<"CostUnit"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CostUnit"> | Date | string
   costUnitGroupId?: Prisma.StringNullableFilter<"CostUnit"> | string | null
@@ -267,12 +311,15 @@ export type CostUnitOrderByWithAggregationInput = {
   organizationId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   color?: Prisma.SortOrder
+  budgetLimit?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   costUnitGroupId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.CostUnitCountOrderByAggregateInput
+  _avg?: Prisma.CostUnitAvgOrderByAggregateInput
   _max?: Prisma.CostUnitMaxOrderByAggregateInput
   _min?: Prisma.CostUnitMinOrderByAggregateInput
+  _sum?: Prisma.CostUnitSumOrderByAggregateInput
 }
 
 export type CostUnitScalarWhereWithAggregatesInput = {
@@ -286,6 +333,7 @@ export type CostUnitScalarWhereWithAggregatesInput = {
   organizationId?: Prisma.StringWithAggregatesFilter<"CostUnit"> | string
   status?: Prisma.EnumCostUnitStatusWithAggregatesFilter<"CostUnit"> | $Enums.CostUnitStatus
   color?: Prisma.EnumCostUnitColorWithAggregatesFilter<"CostUnit"> | $Enums.CostUnitColor
+  budgetLimit?: Prisma.DecimalNullableWithAggregatesFilter<"CostUnit"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"CostUnit"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"CostUnit"> | Date | string
   costUnitGroupId?: Prisma.StringNullableWithAggregatesFilter<"CostUnit"> | string | null
@@ -298,6 +346,7 @@ export type CostUnitCreateInput = {
   examples?: Prisma.CostUnitCreateexamplesInput | string[]
   status?: $Enums.CostUnitStatus
   color?: $Enums.CostUnitColor
+  budgetLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutCostUnitsInput
@@ -313,6 +362,7 @@ export type CostUnitUncheckedCreateInput = {
   organizationId: string
   status?: $Enums.CostUnitStatus
   color?: $Enums.CostUnitColor
+  budgetLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   costUnitGroupId?: string | null
@@ -326,6 +376,7 @@ export type CostUnitUpdateInput = {
   examples?: Prisma.CostUnitUpdateexamplesInput | string[]
   status?: Prisma.EnumCostUnitStatusFieldUpdateOperationsInput | $Enums.CostUnitStatus
   color?: Prisma.EnumCostUnitColorFieldUpdateOperationsInput | $Enums.CostUnitColor
+  budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutCostUnitsNestedInput
@@ -341,6 +392,7 @@ export type CostUnitUncheckedUpdateInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumCostUnitStatusFieldUpdateOperationsInput | $Enums.CostUnitStatus
   color?: Prisma.EnumCostUnitColorFieldUpdateOperationsInput | $Enums.CostUnitColor
+  budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   costUnitGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -355,6 +407,7 @@ export type CostUnitCreateManyInput = {
   organizationId: string
   status?: $Enums.CostUnitStatus
   color?: $Enums.CostUnitColor
+  budgetLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   costUnitGroupId?: string | null
@@ -367,6 +420,7 @@ export type CostUnitUpdateManyMutationInput = {
   examples?: Prisma.CostUnitUpdateexamplesInput | string[]
   status?: Prisma.EnumCostUnitStatusFieldUpdateOperationsInput | $Enums.CostUnitStatus
   color?: Prisma.EnumCostUnitColorFieldUpdateOperationsInput | $Enums.CostUnitColor
+  budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -379,6 +433,7 @@ export type CostUnitUncheckedUpdateManyInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumCostUnitStatusFieldUpdateOperationsInput | $Enums.CostUnitStatus
   color?: Prisma.EnumCostUnitColorFieldUpdateOperationsInput | $Enums.CostUnitColor
+  budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   costUnitGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -415,9 +470,14 @@ export type CostUnitCountOrderByAggregateInput = {
   organizationId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   color?: Prisma.SortOrder
+  budgetLimit?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   costUnitGroupId?: Prisma.SortOrder
+}
+
+export type CostUnitAvgOrderByAggregateInput = {
+  budgetLimit?: Prisma.SortOrder
 }
 
 export type CostUnitMaxOrderByAggregateInput = {
@@ -427,6 +487,7 @@ export type CostUnitMaxOrderByAggregateInput = {
   organizationId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   color?: Prisma.SortOrder
+  budgetLimit?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   costUnitGroupId?: Prisma.SortOrder
@@ -439,9 +500,14 @@ export type CostUnitMinOrderByAggregateInput = {
   organizationId?: Prisma.SortOrder
   status?: Prisma.SortOrder
   color?: Prisma.SortOrder
+  budgetLimit?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   costUnitGroupId?: Prisma.SortOrder
+}
+
+export type CostUnitSumOrderByAggregateInput = {
+  budgetLimit?: Prisma.SortOrder
 }
 
 export type CostUnitScalarRelationFilter = {
@@ -508,6 +574,14 @@ export type EnumCostUnitColorFieldUpdateOperationsInput = {
   set?: $Enums.CostUnitColor
 }
 
+export type NullableDecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
 export type CostUnitCreateNestedManyWithoutOrganizationInput = {
   create?: Prisma.XOR<Prisma.CostUnitCreateWithoutOrganizationInput, Prisma.CostUnitUncheckedCreateWithoutOrganizationInput> | Prisma.CostUnitCreateWithoutOrganizationInput[] | Prisma.CostUnitUncheckedCreateWithoutOrganizationInput[]
   connectOrCreate?: Prisma.CostUnitCreateOrConnectWithoutOrganizationInput | Prisma.CostUnitCreateOrConnectWithoutOrganizationInput[]
@@ -571,6 +645,7 @@ export type CostUnitCreateWithoutCostUnitGroupInput = {
   examples?: Prisma.CostUnitCreateexamplesInput | string[]
   status?: $Enums.CostUnitStatus
   color?: $Enums.CostUnitColor
+  budgetLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutCostUnitsInput
@@ -585,6 +660,7 @@ export type CostUnitUncheckedCreateWithoutCostUnitGroupInput = {
   organizationId: string
   status?: $Enums.CostUnitStatus
   color?: $Enums.CostUnitColor
+  budgetLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCostUnitInput
@@ -627,6 +703,7 @@ export type CostUnitScalarWhereInput = {
   organizationId?: Prisma.StringFilter<"CostUnit"> | string
   status?: Prisma.EnumCostUnitStatusFilter<"CostUnit"> | $Enums.CostUnitStatus
   color?: Prisma.EnumCostUnitColorFilter<"CostUnit"> | $Enums.CostUnitColor
+  budgetLimit?: Prisma.DecimalNullableFilter<"CostUnit"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFilter<"CostUnit"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"CostUnit"> | Date | string
   costUnitGroupId?: Prisma.StringNullableFilter<"CostUnit"> | string | null
@@ -639,6 +716,7 @@ export type CostUnitCreateWithoutOrganizationInput = {
   examples?: Prisma.CostUnitCreateexamplesInput | string[]
   status?: $Enums.CostUnitStatus
   color?: $Enums.CostUnitColor
+  budgetLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   costUnitGroup?: Prisma.CostUnitGroupCreateNestedOneWithoutCostUnitsInput
@@ -652,6 +730,7 @@ export type CostUnitUncheckedCreateWithoutOrganizationInput = {
   examples?: Prisma.CostUnitCreateexamplesInput | string[]
   status?: $Enums.CostUnitStatus
   color?: $Enums.CostUnitColor
+  budgetLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   costUnitGroupId?: string | null
@@ -691,6 +770,7 @@ export type CostUnitCreateWithoutReportsInput = {
   examples?: Prisma.CostUnitCreateexamplesInput | string[]
   status?: $Enums.CostUnitStatus
   color?: $Enums.CostUnitColor
+  budgetLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutCostUnitsInput
@@ -705,6 +785,7 @@ export type CostUnitUncheckedCreateWithoutReportsInput = {
   organizationId: string
   status?: $Enums.CostUnitStatus
   color?: $Enums.CostUnitColor
+  budgetLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   costUnitGroupId?: string | null
@@ -733,6 +814,7 @@ export type CostUnitUpdateWithoutReportsInput = {
   examples?: Prisma.CostUnitUpdateexamplesInput | string[]
   status?: Prisma.EnumCostUnitStatusFieldUpdateOperationsInput | $Enums.CostUnitStatus
   color?: Prisma.EnumCostUnitColorFieldUpdateOperationsInput | $Enums.CostUnitColor
+  budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutCostUnitsNestedInput
@@ -747,6 +829,7 @@ export type CostUnitUncheckedUpdateWithoutReportsInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumCostUnitStatusFieldUpdateOperationsInput | $Enums.CostUnitStatus
   color?: Prisma.EnumCostUnitColorFieldUpdateOperationsInput | $Enums.CostUnitColor
+  budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   costUnitGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -760,6 +843,7 @@ export type CostUnitCreateManyCostUnitGroupInput = {
   organizationId: string
   status?: $Enums.CostUnitStatus
   color?: $Enums.CostUnitColor
+  budgetLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -771,6 +855,7 @@ export type CostUnitUpdateWithoutCostUnitGroupInput = {
   examples?: Prisma.CostUnitUpdateexamplesInput | string[]
   status?: Prisma.EnumCostUnitStatusFieldUpdateOperationsInput | $Enums.CostUnitStatus
   color?: Prisma.EnumCostUnitColorFieldUpdateOperationsInput | $Enums.CostUnitColor
+  budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutCostUnitsNestedInput
@@ -785,6 +870,7 @@ export type CostUnitUncheckedUpdateWithoutCostUnitGroupInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumCostUnitStatusFieldUpdateOperationsInput | $Enums.CostUnitStatus
   color?: Prisma.EnumCostUnitColorFieldUpdateOperationsInput | $Enums.CostUnitColor
+  budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCostUnitNestedInput
@@ -798,6 +884,7 @@ export type CostUnitUncheckedUpdateManyWithoutCostUnitGroupInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumCostUnitStatusFieldUpdateOperationsInput | $Enums.CostUnitStatus
   color?: Prisma.EnumCostUnitColorFieldUpdateOperationsInput | $Enums.CostUnitColor
+  budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -809,6 +896,7 @@ export type CostUnitCreateManyOrganizationInput = {
   examples?: Prisma.CostUnitCreateexamplesInput | string[]
   status?: $Enums.CostUnitStatus
   color?: $Enums.CostUnitColor
+  budgetLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   costUnitGroupId?: string | null
@@ -821,6 +909,7 @@ export type CostUnitUpdateWithoutOrganizationInput = {
   examples?: Prisma.CostUnitUpdateexamplesInput | string[]
   status?: Prisma.EnumCostUnitStatusFieldUpdateOperationsInput | $Enums.CostUnitStatus
   color?: Prisma.EnumCostUnitColorFieldUpdateOperationsInput | $Enums.CostUnitColor
+  budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   costUnitGroup?: Prisma.CostUnitGroupUpdateOneWithoutCostUnitsNestedInput
@@ -834,6 +923,7 @@ export type CostUnitUncheckedUpdateWithoutOrganizationInput = {
   examples?: Prisma.CostUnitUpdateexamplesInput | string[]
   status?: Prisma.EnumCostUnitStatusFieldUpdateOperationsInput | $Enums.CostUnitStatus
   color?: Prisma.EnumCostUnitColorFieldUpdateOperationsInput | $Enums.CostUnitColor
+  budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   costUnitGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -847,6 +937,7 @@ export type CostUnitUncheckedUpdateManyWithoutOrganizationInput = {
   examples?: Prisma.CostUnitUpdateexamplesInput | string[]
   status?: Prisma.EnumCostUnitStatusFieldUpdateOperationsInput | $Enums.CostUnitStatus
   color?: Prisma.EnumCostUnitColorFieldUpdateOperationsInput | $Enums.CostUnitColor
+  budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   costUnitGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -891,6 +982,7 @@ export type CostUnitSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   organizationId?: boolean
   status?: boolean
   color?: boolean
+  budgetLimit?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   costUnitGroupId?: boolean
@@ -908,6 +1000,7 @@ export type CostUnitSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   organizationId?: boolean
   status?: boolean
   color?: boolean
+  budgetLimit?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   costUnitGroupId?: boolean
@@ -923,6 +1016,7 @@ export type CostUnitSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   organizationId?: boolean
   status?: boolean
   color?: boolean
+  budgetLimit?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   costUnitGroupId?: boolean
@@ -938,12 +1032,13 @@ export type CostUnitSelectScalar = {
   organizationId?: boolean
   status?: boolean
   color?: boolean
+  budgetLimit?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   costUnitGroupId?: boolean
 }
 
-export type CostUnitOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tag" | "title" | "examples" | "organizationId" | "status" | "color" | "createdAt" | "updatedAt" | "costUnitGroupId", ExtArgs["result"]["costUnit"]>
+export type CostUnitOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tag" | "title" | "examples" | "organizationId" | "status" | "color" | "budgetLimit" | "createdAt" | "updatedAt" | "costUnitGroupId", ExtArgs["result"]["costUnit"]>
 export type CostUnitInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   costUnitGroup?: boolean | Prisma.CostUnit$costUnitGroupArgs<ExtArgs>
@@ -974,6 +1069,7 @@ export type $CostUnitPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     organizationId: string
     status: $Enums.CostUnitStatus
     color: $Enums.CostUnitColor
+    budgetLimit: runtime.Decimal | null
     createdAt: Date
     updatedAt: Date
     costUnitGroupId: string | null
@@ -1410,6 +1506,7 @@ export interface CostUnitFieldRefs {
   readonly organizationId: Prisma.FieldRef<"CostUnit", 'String'>
   readonly status: Prisma.FieldRef<"CostUnit", 'CostUnitStatus'>
   readonly color: Prisma.FieldRef<"CostUnit", 'CostUnitColor'>
+  readonly budgetLimit: Prisma.FieldRef<"CostUnit", 'Decimal'>
   readonly createdAt: Prisma.FieldRef<"CostUnit", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"CostUnit", 'DateTime'>
   readonly costUnitGroupId: Prisma.FieldRef<"CostUnit", 'String'>

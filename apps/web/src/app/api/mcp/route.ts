@@ -1,6 +1,7 @@
 import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/webStandardStreamableHttp.js";
 import { resolveMcpAuth } from "@/server/mcp/auth";
 import { createReimburseXMcpServer } from "@/server/mcp/server";
+import { checkMcpRateLimit } from "@/server/rate-limit";
 
 export const dynamic = "force-dynamic";
 
@@ -39,6 +40,34 @@ async function handleMcpRequest(req: Request): Promise<Response> {
 					id: null,
 				},
 				{ status: 401 },
+			),
+		);
+	}
+
+	const rateLimitKey = `${auth.organizationId}:${auth.userId}`;
+	const rl = await checkMcpRateLimit(rateLimitKey);
+	if (!rl.allowed) {
+		return withCors(
+			Response.json(
+				{
+					jsonrpc: "2.0",
+					error: {
+						code: -32029,
+						message: "Rate limit exceeded (60 requests/min). Try again shortly.",
+					},
+					id: null,
+				},
+				{
+					status: 429,
+					headers: {
+						...(rl.limit !== undefined
+							? { "X-RateLimit-Limit": String(rl.limit) }
+							: {}),
+						...(rl.remaining !== undefined
+							? { "X-RateLimit-Remaining": String(rl.remaining) }
+							: {}),
+					},
+				},
 			),
 		);
 	}

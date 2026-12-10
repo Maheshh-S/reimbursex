@@ -8,8 +8,9 @@ model Report {
   tag         Int
   title       String
   description String?
-  status      ReportStatus @default(DRAFT)
-  paidAt      DateTime?
+  status          ReportStatus @default(DRAFT)
+  paidAt          DateTime?
+  payoutReference String? // UPI UTR / Bank IMPS / Razorpay payout reference
 
   organizationId String
   organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)

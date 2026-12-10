@@ -6,6 +6,7 @@ model Settings {
   organization    Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   kilometerRate   Decimal      @default(0.30) @db.Decimal(12, 2) // Rate per kilometer in EUR
   reviewerEmail   String? // Email of the global reviewer
+  webhookUrl      String? // Slack / Discord / custom webhook URL for status notifications
   costUnitInfoUrl String?      @map("accountingUnitPdfUrl") // PDF URL for cost unit information
   createdAt       DateTime     @default(now())
   updatedAt       DateTime     @updatedAt

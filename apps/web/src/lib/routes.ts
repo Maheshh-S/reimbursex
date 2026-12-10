@@ -18,6 +18,7 @@ export const ROUTES = {
 	// ======= ADMIN SETTINGS =========================================
 	SETTINGS_ADMIN_ORGS: () => "/settings/admin/orgs",
 	SETTINGS_ADMIN_ORG_DETAILS: (id: string) => `/settings/admin/orgs/${id}`,
+	SETTINGS_DEVELOPER_PROJECT_MAP: () => "/settings/developer/project-map",
 
 	ADMIN_REPORTING: () => "/admin/reporting",
 

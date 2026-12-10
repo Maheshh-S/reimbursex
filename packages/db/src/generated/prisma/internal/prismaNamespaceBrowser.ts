@@ -246,6 +246,7 @@ export const CostUnitScalarFieldEnum = {
   organizationId: 'organizationId',
   status: 'status',
   color: 'color',
+  budgetLimit: 'budgetLimit',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   costUnitGroupId: 'costUnitGroupId'
@@ -325,6 +326,7 @@ export const ReportScalarFieldEnum = {
   description: 'description',
   status: 'status',
   paidAt: 'paidAt',
+  payoutReference: 'payoutReference',
   organizationId: 'organizationId',
   costUnitId: 'costUnitId',
   ownerId: 'ownerId',
@@ -391,6 +393,7 @@ export const SettingsScalarFieldEnum = {
   organizationId: 'organizationId',
   kilometerRate: 'kilometerRate',
   reviewerEmail: 'reviewerEmail',
+  webhookUrl: 'webhookUrl',
   costUnitInfoUrl: 'costUnitInfoUrl',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',

@@ -1,3 +1,5 @@
+import { TRPCError } from "@trpc/server";
+import { z } from "zod";
 import {
 	createCostUnitGroupSchema,
 	createCostUnitSchema,
@@ -71,6 +73,31 @@ export const costUnitRouter = createTRPCRouter({
 		.mutation(({ ctx, input }) =>
 			costUnitService.update(toCostUnitServiceContext(ctx), ctx.costUnit, input),
 		),
+
+	setBudget: orgAdminProcedure
+		.input(
+			z.object({
+				id: z.string(),
+				budgetLimit: z.number().nonnegative().nullable(),
+			}),
+		)
+		.mutation(async ({ ctx, input }) => {
+			const existing = await ctx.db.costUnit.findFirst({
+				where: { id: input.id, organizationId: ctx.organizationId },
+				select: { id: true },
+			});
+			if (!existing) {
+				throw new TRPCError({
+					code: "NOT_FOUND",
+					message: "Cost center not found",
+				});
+			}
+			return ctx.db.costUnit.update({
+				where: { id: existing.id },
+				data: { budgetLimit: input.budgetLimit },
+				select: { id: true, budgetLimit: true },
+			});
+		}),
 
 	delete: costUnitAdminProcedure.mutation(({ ctx }) =>
 		costUnitService.remove(toCostUnitServiceContext(ctx), ctx.costUnit),

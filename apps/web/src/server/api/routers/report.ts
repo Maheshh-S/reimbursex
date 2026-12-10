@@ -1,3 +1,5 @@
+import { TRPCError } from "@trpc/server";
+import { z } from "zod";
 import { createReportSchema } from "@/lib/validators";
 import {
 	createTRPCRouter,
@@ -15,6 +17,12 @@ import {
 	transitionReportSchema,
 	updateReportSchema,
 } from "@/server/modules/report";
+import {
+	dispatchOrgWebhook,
+	extractGstinsFromTexts,
+	findPotentialDuplicateReports,
+	getCostUnitBudgetStatus,
+} from "@/server/modules/report/report-guards";
 
 // Wire the email side-effects to the report event bus when the router loads.
 registerReportEmailSubscribers();
@@ -64,9 +72,97 @@ export const reportRouter = createTRPCRouter({
 
 	transition: reportProcedure("transition")
 		.input(transitionReportSchema)
-		.mutation(({ ctx, input }) =>
-			reportService.transition(toReportServiceContext(ctx), ctx.report, input),
-		),
+		.mutation(async ({ ctx, input }) => {
+			const updated = await reportService.transition(
+				toReportServiceContext(ctx),
+				ctx.report,
+				input,
+			);
+			const orgSettings = await ctx.db.settings.findUnique({
+				where: { organizationId: ctx.organizationId },
+				select: { webhookUrl: true },
+			});
+			if (orgSettings?.webhookUrl) {
+				void dispatchOrgWebhook(orgSettings.webhookUrl, {
+					title: `Report #${ctx.report.tag} → ${input.status}`,
+					body: `"${ctx.report.title}" was marked ${input.status}.`,
+				});
+			}
+			return updated;
+		}),
+
+	insights: orgAdminProcedure
+		.input(reportIdInputSchema)
+		.query(async ({ ctx, input }) => {
+			const report = await ctx.db.report.findFirst({
+				where: { id: input.id, organizationId: ctx.organizationId },
+				select: {
+					id: true,
+					title: true,
+					description: true,
+					costUnitId: true,
+					payoutReference: true,
+					expenses: {
+						select: {
+							description: true,
+							amount: true,
+							startDate: true,
+							attachments: { select: { originalName: true } },
+						},
+					},
+				},
+			});
+			if (!report) {
+				throw new TRPCError({ code: "NOT_FOUND", message: "Report not found" });
+			}
+
+			const [duplicates, budget] = await Promise.all([
+				findPotentialDuplicateReports(ctx.db, {
+					organizationId: ctx.organizationId,
+					reportId: report.id,
+					expenses: report.expenses,
+				}),
+				getCostUnitBudgetStatus(ctx.db, {
+					organizationId: ctx.organizationId,
+					costUnitId: report.costUnitId,
+				}),
+			]);
+
+			const gstins = extractGstinsFromTexts([
+				report.title,
+				report.description,
+				...report.expenses.map((e) => e.description),
+			]);
+
+			return {
+				duplicates,
+				gstins,
+				budget,
+				payoutReference: report.payoutReference,
+			};
+		}),
+
+	setPayoutReference: orgAdminProcedure
+		.input(
+			z.object({
+				id: z.string(),
+				payoutReference: z.string().trim().max(120).nullable(),
+			}),
+		)
+		.mutation(async ({ ctx, input }) => {
+			const existing = await ctx.db.report.findFirst({
+				where: { id: input.id, organizationId: ctx.organizationId },
+				select: { id: true },
+			});
+			if (!existing) {
+				throw new TRPCError({ code: "NOT_FOUND", message: "Report not found" });
+			}
+			return ctx.db.report.update({
+				where: { id: existing.id },
+				data: { payoutReference: input.payoutReference || null },
+				select: { id: true, payoutReference: true },
+			});
+		}),
 
 	exportToPdf: reportProcedure("read").mutation(({ ctx }) =>
 		reportService.exportToPdf(toReportServiceContext(ctx), ctx.report),

@@ -677,7 +677,8 @@
 				"groups": {
 					"personal": "Persönliche Einstellungen",
 					"organisation": "Organisation",
-					"platform": "Plattform"
+					"platform": "Plattform",
+					"developer": "Entwicklung"
 				},
 				"items": {
 					"general": {
@@ -715,6 +716,10 @@
 					"orgBilling": {
 						"label": "Abrechnung",
 						"description": "Verwalte den Tarif deiner Organisation"
+					},
+					"projectMap": {
+						"label": "Projektkarte",
+						"description": "Architektur und technische Entscheidungen dieses Projekts; nur in der lokalen Entwicklung verfügbar."
 					}
 				},
 				"sidebarOrgHeading": "Organisation",

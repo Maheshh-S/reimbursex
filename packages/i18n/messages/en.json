@@ -677,7 +677,8 @@
 				"groups": {
 					"personal": "Personal Preferences",
 					"organisation": "Organization",
-					"platform": "Platform"
+					"platform": "Platform",
+					"developer": "Developer"
 				},
 				"items": {
 					"general": {
@@ -715,6 +716,10 @@
 					"orgBilling": {
 						"label": "Billing",
 						"description": "Manage your organization's subscription"
+					},
+					"projectMap": {
+						"label": "Project Map",
+						"description": "Architecture and engineering decisions for this project; available only in local development."
 					}
 				},
 				"sidebarOrgHeading": "Organization",

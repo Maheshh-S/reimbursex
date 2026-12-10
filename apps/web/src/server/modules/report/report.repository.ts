@@ -14,6 +14,7 @@ const reportScalarSelect = {
 	description: true,
 	status: true,
 	paidAt: true,
+	payoutReference: true,
 	organizationId: true,
 	costUnitId: true,
 	ownerId: true,

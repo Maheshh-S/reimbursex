@@ -50,6 +50,7 @@ model CostUnit {
 
   status CostUnitStatus @default(ACTIVE)
   color  CostUnitColor  @default(BASE)
+  budgetLimit Decimal?  @db.Decimal(12, 2)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

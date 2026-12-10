@@ -241,6 +241,14 @@ export const env = createEnv({
 		STRIPE_WEBHOOK_SECRET: z.string().optional(),
 
 		// =================================================================
+		// Upstash Redis & Razorpay (optional)
+		// =================================================================
+		UPSTASH_REDIS_REST_URL: z.string().url().optional(),
+		UPSTASH_REDIS_REST_TOKEN: z.string().min(1).optional(),
+		RAZORPAY_KEY_ID: z.string().min(1).optional(),
+		RAZORPAY_KEY_SECRET: z.string().min(1).optional(),
+
+		// =================================================================
 		// Local Development Tuning
 		// =================================================================
 
@@ -301,6 +309,12 @@ export const env = createEnv({
 		BILLING_ENABLED: process.env.BILLING_ENABLED,
 		STRIPE_SECRET_KEY: process.env.STRIPE_SECRET_KEY,
 		STRIPE_WEBHOOK_SECRET: process.env.STRIPE_WEBHOOK_SECRET,
+
+		// Upstash Redis & Razorpay
+		UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL,
+		UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,
+		RAZORPAY_KEY_ID: process.env.RAZORPAY_KEY_ID,
+		RAZORPAY_KEY_SECRET: process.env.RAZORPAY_KEY_SECRET,
 
 		// Local development tuning
 		TURBOPACK_MEMORY_LIMIT_MB: process.env.TURBOPACK_MEMORY_LIMIT_MB,

@@ -41,6 +41,7 @@ export type ReportMinAggregateOutputType = {
   description: string | null
   status: $Enums.ReportStatus | null
   paidAt: Date | null
+  payoutReference: string | null
   organizationId: string | null
   costUnitId: string | null
   ownerId: string | null
@@ -56,6 +57,7 @@ export type ReportMaxAggregateOutputType = {
   description: string | null
   status: $Enums.ReportStatus | null
   paidAt: Date | null
+  payoutReference: string | null
   organizationId: string | null
   costUnitId: string | null
   ownerId: string | null
@@ -71,6 +73,7 @@ export type ReportCountAggregateOutputType = {
   description: number
   status: number
   paidAt: number
+  payoutReference: number
   organizationId: number
   costUnitId: number
   ownerId: number
@@ -96,6 +99,7 @@ export type ReportMinAggregateInputType = {
   description?: true
   status?: true
   paidAt?: true
+  payoutReference?: true
   organizationId?: true
   costUnitId?: true
   ownerId?: true
@@ -111,6 +115,7 @@ export type ReportMaxAggregateInputType = {
   description?: true
   status?: true
   paidAt?: true
+  payoutReference?: true
   organizationId?: true
   costUnitId?: true
   ownerId?: true
@@ -126,6 +131,7 @@ export type ReportCountAggregateInputType = {
   description?: true
   status?: true
   paidAt?: true
+  payoutReference?: true
   organizationId?: true
   costUnitId?: true
   ownerId?: true
@@ -228,6 +234,7 @@ export type ReportGroupByOutputType = {
   description: string | null
   status: $Enums.ReportStatus
   paidAt: Date | null
+  payoutReference: string | null
   organizationId: string
   costUnitId: string
   ownerId: string
@@ -266,6 +273,7 @@ export type ReportWhereInput = {
   description?: Prisma.StringNullableFilter<"Report"> | string | null
   status?: Prisma.EnumReportStatusFilter<"Report"> | $Enums.ReportStatus
   paidAt?: Prisma.DateTimeNullableFilter<"Report"> | Date | string | null
+  payoutReference?: Prisma.StringNullableFilter<"Report"> | string | null
   organizationId?: Prisma.StringFilter<"Report"> | string
   costUnitId?: Prisma.StringFilter<"Report"> | string
   ownerId?: Prisma.StringFilter<"Report"> | string
@@ -287,6 +295,7 @@ export type ReportOrderByWithRelationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  payoutReference?: Prisma.SortOrderInput | Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   costUnitId?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
@@ -312,6 +321,7 @@ export type ReportWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"Report"> | string | null
   status?: Prisma.EnumReportStatusFilter<"Report"> | $Enums.ReportStatus
   paidAt?: Prisma.DateTimeNullableFilter<"Report"> | Date | string | null
+  payoutReference?: Prisma.StringNullableFilter<"Report"> | string | null
   organizationId?: Prisma.StringFilter<"Report"> | string
   costUnitId?: Prisma.StringFilter<"Report"> | string
   ownerId?: Prisma.StringFilter<"Report"> | string
@@ -333,6 +343,7 @@ export type ReportOrderByWithAggregationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   paidAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  payoutReference?: Prisma.SortOrderInput | Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   costUnitId?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
@@ -356,6 +367,7 @@ export type ReportScalarWhereWithAggregatesInput = {
   description?: Prisma.StringNullableWithAggregatesFilter<"Report"> | string | null
   status?: Prisma.EnumReportStatusWithAggregatesFilter<"Report"> | $Enums.ReportStatus
   paidAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Report"> | Date | string | null
+  payoutReference?: Prisma.StringNullableWithAggregatesFilter<"Report"> | string | null
   organizationId?: Prisma.StringWithAggregatesFilter<"Report"> | string
   costUnitId?: Prisma.StringWithAggregatesFilter<"Report"> | string
   ownerId?: Prisma.StringWithAggregatesFilter<"Report"> | string
@@ -371,6 +383,7 @@ export type ReportCreateInput = {
   description?: string | null
   status?: $Enums.ReportStatus
   paidAt?: Date | string | null
+  payoutReference?: string | null
   createdAt?: Date | string
   lastUpdatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutReportsInput
@@ -388,6 +401,7 @@ export type ReportUncheckedCreateInput = {
   description?: string | null
   status?: $Enums.ReportStatus
   paidAt?: Date | string | null
+  payoutReference?: string | null
   organizationId: string
   costUnitId: string
   ownerId: string
@@ -405,6 +419,7 @@ export type ReportUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutReportsNestedInput
@@ -422,6 +437,7 @@ export type ReportUncheckedUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   costUnitId?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -439,6 +455,7 @@ export type ReportCreateManyInput = {
   description?: string | null
   status?: $Enums.ReportStatus
   paidAt?: Date | string | null
+  payoutReference?: string | null
   organizationId: string
   costUnitId: string
   ownerId: string
@@ -454,6 +471,7 @@ export type ReportUpdateManyMutationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -465,6 +483,7 @@ export type ReportUncheckedUpdateManyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   costUnitId?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -500,6 +519,7 @@ export type ReportCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
+  payoutReference?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   costUnitId?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
@@ -519,6 +539,7 @@ export type ReportMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
+  payoutReference?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   costUnitId?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
@@ -534,6 +555,7 @@ export type ReportMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   status?: Prisma.SortOrder
   paidAt?: Prisma.SortOrder
+  payoutReference?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   costUnitId?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
@@ -753,6 +775,7 @@ export type ReportCreateWithoutOwnerInput = {
   description?: string | null
   status?: $Enums.ReportStatus
   paidAt?: Date | string | null
+  payoutReference?: string | null
   createdAt?: Date | string
   lastUpdatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutReportsInput
@@ -769,6 +792,7 @@ export type ReportUncheckedCreateWithoutOwnerInput = {
   description?: string | null
   status?: $Enums.ReportStatus
   paidAt?: Date | string | null
+  payoutReference?: string | null
   organizationId: string
   costUnitId: string
   bankingDetailsId?: string | null
@@ -814,6 +838,7 @@ export type ReportScalarWhereInput = {
   description?: Prisma.StringNullableFilter<"Report"> | string | null
   status?: Prisma.EnumReportStatusFilter<"Report"> | $Enums.ReportStatus
   paidAt?: Prisma.DateTimeNullableFilter<"Report"> | Date | string | null
+  payoutReference?: Prisma.StringNullableFilter<"Report"> | string | null
   organizationId?: Prisma.StringFilter<"Report"> | string
   costUnitId?: Prisma.StringFilter<"Report"> | string
   ownerId?: Prisma.StringFilter<"Report"> | string
@@ -829,6 +854,7 @@ export type ReportCreateWithoutBankingDetailsInput = {
   description?: string | null
   status?: $Enums.ReportStatus
   paidAt?: Date | string | null
+  payoutReference?: string | null
   createdAt?: Date | string
   lastUpdatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutReportsInput
@@ -845,6 +871,7 @@ export type ReportUncheckedCreateWithoutBankingDetailsInput = {
   description?: string | null
   status?: $Enums.ReportStatus
   paidAt?: Date | string | null
+  payoutReference?: string | null
   organizationId: string
   costUnitId: string
   ownerId: string
@@ -887,6 +914,7 @@ export type ReportCreateWithoutBankingSnapshotInput = {
   description?: string | null
   status?: $Enums.ReportStatus
   paidAt?: Date | string | null
+  payoutReference?: string | null
   createdAt?: Date | string
   lastUpdatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutReportsInput
@@ -903,6 +931,7 @@ export type ReportUncheckedCreateWithoutBankingSnapshotInput = {
   description?: string | null
   status?: $Enums.ReportStatus
   paidAt?: Date | string | null
+  payoutReference?: string | null
   organizationId: string
   costUnitId: string
   ownerId: string
@@ -935,6 +964,7 @@ export type ReportUpdateWithoutBankingSnapshotInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutReportsNestedInput
@@ -951,6 +981,7 @@ export type ReportUncheckedUpdateWithoutBankingSnapshotInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   costUnitId?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -967,6 +998,7 @@ export type ReportCreateWithoutCostUnitInput = {
   description?: string | null
   status?: $Enums.ReportStatus
   paidAt?: Date | string | null
+  payoutReference?: string | null
   createdAt?: Date | string
   lastUpdatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutReportsInput
@@ -983,6 +1015,7 @@ export type ReportUncheckedCreateWithoutCostUnitInput = {
   description?: string | null
   status?: $Enums.ReportStatus
   paidAt?: Date | string | null
+  payoutReference?: string | null
   organizationId: string
   ownerId: string
   bankingDetailsId?: string | null
@@ -1025,6 +1058,7 @@ export type ReportCreateWithoutOrganizationInput = {
   description?: string | null
   status?: $Enums.ReportStatus
   paidAt?: Date | string | null
+  payoutReference?: string | null
   createdAt?: Date | string
   lastUpdatedAt?: Date | string
   costUnit: Prisma.CostUnitCreateNestedOneWithoutReportsInput
@@ -1041,6 +1075,7 @@ export type ReportUncheckedCreateWithoutOrganizationInput = {
   description?: string | null
   status?: $Enums.ReportStatus
   paidAt?: Date | string | null
+  payoutReference?: string | null
   costUnitId: string
   ownerId: string
   bankingDetailsId?: string | null
@@ -1083,6 +1118,7 @@ export type ReportCreateWithoutExpensesInput = {
   description?: string | null
   status?: $Enums.ReportStatus
   paidAt?: Date | string | null
+  payoutReference?: string | null
   createdAt?: Date | string
   lastUpdatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutReportsInput
@@ -1099,6 +1135,7 @@ export type ReportUncheckedCreateWithoutExpensesInput = {
   description?: string | null
   status?: $Enums.ReportStatus
   paidAt?: Date | string | null
+  payoutReference?: string | null
   organizationId: string
   costUnitId: string
   ownerId: string
@@ -1131,6 +1168,7 @@ export type ReportUpdateWithoutExpensesInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutReportsNestedInput
@@ -1147,6 +1185,7 @@ export type ReportUncheckedUpdateWithoutExpensesInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   costUnitId?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1163,6 +1202,7 @@ export type ReportCreateManyOwnerInput = {
   description?: string | null
   status?: $Enums.ReportStatus
   paidAt?: Date | string | null
+  payoutReference?: string | null
   organizationId: string
   costUnitId: string
   bankingDetailsId?: string | null
@@ -1177,6 +1217,7 @@ export type ReportUpdateWithoutOwnerInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutReportsNestedInput
@@ -1193,6 +1234,7 @@ export type ReportUncheckedUpdateWithoutOwnerInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   costUnitId?: Prisma.StringFieldUpdateOperationsInput | string
   bankingDetailsId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1209,6 +1251,7 @@ export type ReportUncheckedUpdateManyWithoutOwnerInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   costUnitId?: Prisma.StringFieldUpdateOperationsInput | string
   bankingDetailsId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1223,6 +1266,7 @@ export type ReportCreateManyBankingDetailsInput = {
   description?: string | null
   status?: $Enums.ReportStatus
   paidAt?: Date | string | null
+  payoutReference?: string | null
   organizationId: string
   costUnitId: string
   ownerId: string
@@ -1237,6 +1281,7 @@ export type ReportUpdateWithoutBankingDetailsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutReportsNestedInput
@@ -1253,6 +1298,7 @@ export type ReportUncheckedUpdateWithoutBankingDetailsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   costUnitId?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1269,6 +1315,7 @@ export type ReportUncheckedUpdateManyWithoutBankingDetailsInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   costUnitId?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1283,6 +1330,7 @@ export type ReportCreateManyCostUnitInput = {
   description?: string | null
   status?: $Enums.ReportStatus
   paidAt?: Date | string | null
+  payoutReference?: string | null
   organizationId: string
   ownerId: string
   bankingDetailsId?: string | null
@@ -1297,6 +1345,7 @@ export type ReportUpdateWithoutCostUnitInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutReportsNestedInput
@@ -1313,6 +1362,7 @@ export type ReportUncheckedUpdateWithoutCostUnitInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
   bankingDetailsId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1329,6 +1379,7 @@ export type ReportUncheckedUpdateManyWithoutCostUnitInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
   bankingDetailsId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1343,6 +1394,7 @@ export type ReportCreateManyOrganizationInput = {
   description?: string | null
   status?: $Enums.ReportStatus
   paidAt?: Date | string | null
+  payoutReference?: string | null
   costUnitId: string
   ownerId: string
   bankingDetailsId?: string | null
@@ -1357,6 +1409,7 @@ export type ReportUpdateWithoutOrganizationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastUpdatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   costUnit?: Prisma.CostUnitUpdateOneRequiredWithoutReportsNestedInput
@@ -1373,6 +1426,7 @@ export type ReportUncheckedUpdateWithoutOrganizationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costUnitId?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
   bankingDetailsId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1389,6 +1443,7 @@ export type ReportUncheckedUpdateManyWithoutOrganizationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumReportStatusFieldUpdateOperationsInput | $Enums.ReportStatus
   paidAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  payoutReference?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   costUnitId?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
   bankingDetailsId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1434,6 +1489,7 @@ export type ReportSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   description?: boolean
   status?: boolean
   paidAt?: boolean
+  payoutReference?: boolean
   organizationId?: boolean
   costUnitId?: boolean
   ownerId?: boolean
@@ -1456,6 +1512,7 @@ export type ReportSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   description?: boolean
   status?: boolean
   paidAt?: boolean
+  payoutReference?: boolean
   organizationId?: boolean
   costUnitId?: boolean
   ownerId?: boolean
@@ -1475,6 +1532,7 @@ export type ReportSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   description?: boolean
   status?: boolean
   paidAt?: boolean
+  payoutReference?: boolean
   organizationId?: boolean
   costUnitId?: boolean
   ownerId?: boolean
@@ -1494,6 +1552,7 @@ export type ReportSelectScalar = {
   description?: boolean
   status?: boolean
   paidAt?: boolean
+  payoutReference?: boolean
   organizationId?: boolean
   costUnitId?: boolean
   ownerId?: boolean
@@ -1502,7 +1561,7 @@ export type ReportSelectScalar = {
   lastUpdatedAt?: boolean
 }
 
-export type ReportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tag" | "title" | "description" | "status" | "paidAt" | "organizationId" | "costUnitId" | "ownerId" | "bankingDetailsId" | "createdAt" | "lastUpdatedAt", ExtArgs["result"]["report"]>
+export type ReportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "tag" | "title" | "description" | "status" | "paidAt" | "payoutReference" | "organizationId" | "costUnitId" | "ownerId" | "bankingDetailsId" | "createdAt" | "lastUpdatedAt", ExtArgs["result"]["report"]>
 export type ReportInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   costUnit?: boolean | Prisma.CostUnitDefaultArgs<ExtArgs>
@@ -1542,6 +1601,7 @@ export type $ReportPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     description: string | null
     status: $Enums.ReportStatus
     paidAt: Date | null
+    payoutReference: string | null
     organizationId: string
     costUnitId: string
     ownerId: string
@@ -1983,6 +2043,7 @@ export interface ReportFieldRefs {
   readonly description: Prisma.FieldRef<"Report", 'String'>
   readonly status: Prisma.FieldRef<"Report", 'ReportStatus'>
   readonly paidAt: Prisma.FieldRef<"Report", 'DateTime'>
+  readonly payoutReference: Prisma.FieldRef<"Report", 'String'>
   readonly organizationId: Prisma.FieldRef<"Report", 'String'>
   readonly costUnitId: Prisma.FieldRef<"Report", 'String'>
   readonly ownerId: Prisma.FieldRef<"Report", 'String'>

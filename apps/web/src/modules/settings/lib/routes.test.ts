@@ -126,3 +126,26 @@ describe("the billing entry in the settings navigation", () => {
 		expect(others?.every((item) => item.isVisible === undefined)).toBe(true);
 	});
 });
+
+describe("the local project map entry", () => {
+	it("is included in settings navigation only during development", async () => {
+		try {
+			vi.stubEnv("NODE_ENV", "development");
+			vi.resetModules();
+			const { settingsRoutes: developmentRoutes } = await import("./routes");
+			expect(
+				developmentRoutes.flatMap((group) => group.items.map((item) => item.href)),
+			).toContain("/settings/developer/project-map");
+
+			vi.stubEnv("NODE_ENV", "production");
+			vi.resetModules();
+			const { settingsRoutes: productionRoutes } = await import("./routes");
+			expect(
+				productionRoutes.flatMap((group) => group.items.map((item) => item.href)),
+			).not.toContain("/settings/developer/project-map");
+		} finally {
+			vi.unstubAllEnvs();
+			vi.resetModules();
+		}
+	});
+});

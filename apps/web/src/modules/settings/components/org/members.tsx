@@ -16,6 +16,7 @@ import {
 	GridHeader,
 	GridRow,
 	getPinningStyles,
+	Input,
 } from "@reimbursex/ui";
 import { keepPreviousData } from "@tanstack/react-query";
 import {
@@ -36,9 +37,11 @@ import {
 	EllipsisIcon,
 	IdCardIcon,
 	ShieldIcon,
+	Trash2Icon,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import React from "react";
+import React, { useState } from "react";
+import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { api } from "@/trpc/react";
 import { SettingsSubtitle, SettingsTitle } from "../settings-typography";
@@ -67,6 +70,10 @@ function OrgSettingsMembers({
 
 			<div className="mt-12 max-w-full">
 				<MembersGrid />
+			</div>
+
+			<div className="container mt-12 max-w-4xl">
+				<DomainAutoJoinCard />
 			</div>
 		</main>
 	);
@@ -343,6 +350,80 @@ function MembersGrid({ className, ...props }: React.ComponentProps<"div">) {
 				</Grid>
 			</div>
 			<UpdateMemberSheet handle={updateHandle} />
+		</div>
+	);
+}
+
+function DomainAutoJoinCard() {
+	const utils = api.useUtils();
+	const [domain, setDomain] = useState("");
+	const { data: rules = [] } = api.organization.joiningRules.list.useQuery();
+
+	const addDomain = api.organization.joiningRules.addDomain.useMutation({
+		onSuccess: () => {
+			setDomain("");
+			toast.success("Domain auto-join rule added");
+			void utils.organization.joiningRules.list.invalidate();
+		},
+		onError: (err) => {
+			toast.error("Invalid domain", { description: err.message });
+		},
+	});
+
+	const removeRule = api.organization.joiningRules.remove.useMutation({
+		onSuccess: () => {
+			toast.success("Rule removed");
+			void utils.organization.joiningRules.list.invalidate();
+		},
+	});
+
+	return (
+		<div className="space-y-4 rounded-lg border bg-card p-6">
+			<div className="space-y-1">
+				<h3 className="font-semibold text-base">Domain Auto-Join Rules</h3>
+				<p className="text-muted-foreground text-sm">
+					Users with a verified email matching these domains automatically join this
+					organization on sign-in.
+				</p>
+			</div>
+			<form
+				className="flex flex-col gap-2 sm:flex-row"
+				onSubmit={(e) => {
+					e.preventDefault();
+					if (!domain.trim()) return;
+					addDomain.mutate({ domain: domain.trim() });
+				}}
+			>
+				<Input
+					onChange={(e) => setDomain(e.target.value)}
+					placeholder="e.g. vviet.edu.in"
+					value={domain}
+				/>
+				<Button disabled={addDomain.isPending} type="submit" variant="outline">
+					{addDomain.isPending ? "Adding..." : "Add Domain"}
+				</Button>
+			</form>
+			{rules.length > 0 && (
+				<div className="flex flex-wrap gap-2">
+					{rules.map((rule) => (
+						<Badge
+							className="gap-1.5 py-1 pr-1.5 pl-2.5 text-xs"
+							key={rule.id}
+							variant="secondary"
+						>
+							@{rule.value}
+							<button
+								aria-label={`Remove ${rule.value}`}
+								className="cursor-pointer rounded p-0.5 text-muted-foreground hover:bg-muted hover:text-destructive"
+								onClick={() => removeRule.mutate({ id: rule.id })}
+								type="button"
+							>
+								<Trash2Icon className="size-3" />
+							</button>
+						</Badge>
+					))}
+				</div>
+			)}
 		</div>
 	);
 }

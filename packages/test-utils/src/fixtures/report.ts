@@ -8,6 +8,7 @@ export function createReportFixture(overrides?: Partial<Report>): Report {
 		description: null,
 		status: "DRAFT",
 		paidAt: null,
+		payoutReference: null,
 		organizationId: "org_1",
 		costUnitId: "cost_unit_1",
 		ownerId: "user_1",
