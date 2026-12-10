@@ -8,6 +8,7 @@ import {
 } from "@reimbursex/ui";
 import { CirclePlusIcon, SettingsIcon } from "lucide-react";
 import Link from "next/link";
+import { BetaFeedbackButton } from "@/components/beta-feedback-button";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
@@ -27,6 +28,7 @@ function AppNavbar({ className, ...props }: React.ComponentProps<"nav">) {
 					<AppCommandTrigger className={"hidden sm:flex"} />
 				</AppCommandProvider>
 				<div className="ml-auto flex flex-nowrap items-center justify-center gap-1">
+					<BetaFeedbackButton />
 					<ThemeToggle className={"rounded-full"} />
 					<Link
 						className={buttonVariants({

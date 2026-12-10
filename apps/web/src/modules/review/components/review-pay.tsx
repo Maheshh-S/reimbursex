@@ -60,6 +60,24 @@ function ReviewPay({
 			},
 		});
 
+	const { mutate: simulateRazorpay, isPending: isSimulatingRazorpay } =
+		api.report.simulateRazorpayPayout.useMutation({
+			onMutate: () => {
+				toast.info("Initiating Razorpay Test Mode payout...");
+			},
+			onSuccess: (res) => {
+				setOpen(false);
+				toast.success(`Paid via Razorpay Test (${res.payoutReference})`);
+				void utils.report.review.invalidate({ id: reportId });
+				void utils.report.financialSummary.invalidate({ id: reportId });
+				void utils.report.insights.invalidate({ id: reportId });
+				void utils.audit.history.invalidate({ id: reportId });
+			},
+			onError: () => {
+				toast.error("Razorpay test payout failed");
+			},
+		});
+
 	if (financialQuery.isPending || reportQuery.isPending) {
 		return <Button {...props} disabled />;
 	}
@@ -117,13 +135,22 @@ function ReviewPay({
 						<StatusIcons.ACCEPTED />
 					</Button>
 					<Button
-						disabled={isUpdatingStatus || !reportQuery.data}
+						disabled={isUpdatingStatus || isSimulatingRazorpay || !reportQuery.data}
 						onClick={() => {
 							setStatus({ id: reportId, status: "PAID", notify: true });
 						}}
 					>
 						{tHeader("markPaidAction")}
 						<StatusIcons.PAID />
+					</Button>
+					<Button
+						disabled={isUpdatingStatus || isSimulatingRazorpay || !reportQuery.data}
+						onClick={() => simulateRazorpay({ id: reportId })}
+						variant="outline"
+					>
+						{isSimulatingRazorpay
+							? "Processing Razorpay..."
+							: "Pay via Razorpay (Test Mode)"}
 					</Button>
 					<p className="text-muted-foreground text-xs">
 						{tHeader("markPaidWarning")}

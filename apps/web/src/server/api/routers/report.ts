@@ -164,6 +164,34 @@ export const reportRouter = createTRPCRouter({
 			});
 		}),
 
+	simulateRazorpayPayout: reportProcedure("transition").mutation(
+		async ({ ctx }) => {
+			const payoutReference = `pout_rzp_test_${ctx.report.id.slice(0, 8)}`;
+			const updated = await reportService.transition(
+				toReportServiceContext(ctx),
+				ctx.report,
+				{ status: "PAID", notify: true },
+			);
+			await ctx.db.report.update({
+				where: { id: ctx.report.id },
+				data: { payoutReference },
+			});
+
+			const orgSettings = await ctx.db.settings.findUnique({
+				where: { organizationId: ctx.organizationId },
+				select: { webhookUrl: true },
+			});
+			if (orgSettings?.webhookUrl) {
+				void dispatchOrgWebhook(orgSettings.webhookUrl, {
+					title: `Report #${ctx.report.tag} Paid via Razorpay (Test)`,
+					body: `"${ctx.report.title}" settled with reference \`${payoutReference}\`.`,
+				});
+			}
+
+			return { ...updated, payoutReference };
+		},
+	),
+
 	exportToPdf: reportProcedure("read").mutation(({ ctx }) =>
 		reportService.exportToPdf(toReportServiceContext(ctx), ctx.report),
 	),

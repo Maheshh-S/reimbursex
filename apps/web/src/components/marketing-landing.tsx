@@ -1,0 +1,310 @@
+import { Badge, buttonVariants } from "@reimbursex/ui";
+import {
+	ArrowRightIcon,
+	BotIcon,
+	CheckIcon,
+	LockIcon,
+	QrCodeIcon,
+	ReceiptIcon,
+	ShieldCheckIcon,
+} from "lucide-react";
+import Link from "next/link";
+
+const PRICING_TIERS = [
+	{
+		name: "Campus / Beta",
+		price: "₹0",
+		period: "/month",
+		seats: "Up to 10 members",
+		description: "For college clubs, student fests, and early beta teams.",
+		features: [
+			"Unlimited INR expense reports",
+			"S3 receipt storage & inline preview",
+			"Instant UPI QR settlement",
+			"Remote Streamable HTTP MCP (/api/mcp)",
+		],
+		cta: "Start Free",
+		href: "/auth",
+		highlighted: false,
+	},
+	{
+		name: "Starter",
+		price: "₹999",
+		period: "/month",
+		seats: "Up to 10 seats",
+		description: "For fast-moving Indian startups & lean finance teams.",
+		features: [
+			"Everything in Campus / Beta",
+			"Cost Center budget caps & alerts",
+			"Duplicate & 15-char GSTIN guard",
+			"Slack & Discord webhook alerts",
+		],
+		cta: "Start 14-Day Free Trial",
+		href: "/auth",
+		highlighted: true,
+	},
+	{
+		name: "Growth",
+		price: "₹2,499",
+		period: "/month",
+		seats: "Up to 25 seats",
+		description: "For scaling teams automating onboarding and payouts.",
+		features: [
+			"Everything in Starter",
+			"Domain Auto-Join rules (@company.in)",
+			"UTR & Razorpay payout tracking",
+			"Hono PDFKit & CSV audit exports",
+		],
+		cta: "Start 14-Day Free Trial",
+		href: "/auth",
+		highlighted: false,
+	},
+	{
+		name: "Scale",
+		price: "₹6,999",
+		period: "/month",
+		seats: "Up to 100 seats",
+		description: "For multi-club campuses & multi-department organizations.",
+		features: [
+			"Everything in Growth",
+			"Upstash Redis rate-limited MCP",
+			"AES-256-GCM banking snapshots",
+			"Priority onboarding & SLA",
+		],
+		cta: "Get Started",
+		href: "/auth",
+		highlighted: false,
+	},
+];
+
+export function MarketingNavbar() {
+	return (
+		<header className="sticky top-0 z-30 border-b bg-background/90 backdrop-blur-md">
+			<div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
+				<Link
+					className="flex items-center gap-2 font-semibold text-base tracking-tight"
+					href="/welcome"
+				>
+					<span className="flex size-7 items-center justify-center rounded-md bg-foreground font-bold text-background text-xs">
+						R
+					</span>
+					<span>ReimburseX</span>
+				</Link>
+				<nav className="flex items-center gap-6 text-sm">
+					<Link
+						className="text-muted-foreground transition-colors hover:text-foreground"
+						href="/welcome#how-it-works"
+					>
+						How it works
+					</Link>
+					<Link
+						className="text-muted-foreground transition-colors hover:text-foreground"
+						href="/pricing"
+					>
+						Pricing
+					</Link>
+					<Link
+						className={buttonVariants({ size: "sm", variant: "outline" })}
+						href="/auth"
+					>
+						Sign in
+					</Link>
+				</nav>
+			</div>
+		</header>
+	);
+}
+
+export function PricingSection() {
+	return (
+		<section className="mx-auto max-w-6xl px-6 py-20" id="pricing">
+			<div className="mx-auto max-w-2xl text-center">
+				<Badge variant="secondary">Transparent INR Pricing</Badge>
+				<h2 className="mt-3 font-bold text-3xl tracking-tight sm:text-4xl">
+					Zero AI markup. Pay only for seats.
+				</h2>
+				<p className="mt-3 text-muted-foreground text-sm sm:text-base">
+					Because your team brings its own Claude, Cursor, or ChatGPT subscription
+					via MCP, we never charge token markups.
+				</p>
+			</div>
+
+			<div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+				{PRICING_TIERS.map((tier) => (
+					<div
+						className={`flex flex-col justify-between rounded-xl border p-6 ${
+							tier.highlighted
+								? "border-foreground bg-card shadow-md ring-1 ring-foreground/10"
+								: "bg-card"
+						}`}
+						key={tier.name}
+					>
+						<div>
+							<div className="flex items-center justify-between">
+								<h3 className="font-semibold text-base">{tier.name}</h3>
+								{tier.highlighted && (
+									<Badge className="text-[11px]" variant="default">
+										Popular
+									</Badge>
+								)}
+							</div>
+							<div className="mt-4 flex items-baseline gap-1">
+								<span className="font-bold text-3xl tracking-tight">{tier.price}</span>
+								<span className="text-muted-foreground text-xs">{tier.period}</span>
+							</div>
+							<p className="mt-1 font-medium text-muted-foreground text-xs">
+								{tier.seats}
+							</p>
+							<p className="mt-3 text-muted-foreground text-xs leading-relaxed">
+								{tier.description}
+							</p>
+							<ul className="mt-5 space-y-2.5 text-xs">
+								{tier.features.map((feat) => (
+									<li className="flex items-start gap-2" key={feat}>
+										<CheckIcon className="mt-0.5 size-3.5 shrink-0 text-emerald-600" />
+										<span>{feat}</span>
+									</li>
+								))}
+							</ul>
+						</div>
+						<Link
+							className={buttonVariants({
+								className: "mt-6 w-full",
+								variant: tier.highlighted ? "default" : "outline",
+								size: "sm",
+							})}
+							href={tier.href}
+						>
+							{tier.cta}
+						</Link>
+					</div>
+				))}
+			</div>
+		</section>
+	);
+}
+
+export function MarketingLanding() {
+	return (
+		<div className="min-h-screen bg-background text-foreground">
+			<MarketingNavbar />
+
+			{/* Hero */}
+			<section className="mx-auto max-w-5xl px-6 pt-20 pb-16 text-center">
+				<Badge className="gap-1.5" variant="outline">
+					<span className="size-2 rounded-full bg-emerald-500" />
+					MCP-Native • INR (₹) • UPI QR &amp; GST Ready
+				</Badge>
+				<h1 className="mx-auto mt-5 max-w-3xl font-bold text-4xl tracking-tight sm:text-5xl">
+					Indian expense reimbursements that run on Claude, with zero AI inside.
+				</h1>
+				<p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground leading-relaxed sm:text-lg">
+					Stop chasing crumpled GST bills and spreadsheets. Students and employees
+					prompt Claude or Cursor to file claims; finance teams verify receipts,
+					enforce budgets, and settle in one scan via UPI QR.
+				</p>
+				<div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+					<Link className={buttonVariants({ size: "lg" })} href="/auth">
+						Start Free Workspace
+						<ArrowRightIcon className="size-4" />
+					</Link>
+					<Link
+						className={buttonVariants({ size: "lg", variant: "outline" })}
+						href="/pricing"
+					>
+						View INR Pricing
+					</Link>
+				</div>
+				<p className="mt-4 text-muted-foreground text-xs">
+					Live Demo Account: <code className="font-mono">demo@maheshs.site</code> /{" "}
+					<code className="font-mono">Demo@1234567</code>
+				</p>
+			</section>
+
+			{/* How It Works */}
+			<section className="border-y bg-muted/20 px-6 py-16" id="how-it-works">
+				<div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
+					<div className="rounded-xl border bg-card p-6">
+						<BotIcon className="size-5 text-foreground" />
+						<h3 className="mt-4 font-semibold text-base">
+							1. Prompt Claude or Cursor
+						</h3>
+						<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+							Connect your remote MCP URL once. Describe an expense or drop a bill in
+							Claude — it matches your Cost Center and submits.
+						</p>
+					</div>
+					<div className="rounded-xl border bg-card p-6">
+						<ShieldCheckIcon className="size-5 text-foreground" />
+						<h3 className="mt-4 font-semibold text-base">
+							2. Automated Finance Guardrails
+						</h3>
+						<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+							Built-in duplicate claim detection, 15-char GSTIN checksum checks, Cost
+							Center budget bars, and inline S3 receipt previews.
+						</p>
+					</div>
+					<div className="rounded-xl border bg-card p-6">
+						<QrCodeIcon className="size-5 text-foreground" />
+						<h3 className="mt-4 font-semibold text-base">
+							3. Instant UPI QR &amp; UTR Settlement
+						</h3>
+						<p className="mt-2 text-muted-foreground text-sm leading-relaxed">
+							Approve in one click, scan the generated UPI QR or simulate Razorpay
+							payouts, record UTR numbers, and export clean INR PDFs.
+						</p>
+					</div>
+				</div>
+			</section>
+
+			{/* Security Strip */}
+			<section className="mx-auto max-w-6xl px-6 pt-16">
+				<div className="grid gap-4 rounded-xl border bg-muted/20 p-6 sm:grid-cols-3">
+					<div className="flex items-start gap-3">
+						<LockIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+						<div>
+							<p className="font-medium text-sm">AES-256-GCM Encrypted Payouts</p>
+							<p className="text-muted-foreground text-xs">
+								UPI IDs &amp; IFSC details encrypted at rest + immutable submission
+								snapshots.
+							</p>
+						</div>
+					</div>
+					<div className="flex items-start gap-3">
+						<ReceiptIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+						<div>
+							<p className="font-medium text-sm">S3 Receipt Proxy</p>
+							<p className="text-muted-foreground text-xs">
+								Authenticated inline GST invoice previews with zero CORS failures.
+							</p>
+						</div>
+					</div>
+					<div className="flex items-start gap-3">
+						<ShieldCheckIcon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+						<div>
+							<p className="font-medium text-sm">Multi-Tenant RBAC</p>
+							<p className="text-muted-foreground text-xs">
+								Strict Owner, Admin, and Member isolation + domain auto-join rules.
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<PricingSection />
+
+			<footer className="border-t py-8 text-center text-muted-foreground text-xs">
+				<p>
+					ReimburseX • Built for Indian Teams &amp; Campus Organizations •{" "}
+					<Link className="underline" href="/legal/privacy-policy">
+						Privacy
+					</Link>{" "}
+					•{" "}
+					<Link className="underline" href="/legal/terms-of-use">
+						Terms
+					</Link>
+				</p>
+			</footer>
+		</div>
+	);
+}
