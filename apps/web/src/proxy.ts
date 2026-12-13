@@ -20,6 +20,7 @@ const KNOWN_APP_PREFIXES = [
 	"/accept-invitation",
 	"/mcp",
 	"/legal",
+	"/r",
 ];
 
 function isKnownPath(pathname: string): boolean {

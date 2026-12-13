@@ -1,5 +1,16 @@
 // Multi-tenancy models, managed by the better-auth organization plugin
 
+enum OrgType {
+  STARTUP
+  ENTERPRISE
+  COLLEGE_CLUB
+  SCHOOL
+  NGO
+  AGENCY
+  COMMUNITY
+  CUSTOM
+}
+
 model Organization {
   id        String   @id
   name      String
@@ -7,6 +18,11 @@ model Organization {
   logo      String?
   metadata  String?
   createdAt DateTime
+
+  orgType       OrgType @default(STARTUP)
+  baseCurrency  String  @default("INR")
+  defaultLocale String  @default("en")
+  countryCode   String?
 
   // Last Report.tag issued to this organization. Incremented atomically when
   // a report is created, which is what makes report numbers per-org.

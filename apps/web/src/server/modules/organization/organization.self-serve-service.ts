@@ -1,10 +1,11 @@
 import "server-only";
-import type { PrismaClient } from "@reimbursex/db";
+import type { OrgType, PrismaClient } from "@reimbursex/db";
 import { TRPCError } from "@trpc/server";
 import { logger } from "@/lib/logger";
 import { createOrganizationSlug, SELF_SERVE_REFUSAL } from "@/lib/organization";
 import { billingRepository } from "@/server/modules/billing/billing.repository";
 import type { TrialStarted } from "@/server/modules/billing/billing.trial";
+import { ORG_PRESETS } from "./org-presets";
 import { refuseSelfServeCreation } from "./organization.self-serve";
 
 /**
@@ -259,7 +260,13 @@ async function settleTrial(
 export async function createSelfServeOrganization(
 	deps: SelfServeDependencies,
 	actor: { userId: string },
-	input: { name: string },
+	input: {
+		name: string;
+		orgType?: OrgType;
+		baseCurrency?: string;
+		defaultLocale?: string;
+		countryCode?: string;
+	},
 ): Promise<{ id: string }> {
 	const user = await deps.db.user.findUnique({
 		where: { id: actor.userId },
@@ -280,6 +287,71 @@ export async function createSelfServeOrganization(
 	const organization = await createWithFreeSlug(deps, input.name, actor.userId);
 
 	await settleTrial(deps, organization.id, actor.userId);
+
+	// Personalize the workspace from onboarding choices (org type, currency,
+	// language) and seed tailored Cost Centers + policy guardrails.
+	const orgType: OrgType = input.orgType ?? "STARTUP";
+	const baseCurrency = input.baseCurrency ?? "INR";
+	const defaultLocale = input.defaultLocale ?? "en";
+	const preset = ORG_PRESETS[orgType];
+
+	try {
+		await deps.db.organization.update({
+			where: { id: organization.id },
+			data: {
+				orgType,
+				baseCurrency,
+				defaultLocale,
+				countryCode: input.countryCode ?? null,
+			},
+		});
+
+		await deps.db.settings.upsert({
+			where: { organizationId: organization.id },
+			update: {
+				receiptRequiredAbove: preset.policies.receiptRequiredAbove,
+				enforceBudgetCap: preset.policies.enforceBudgetCap,
+				preventSelfApproval: preset.policies.preventSelfApproval,
+			},
+			create: {
+				organizationId: organization.id,
+				receiptRequiredAbove: preset.policies.receiptRequiredAbove,
+				enforceBudgetCap: preset.policies.enforceBudgetCap,
+				preventSelfApproval: preset.policies.preventSelfApproval,
+			},
+		});
+
+		for (const cc of preset.costCenters) {
+			await deps.db.costUnit.create({
+				data: {
+					organizationId: organization.id,
+					tag: cc.tag,
+					title: cc.title,
+					color: cc.color,
+					examples: [],
+				},
+			});
+		}
+
+		await deps.db.preferences.upsert({
+			where: { userId: actor.userId },
+			update: {
+				locale: defaultLocale,
+				preferredCurrency: baseCurrency,
+			},
+			create: {
+				userId: actor.userId,
+				locale: defaultLocale,
+				preferredCurrency: baseCurrency,
+			},
+		});
+	} catch (error) {
+		logger.error("Could not apply organization onboarding presets", {
+			organizationId: organization.id,
+			userId: actor.userId,
+			error: error instanceof Error ? error.message : String(error),
+		});
+	}
 
 	// So the next session opens here rather than in whichever organization they
 	// happened to join first. Best-effort: the organization exists and its

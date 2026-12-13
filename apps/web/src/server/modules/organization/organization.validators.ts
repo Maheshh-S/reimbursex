@@ -24,8 +24,23 @@ export type UpdateOrganizationInput = z.infer<typeof updateOrganizationSchema>;
  * from whoever created it would open its expense and banking data to everyone
  * in their Microsoft tenant without them choosing it (ADR-0008).
  */
+export const orgTypeSchema = z.enum([
+	"STARTUP",
+	"ENTERPRISE",
+	"COLLEGE_CLUB",
+	"SCHOOL",
+	"NGO",
+	"AGENCY",
+	"COMMUNITY",
+	"CUSTOM",
+]);
+
 export const createSelfServeOrganizationSchema = z.object({
 	name: z.string().trim().min(1).max(100),
+	orgType: orgTypeSchema.optional(),
+	baseCurrency: z.string().trim().toUpperCase().length(3).optional(),
+	defaultLocale: z.enum(["en", "hi", "de", "es", "fr", "ja", "ar"]).optional(),
+	countryCode: z.string().trim().toUpperCase().length(2).optional(),
 });
 
 export type CreateSelfServeOrganizationInput = z.infer<

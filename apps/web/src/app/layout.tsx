@@ -1,5 +1,6 @@
 import "@/styles/globals.css";
 
+import { isRtlLocale } from "@reimbursex/i18n";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
@@ -82,7 +83,12 @@ export default async function RootLayout({
 	const locale = await getLocale();
 
 	return (
-		<html className={inter.variable} lang={locale} suppressHydrationWarning>
+		<html
+			className={inter.variable}
+			dir={isRtlLocale(locale) ? "rtl" : "ltr"}
+			lang={locale}
+			suppressHydrationWarning
+		>
 			<head>
 				{/* Injects runtime public env before deferred client bundles run. */}
 				<PublicEnvScript />

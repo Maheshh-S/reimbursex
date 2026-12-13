@@ -28,16 +28,26 @@ export type AggregateExpense = {
 
 export type ExpenseAvgAggregateOutputType = {
   amount: runtime.Decimal | null
+  originalAmount: runtime.Decimal | null
+  fxRate: runtime.Decimal | null
+  taxAmount: runtime.Decimal | null
 }
 
 export type ExpenseSumAggregateOutputType = {
   amount: runtime.Decimal | null
+  originalAmount: runtime.Decimal | null
+  fxRate: runtime.Decimal | null
+  taxAmount: runtime.Decimal | null
 }
 
 export type ExpenseMinAggregateOutputType = {
   id: string | null
   description: string | null
   amount: runtime.Decimal | null
+  originalAmount: runtime.Decimal | null
+  originalCurrency: string | null
+  fxRate: runtime.Decimal | null
+  taxAmount: runtime.Decimal | null
   startDate: Date | null
   endDate: Date | null
   type: $Enums.ExpenseType | null
@@ -48,6 +58,10 @@ export type ExpenseMaxAggregateOutputType = {
   id: string | null
   description: string | null
   amount: runtime.Decimal | null
+  originalAmount: runtime.Decimal | null
+  originalCurrency: string | null
+  fxRate: runtime.Decimal | null
+  taxAmount: runtime.Decimal | null
   startDate: Date | null
   endDate: Date | null
   type: $Enums.ExpenseType | null
@@ -58,6 +72,10 @@ export type ExpenseCountAggregateOutputType = {
   id: number
   description: number
   amount: number
+  originalAmount: number
+  originalCurrency: number
+  fxRate: number
+  taxAmount: number
   startDate: number
   endDate: number
   type: number
@@ -69,16 +87,26 @@ export type ExpenseCountAggregateOutputType = {
 
 export type ExpenseAvgAggregateInputType = {
   amount?: true
+  originalAmount?: true
+  fxRate?: true
+  taxAmount?: true
 }
 
 export type ExpenseSumAggregateInputType = {
   amount?: true
+  originalAmount?: true
+  fxRate?: true
+  taxAmount?: true
 }
 
 export type ExpenseMinAggregateInputType = {
   id?: true
   description?: true
   amount?: true
+  originalAmount?: true
+  originalCurrency?: true
+  fxRate?: true
+  taxAmount?: true
   startDate?: true
   endDate?: true
   type?: true
@@ -89,6 +117,10 @@ export type ExpenseMaxAggregateInputType = {
   id?: true
   description?: true
   amount?: true
+  originalAmount?: true
+  originalCurrency?: true
+  fxRate?: true
+  taxAmount?: true
   startDate?: true
   endDate?: true
   type?: true
@@ -99,6 +131,10 @@ export type ExpenseCountAggregateInputType = {
   id?: true
   description?: true
   amount?: true
+  originalAmount?: true
+  originalCurrency?: true
+  fxRate?: true
+  taxAmount?: true
   startDate?: true
   endDate?: true
   type?: true
@@ -197,6 +233,10 @@ export type ExpenseGroupByOutputType = {
   id: string
   description: string | null
   amount: runtime.Decimal
+  originalAmount: runtime.Decimal | null
+  originalCurrency: string | null
+  fxRate: runtime.Decimal
+  taxAmount: runtime.Decimal | null
   startDate: Date
   endDate: Date
   type: $Enums.ExpenseType
@@ -231,6 +271,10 @@ export type ExpenseWhereInput = {
   id?: Prisma.StringFilter<"Expense"> | string
   description?: Prisma.StringNullableFilter<"Expense"> | string | null
   amount?: Prisma.DecimalFilter<"Expense"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: Prisma.DecimalNullableFilter<"Expense"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: Prisma.StringNullableFilter<"Expense"> | string | null
+  fxRate?: Prisma.DecimalFilter<"Expense"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalNullableFilter<"Expense"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Prisma.DateTimeFilter<"Expense"> | Date | string
   endDate?: Prisma.DateTimeFilter<"Expense"> | Date | string
   type?: Prisma.EnumExpenseTypeFilter<"Expense"> | $Enums.ExpenseType
@@ -246,6 +290,10 @@ export type ExpenseOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   amount?: Prisma.SortOrder
+  originalAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  originalCurrency?: Prisma.SortOrderInput | Prisma.SortOrder
+  fxRate?: Prisma.SortOrder
+  taxAmount?: Prisma.SortOrderInput | Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -264,6 +312,10 @@ export type ExpenseWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.ExpenseWhereInput | Prisma.ExpenseWhereInput[]
   description?: Prisma.StringNullableFilter<"Expense"> | string | null
   amount?: Prisma.DecimalFilter<"Expense"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: Prisma.DecimalNullableFilter<"Expense"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: Prisma.StringNullableFilter<"Expense"> | string | null
+  fxRate?: Prisma.DecimalFilter<"Expense"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalNullableFilter<"Expense"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Prisma.DateTimeFilter<"Expense"> | Date | string
   endDate?: Prisma.DateTimeFilter<"Expense"> | Date | string
   type?: Prisma.EnumExpenseTypeFilter<"Expense"> | $Enums.ExpenseType
@@ -279,6 +331,10 @@ export type ExpenseOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   amount?: Prisma.SortOrder
+  originalAmount?: Prisma.SortOrderInput | Prisma.SortOrder
+  originalCurrency?: Prisma.SortOrderInput | Prisma.SortOrder
+  fxRate?: Prisma.SortOrder
+  taxAmount?: Prisma.SortOrderInput | Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -298,6 +354,10 @@ export type ExpenseScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"Expense"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"Expense"> | string | null
   amount?: Prisma.DecimalWithAggregatesFilter<"Expense"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: Prisma.DecimalNullableWithAggregatesFilter<"Expense"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: Prisma.StringNullableWithAggregatesFilter<"Expense"> | string | null
+  fxRate?: Prisma.DecimalWithAggregatesFilter<"Expense"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalNullableWithAggregatesFilter<"Expense"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Prisma.DateTimeWithAggregatesFilter<"Expense"> | Date | string
   endDate?: Prisma.DateTimeWithAggregatesFilter<"Expense"> | Date | string
   type?: Prisma.EnumExpenseTypeWithAggregatesFilter<"Expense"> | $Enums.ExpenseType
@@ -309,6 +369,10 @@ export type ExpenseCreateInput = {
   id?: string
   description?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: string | null
+  fxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate: Date | string
   endDate: Date | string
   type: $Enums.ExpenseType
@@ -323,6 +387,10 @@ export type ExpenseUncheckedCreateInput = {
   id?: string
   description?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: string | null
+  fxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate: Date | string
   endDate: Date | string
   type: $Enums.ExpenseType
@@ -337,6 +405,10 @@ export type ExpenseUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   type?: Prisma.EnumExpenseTypeFieldUpdateOperationsInput | $Enums.ExpenseType
@@ -351,6 +423,10 @@ export type ExpenseUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   type?: Prisma.EnumExpenseTypeFieldUpdateOperationsInput | $Enums.ExpenseType
@@ -365,6 +441,10 @@ export type ExpenseCreateManyInput = {
   id?: string
   description?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: string | null
+  fxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate: Date | string
   endDate: Date | string
   type: $Enums.ExpenseType
@@ -376,6 +456,10 @@ export type ExpenseUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   type?: Prisma.EnumExpenseTypeFieldUpdateOperationsInput | $Enums.ExpenseType
@@ -386,6 +470,10 @@ export type ExpenseUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   type?: Prisma.EnumExpenseTypeFieldUpdateOperationsInput | $Enums.ExpenseType
@@ -407,6 +495,10 @@ export type ExpenseCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   description?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  originalAmount?: Prisma.SortOrder
+  originalCurrency?: Prisma.SortOrder
+  fxRate?: Prisma.SortOrder
+  taxAmount?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -416,12 +508,19 @@ export type ExpenseCountOrderByAggregateInput = {
 
 export type ExpenseAvgOrderByAggregateInput = {
   amount?: Prisma.SortOrder
+  originalAmount?: Prisma.SortOrder
+  fxRate?: Prisma.SortOrder
+  taxAmount?: Prisma.SortOrder
 }
 
 export type ExpenseMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   description?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  originalAmount?: Prisma.SortOrder
+  originalCurrency?: Prisma.SortOrder
+  fxRate?: Prisma.SortOrder
+  taxAmount?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -432,6 +531,10 @@ export type ExpenseMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   description?: Prisma.SortOrder
   amount?: Prisma.SortOrder
+  originalAmount?: Prisma.SortOrder
+  originalCurrency?: Prisma.SortOrder
+  fxRate?: Prisma.SortOrder
+  taxAmount?: Prisma.SortOrder
   startDate?: Prisma.SortOrder
   endDate?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -440,6 +543,9 @@ export type ExpenseMinOrderByAggregateInput = {
 
 export type ExpenseSumOrderByAggregateInput = {
   amount?: Prisma.SortOrder
+  originalAmount?: Prisma.SortOrder
+  fxRate?: Prisma.SortOrder
+  taxAmount?: Prisma.SortOrder
 }
 
 export type ExpenseScalarRelationFilter = {
@@ -547,6 +653,10 @@ export type ExpenseCreateWithoutReportInput = {
   id?: string
   description?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: string | null
+  fxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate: Date | string
   endDate: Date | string
   type: $Enums.ExpenseType
@@ -560,6 +670,10 @@ export type ExpenseUncheckedCreateWithoutReportInput = {
   id?: string
   description?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: string | null
+  fxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate: Date | string
   endDate: Date | string
   type: $Enums.ExpenseType
@@ -602,6 +716,10 @@ export type ExpenseScalarWhereInput = {
   id?: Prisma.StringFilter<"Expense"> | string
   description?: Prisma.StringNullableFilter<"Expense"> | string | null
   amount?: Prisma.DecimalFilter<"Expense"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: Prisma.DecimalNullableFilter<"Expense"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: Prisma.StringNullableFilter<"Expense"> | string | null
+  fxRate?: Prisma.DecimalFilter<"Expense"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.DecimalNullableFilter<"Expense"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Prisma.DateTimeFilter<"Expense"> | Date | string
   endDate?: Prisma.DateTimeFilter<"Expense"> | Date | string
   type?: Prisma.EnumExpenseTypeFilter<"Expense"> | $Enums.ExpenseType
@@ -613,6 +731,10 @@ export type ExpenseCreateWithoutTravelDetailInput = {
   id?: string
   description?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: string | null
+  fxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate: Date | string
   endDate: Date | string
   type: $Enums.ExpenseType
@@ -626,6 +748,10 @@ export type ExpenseUncheckedCreateWithoutTravelDetailInput = {
   id?: string
   description?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: string | null
+  fxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate: Date | string
   endDate: Date | string
   type: $Enums.ExpenseType
@@ -655,6 +781,10 @@ export type ExpenseUpdateWithoutTravelDetailInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   type?: Prisma.EnumExpenseTypeFieldUpdateOperationsInput | $Enums.ExpenseType
@@ -668,6 +798,10 @@ export type ExpenseUncheckedUpdateWithoutTravelDetailInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   type?: Prisma.EnumExpenseTypeFieldUpdateOperationsInput | $Enums.ExpenseType
@@ -681,6 +815,10 @@ export type ExpenseCreateWithoutFoodDetailInput = {
   id?: string
   description?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: string | null
+  fxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate: Date | string
   endDate: Date | string
   type: $Enums.ExpenseType
@@ -694,6 +832,10 @@ export type ExpenseUncheckedCreateWithoutFoodDetailInput = {
   id?: string
   description?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: string | null
+  fxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate: Date | string
   endDate: Date | string
   type: $Enums.ExpenseType
@@ -723,6 +865,10 @@ export type ExpenseUpdateWithoutFoodDetailInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   type?: Prisma.EnumExpenseTypeFieldUpdateOperationsInput | $Enums.ExpenseType
@@ -736,6 +882,10 @@ export type ExpenseUncheckedUpdateWithoutFoodDetailInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   type?: Prisma.EnumExpenseTypeFieldUpdateOperationsInput | $Enums.ExpenseType
@@ -749,6 +899,10 @@ export type ExpenseCreateWithoutAttachmentsInput = {
   id?: string
   description?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: string | null
+  fxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate: Date | string
   endDate: Date | string
   type: $Enums.ExpenseType
@@ -762,6 +916,10 @@ export type ExpenseUncheckedCreateWithoutAttachmentsInput = {
   id?: string
   description?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: string | null
+  fxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate: Date | string
   endDate: Date | string
   type: $Enums.ExpenseType
@@ -791,6 +949,10 @@ export type ExpenseUpdateWithoutAttachmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   type?: Prisma.EnumExpenseTypeFieldUpdateOperationsInput | $Enums.ExpenseType
@@ -804,6 +966,10 @@ export type ExpenseUncheckedUpdateWithoutAttachmentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   type?: Prisma.EnumExpenseTypeFieldUpdateOperationsInput | $Enums.ExpenseType
@@ -817,6 +983,10 @@ export type ExpenseCreateManyReportInput = {
   id?: string
   description?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: string | null
+  fxRate?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate: Date | string
   endDate: Date | string
   type: $Enums.ExpenseType
@@ -827,6 +997,10 @@ export type ExpenseUpdateWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   type?: Prisma.EnumExpenseTypeFieldUpdateOperationsInput | $Enums.ExpenseType
@@ -840,6 +1014,10 @@ export type ExpenseUncheckedUpdateWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   type?: Prisma.EnumExpenseTypeFieldUpdateOperationsInput | $Enums.ExpenseType
@@ -853,6 +1031,10 @@ export type ExpenseUncheckedUpdateManyWithoutReportInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  originalAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  originalCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fxRate?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  taxAmount?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   startDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   endDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   type?: Prisma.EnumExpenseTypeFieldUpdateOperationsInput | $Enums.ExpenseType
@@ -894,6 +1076,10 @@ export type ExpenseSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   id?: boolean
   description?: boolean
   amount?: boolean
+  originalAmount?: boolean
+  originalCurrency?: boolean
+  fxRate?: boolean
+  taxAmount?: boolean
   startDate?: boolean
   endDate?: boolean
   type?: boolean
@@ -910,6 +1096,10 @@ export type ExpenseSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   description?: boolean
   amount?: boolean
+  originalAmount?: boolean
+  originalCurrency?: boolean
+  fxRate?: boolean
+  taxAmount?: boolean
   startDate?: boolean
   endDate?: boolean
   type?: boolean
@@ -922,6 +1112,10 @@ export type ExpenseSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   id?: boolean
   description?: boolean
   amount?: boolean
+  originalAmount?: boolean
+  originalCurrency?: boolean
+  fxRate?: boolean
+  taxAmount?: boolean
   startDate?: boolean
   endDate?: boolean
   type?: boolean
@@ -934,6 +1128,10 @@ export type ExpenseSelectScalar = {
   id?: boolean
   description?: boolean
   amount?: boolean
+  originalAmount?: boolean
+  originalCurrency?: boolean
+  fxRate?: boolean
+  taxAmount?: boolean
   startDate?: boolean
   endDate?: boolean
   type?: boolean
@@ -941,7 +1139,7 @@ export type ExpenseSelectScalar = {
   reportId?: boolean
 }
 
-export type ExpenseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "description" | "amount" | "startDate" | "endDate" | "type" | "meta" | "reportId", ExtArgs["result"]["expense"]>
+export type ExpenseOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "description" | "amount" | "originalAmount" | "originalCurrency" | "fxRate" | "taxAmount" | "startDate" | "endDate" | "type" | "meta" | "reportId", ExtArgs["result"]["expense"]>
 export type ExpenseInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   travelDetail?: boolean | Prisma.Expense$travelDetailArgs<ExtArgs>
   foodDetail?: boolean | Prisma.Expense$foodDetailArgs<ExtArgs>
@@ -968,6 +1166,10 @@ export type $ExpensePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     id: string
     description: string | null
     amount: runtime.Decimal
+    originalAmount: runtime.Decimal | null
+    originalCurrency: string | null
+    fxRate: runtime.Decimal
+    taxAmount: runtime.Decimal | null
     startDate: Date
     endDate: Date
     type: $Enums.ExpenseType
@@ -1403,6 +1605,10 @@ export interface ExpenseFieldRefs {
   readonly id: Prisma.FieldRef<"Expense", 'String'>
   readonly description: Prisma.FieldRef<"Expense", 'String'>
   readonly amount: Prisma.FieldRef<"Expense", 'Decimal'>
+  readonly originalAmount: Prisma.FieldRef<"Expense", 'Decimal'>
+  readonly originalCurrency: Prisma.FieldRef<"Expense", 'String'>
+  readonly fxRate: Prisma.FieldRef<"Expense", 'Decimal'>
+  readonly taxAmount: Prisma.FieldRef<"Expense", 'Decimal'>
   readonly startDate: Prisma.FieldRef<"Expense", 'DateTime'>
   readonly endDate: Prisma.FieldRef<"Expense", 'DateTime'>
   readonly type: Prisma.FieldRef<"Expense", 'ExpenseType'>

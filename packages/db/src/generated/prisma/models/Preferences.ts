@@ -29,6 +29,7 @@ export type PreferencesMinAggregateOutputType = {
   userId: string | null
   notifications: $Enums.NotificationPreference | null
   locale: string | null
+  preferredCurrency: string | null
 }
 
 export type PreferencesMaxAggregateOutputType = {
@@ -36,6 +37,7 @@ export type PreferencesMaxAggregateOutputType = {
   userId: string | null
   notifications: $Enums.NotificationPreference | null
   locale: string | null
+  preferredCurrency: string | null
 }
 
 export type PreferencesCountAggregateOutputType = {
@@ -43,6 +45,7 @@ export type PreferencesCountAggregateOutputType = {
   userId: number
   notifications: number
   locale: number
+  preferredCurrency: number
   _all: number
 }
 
@@ -52,6 +55,7 @@ export type PreferencesMinAggregateInputType = {
   userId?: true
   notifications?: true
   locale?: true
+  preferredCurrency?: true
 }
 
 export type PreferencesMaxAggregateInputType = {
@@ -59,6 +63,7 @@ export type PreferencesMaxAggregateInputType = {
   userId?: true
   notifications?: true
   locale?: true
+  preferredCurrency?: true
 }
 
 export type PreferencesCountAggregateInputType = {
@@ -66,6 +71,7 @@ export type PreferencesCountAggregateInputType = {
   userId?: true
   notifications?: true
   locale?: true
+  preferredCurrency?: true
   _all?: true
 }
 
@@ -146,6 +152,7 @@ export type PreferencesGroupByOutputType = {
   userId: string
   notifications: $Enums.NotificationPreference
   locale: string
+  preferredCurrency: string | null
   _count: PreferencesCountAggregateOutputType | null
   _min: PreferencesMinAggregateOutputType | null
   _max: PreferencesMaxAggregateOutputType | null
@@ -174,6 +181,7 @@ export type PreferencesWhereInput = {
   userId?: Prisma.StringFilter<"Preferences"> | string
   notifications?: Prisma.EnumNotificationPreferenceFilter<"Preferences"> | $Enums.NotificationPreference
   locale?: Prisma.StringFilter<"Preferences"> | string
+  preferredCurrency?: Prisma.StringNullableFilter<"Preferences"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
@@ -182,6 +190,7 @@ export type PreferencesOrderByWithRelationInput = {
   userId?: Prisma.SortOrder
   notifications?: Prisma.SortOrder
   locale?: Prisma.SortOrder
+  preferredCurrency?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
 }
 
@@ -193,6 +202,7 @@ export type PreferencesWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.PreferencesWhereInput | Prisma.PreferencesWhereInput[]
   notifications?: Prisma.EnumNotificationPreferenceFilter<"Preferences"> | $Enums.NotificationPreference
   locale?: Prisma.StringFilter<"Preferences"> | string
+  preferredCurrency?: Prisma.StringNullableFilter<"Preferences"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id" | "userId">
 
@@ -201,6 +211,7 @@ export type PreferencesOrderByWithAggregationInput = {
   userId?: Prisma.SortOrder
   notifications?: Prisma.SortOrder
   locale?: Prisma.SortOrder
+  preferredCurrency?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.PreferencesCountOrderByAggregateInput
   _max?: Prisma.PreferencesMaxOrderByAggregateInput
   _min?: Prisma.PreferencesMinOrderByAggregateInput
@@ -214,12 +225,14 @@ export type PreferencesScalarWhereWithAggregatesInput = {
   userId?: Prisma.StringWithAggregatesFilter<"Preferences"> | string
   notifications?: Prisma.EnumNotificationPreferenceWithAggregatesFilter<"Preferences"> | $Enums.NotificationPreference
   locale?: Prisma.StringWithAggregatesFilter<"Preferences"> | string
+  preferredCurrency?: Prisma.StringNullableWithAggregatesFilter<"Preferences"> | string | null
 }
 
 export type PreferencesCreateInput = {
   id?: string
   notifications?: $Enums.NotificationPreference
   locale?: string
+  preferredCurrency?: string | null
   user: Prisma.UserCreateNestedOneWithoutPreferencesInput
 }
 
@@ -228,12 +241,14 @@ export type PreferencesUncheckedCreateInput = {
   userId: string
   notifications?: $Enums.NotificationPreference
   locale?: string
+  preferredCurrency?: string | null
 }
 
 export type PreferencesUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   notifications?: Prisma.EnumNotificationPreferenceFieldUpdateOperationsInput | $Enums.NotificationPreference
   locale?: Prisma.StringFieldUpdateOperationsInput | string
+  preferredCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutPreferencesNestedInput
 }
 
@@ -242,6 +257,7 @@ export type PreferencesUncheckedUpdateInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   notifications?: Prisma.EnumNotificationPreferenceFieldUpdateOperationsInput | $Enums.NotificationPreference
   locale?: Prisma.StringFieldUpdateOperationsInput | string
+  preferredCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PreferencesCreateManyInput = {
@@ -249,12 +265,14 @@ export type PreferencesCreateManyInput = {
   userId: string
   notifications?: $Enums.NotificationPreference
   locale?: string
+  preferredCurrency?: string | null
 }
 
 export type PreferencesUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   notifications?: Prisma.EnumNotificationPreferenceFieldUpdateOperationsInput | $Enums.NotificationPreference
   locale?: Prisma.StringFieldUpdateOperationsInput | string
+  preferredCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PreferencesUncheckedUpdateManyInput = {
@@ -262,6 +280,7 @@ export type PreferencesUncheckedUpdateManyInput = {
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   notifications?: Prisma.EnumNotificationPreferenceFieldUpdateOperationsInput | $Enums.NotificationPreference
   locale?: Prisma.StringFieldUpdateOperationsInput | string
+  preferredCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PreferencesNullableScalarRelationFilter = {
@@ -274,6 +293,7 @@ export type PreferencesCountOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   notifications?: Prisma.SortOrder
   locale?: Prisma.SortOrder
+  preferredCurrency?: Prisma.SortOrder
 }
 
 export type PreferencesMaxOrderByAggregateInput = {
@@ -281,6 +301,7 @@ export type PreferencesMaxOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   notifications?: Prisma.SortOrder
   locale?: Prisma.SortOrder
+  preferredCurrency?: Prisma.SortOrder
 }
 
 export type PreferencesMinOrderByAggregateInput = {
@@ -288,6 +309,7 @@ export type PreferencesMinOrderByAggregateInput = {
   userId?: Prisma.SortOrder
   notifications?: Prisma.SortOrder
   locale?: Prisma.SortOrder
+  preferredCurrency?: Prisma.SortOrder
 }
 
 export type PreferencesCreateNestedOneWithoutUserInput = {
@@ -330,12 +352,14 @@ export type PreferencesCreateWithoutUserInput = {
   id?: string
   notifications?: $Enums.NotificationPreference
   locale?: string
+  preferredCurrency?: string | null
 }
 
 export type PreferencesUncheckedCreateWithoutUserInput = {
   id?: string
   notifications?: $Enums.NotificationPreference
   locale?: string
+  preferredCurrency?: string | null
 }
 
 export type PreferencesCreateOrConnectWithoutUserInput = {
@@ -358,12 +382,14 @@ export type PreferencesUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   notifications?: Prisma.EnumNotificationPreferenceFieldUpdateOperationsInput | $Enums.NotificationPreference
   locale?: Prisma.StringFieldUpdateOperationsInput | string
+  preferredCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PreferencesUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   notifications?: Prisma.EnumNotificationPreferenceFieldUpdateOperationsInput | $Enums.NotificationPreference
   locale?: Prisma.StringFieldUpdateOperationsInput | string
+  preferredCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -373,6 +399,7 @@ export type PreferencesSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   userId?: boolean
   notifications?: boolean
   locale?: boolean
+  preferredCurrency?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["preferences"]>
 
@@ -381,6 +408,7 @@ export type PreferencesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   userId?: boolean
   notifications?: boolean
   locale?: boolean
+  preferredCurrency?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["preferences"]>
 
@@ -389,6 +417,7 @@ export type PreferencesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   userId?: boolean
   notifications?: boolean
   locale?: boolean
+  preferredCurrency?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["preferences"]>
 
@@ -397,9 +426,10 @@ export type PreferencesSelectScalar = {
   userId?: boolean
   notifications?: boolean
   locale?: boolean
+  preferredCurrency?: boolean
 }
 
-export type PreferencesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "notifications" | "locale", ExtArgs["result"]["preferences"]>
+export type PreferencesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "notifications" | "locale" | "preferredCurrency", ExtArgs["result"]["preferences"]>
 export type PreferencesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -420,6 +450,7 @@ export type $PreferencesPayload<ExtArgs extends runtime.Types.Extensions.Interna
     userId: string
     notifications: $Enums.NotificationPreference
     locale: string
+    preferredCurrency: string | null
   }, ExtArgs["result"]["preferences"]>
   composites: {}
 }
@@ -848,6 +879,7 @@ export interface PreferencesFieldRefs {
   readonly userId: Prisma.FieldRef<"Preferences", 'String'>
   readonly notifications: Prisma.FieldRef<"Preferences", 'NotificationPreference'>
   readonly locale: Prisma.FieldRef<"Preferences", 'String'>
+  readonly preferredCurrency: Prisma.FieldRef<"Preferences", 'String'>
 }
     
 

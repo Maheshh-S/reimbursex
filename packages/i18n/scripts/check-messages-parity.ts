@@ -11,29 +11,35 @@ function collectKeys(value: unknown, prefix = ""): string[] {
 }
 
 const messagesDir = join(import.meta.dirname, "..", "messages");
-const de = JSON.parse(readFileSync(join(messagesDir, "de.json"), "utf8"));
 const en = JSON.parse(readFileSync(join(messagesDir, "en.json"), "utf8"));
-
-const deKeys = new Set(collectKeys(de));
 const enKeys = new Set(collectKeys(en));
 
-const missingInEn = [...deKeys].filter((key) => !enKeys.has(key));
-const missingInDe = [...enKeys].filter((key) => !deKeys.has(key));
+const targetLocales = ["hi", "de", "es", "fr", "ja", "ar"];
+let hasMismatch = false;
 
-if (missingInEn.length > 0 || missingInDe.length > 0) {
-	if (missingInEn.length > 0) {
-		console.error("Keys present in de.json but missing in en.json:");
-		for (const key of missingInEn) {
-			console.error(`  - ${key}`);
+for (const loc of targetLocales) {
+	const data = JSON.parse(
+		readFileSync(join(messagesDir, `${loc}.json`), "utf8"),
+	);
+	const locKeys = new Set(collectKeys(data));
+	const missing = [...enKeys].filter((k) => !locKeys.has(k));
+	const extra = [...locKeys].filter((k) => !enKeys.has(k));
+
+	if (missing.length > 0 || extra.length > 0) {
+		hasMismatch = true;
+		if (missing.length > 0) {
+			console.error(`Keys in en.json missing in ${loc}.json:`, missing);
+		}
+		if (extra.length > 0) {
+			console.error(`Extra keys in ${loc}.json missing in en.json:`, extra);
 		}
 	}
-	if (missingInDe.length > 0) {
-		console.error("Keys present in en.json but missing in de.json:");
-		for (const key of missingInDe) {
-			console.error(`  - ${key}`);
-		}
-	}
+}
+
+if (hasMismatch) {
 	process.exit(1);
 }
 
-console.log(`messages parity ok (${deKeys.size} keys)`);
+console.log(
+	`messages parity ok (${enKeys.size} keys across ${targetLocales.length + 1} locales)`,
+);

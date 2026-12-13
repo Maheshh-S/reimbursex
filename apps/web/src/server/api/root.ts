@@ -3,6 +3,7 @@ import { billingRouter } from "@/server/api/routers/billing";
 import { costUnitRouter } from "@/server/api/routers/cost-unit";
 import { dashboardRouter } from "@/server/api/routers/dashboard";
 import { expenseRouter } from "@/server/api/routers/expense";
+import { fxRouter } from "@/server/api/routers/fx";
 import { membershipRouter } from "@/server/api/routers/membership";
 import { organizationRouter } from "@/server/api/routers/organization";
 import { platformAdminRouter } from "@/server/api/routers/platform-admin";
@@ -28,6 +29,7 @@ export const appRouter = createTRPCRouter({
 	reportFilters: reportFiltersRouter,
 	reporting: reportingRouter,
 	expense: expenseRouter,
+	fx: fxRouter,
 	settings: settingsRouter,
 	preferences: preferencesRouter,
 	user: userRouter,

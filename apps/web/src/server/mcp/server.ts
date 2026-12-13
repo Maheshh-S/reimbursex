@@ -4,6 +4,7 @@ import { decryptBankingDetails } from "@reimbursex/encryption";
 import { z } from "zod";
 import { env } from "@/env";
 import { db } from "@/server/db";
+import { convertAmount, getExchangeRate } from "@/server/modules/fx/fx.service";
 import {
 	extractGstinsFromTexts,
 	findPotentialDuplicateReports,
@@ -403,7 +404,16 @@ export function createReimburseXMcpServer(auth: McpAuthContext): McpServer {
 								.nonnegative()
 								.optional()
 								.describe(
-									"Required for RECEIPT; auto-calculated for TRAVEL/FOOD if omitted",
+									"Expense amount in `currency` (or org base currency if omitted). Auto-calculated for TRAVEL/FOOD if omitted.",
+								),
+							currency: z
+								.string()
+								.trim()
+								.toUpperCase()
+								.length(3)
+								.optional()
+								.describe(
+									"ISO 4217 currency code (e.g. INR, USD, EUR, GBP). Automatically converted to org base currency using live FX rate.",
 								),
 							date: z
 								.string()
@@ -475,8 +485,38 @@ export function createReimburseXMcpServer(auth: McpAuthContext): McpServer {
 			const settings = await db.settings.findUnique({
 				where: { organizationId: auth.organizationId },
 			});
+			const orgInfo = await db.organization.findUnique({
+				where: { id: auth.organizationId },
+				select: { baseCurrency: true },
+			});
+			const baseCurrency = orgInfo?.baseCurrency ?? "INR";
 			const kmRate = Number(settings?.kilometerRate ?? 12);
 			const foodRate = Number(settings?.dailyFoodAllowance ?? 800);
+
+			// Pre-resolve live FX rates outside the DB transaction
+			const resolvedExpenses = await Promise.all(
+				expenses.map(async (item) => {
+					const originalCurrency = (item.currency ?? baseCurrency).toUpperCase();
+					let rawAmount = item.amountInr ?? 0;
+					if (item.type === "TRAVEL" && !item.amountInr && item.distanceKm) {
+						rawAmount = Number((item.distanceKm * kmRate).toFixed(2));
+					} else if (item.type === "FOOD" && !item.amountInr) {
+						rawAmount = Number(((item.days ?? 1) * foodRate).toFixed(2));
+					}
+					const quote = await getExchangeRate(originalCurrency, baseCurrency);
+					const convertedAmount =
+						originalCurrency === baseCurrency
+							? rawAmount
+							: convertAmount(rawAmount, quote.rate);
+					return {
+						item,
+						originalAmount: rawAmount,
+						originalCurrency,
+						fxRate: quote.rate,
+						amount: convertedAmount,
+					};
+				}),
+			);
 
 			const created = await db.$transaction(async (tx) => {
 				const org = await tx.organization.update({
@@ -513,14 +553,10 @@ export function createReimburseXMcpServer(auth: McpAuthContext): McpServer {
 				}
 
 				let total = 0;
-				for (const item of expenses) {
+				for (const resolved of resolvedExpenses) {
+					const { item, originalAmount, originalCurrency, fxRate, amount } =
+						resolved;
 					const d = parseDateInput(item.date);
-					let amount = item.amountInr ?? 0;
-					if (item.type === "TRAVEL" && !item.amountInr && item.distanceKm) {
-						amount = Number((item.distanceKm * kmRate).toFixed(2));
-					} else if (item.type === "FOOD" && !item.amountInr) {
-						amount = Number(((item.days ?? 1) * foodRate).toFixed(2));
-					}
 					total += amount;
 
 					const exp = await tx.expense.create({
@@ -528,6 +564,9 @@ export function createReimburseXMcpServer(auth: McpAuthContext): McpServer {
 							reportId: report.id,
 							description: item.description,
 							amount,
+							originalAmount,
+							originalCurrency,
+							fxRate,
 							startDate: d,
 							endDate: d,
 							type: item.type as ExpenseType,

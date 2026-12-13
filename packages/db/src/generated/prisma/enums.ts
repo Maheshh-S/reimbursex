@@ -66,6 +66,20 @@ export const LegalAcceptanceType = {
 export type LegalAcceptanceType = (typeof LegalAcceptanceType)[keyof typeof LegalAcceptanceType]
 
 
+export const OrgType = {
+  STARTUP: 'STARTUP',
+  ENTERPRISE: 'ENTERPRISE',
+  COLLEGE_CLUB: 'COLLEGE_CLUB',
+  SCHOOL: 'SCHOOL',
+  NGO: 'NGO',
+  AGENCY: 'AGENCY',
+  COMMUNITY: 'COMMUNITY',
+  CUSTOM: 'CUSTOM'
+} as const
+
+export type OrgType = (typeof OrgType)[keyof typeof OrgType]
+
+
 export const ReportStatus = {
   DRAFT: 'DRAFT',
   PENDING_APPROVAL: 'PENDING_APPROVAL',

@@ -24,6 +24,7 @@ import {
 	findPotentialDuplicateReports,
 	getCostUnitBudgetStatus,
 } from "@/server/modules/report/report-guards";
+import { createReportShareToken } from "@/server/modules/report/share-token";
 
 // Wire the email side-effects to the report event bus when the router loads.
 registerReportEmailSubscribers();
@@ -202,6 +203,11 @@ export const reportRouter = createTRPCRouter({
 	exportToPdf: reportProcedure("read").mutation(({ ctx }) =>
 		reportService.exportToPdf(toReportServiceContext(ctx), ctx.report),
 	),
+
+	getShareLink: reportProcedure("read").query(({ ctx }) => {
+		const token = createReportShareToken(ctx.report.id, ctx.organizationId);
+		return { path: `/r/${token}` };
+	}),
 
 	bulkTransition: orgAdminProcedure
 		.input(

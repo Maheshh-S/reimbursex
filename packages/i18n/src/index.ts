@@ -7,6 +7,7 @@ export {
 export {
 	defaultLocale,
 	getMessages,
+	isRtlLocale,
 	type Locale,
 	locales,
 	type Messages,

@@ -13,7 +13,7 @@ import {
 	Skeleton,
 } from "@reimbursex/ui";
 import { useQueries, useSuspenseQuery } from "@tanstack/react-query";
-import { TriangleAlertIcon } from "lucide-react";
+import { Share2Icon, TriangleAlertIcon } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Suspense, useEffect, useState } from "react";
@@ -149,12 +149,35 @@ function ReviewPay({
 						isSimulating={isSimulatingRazorpay}
 						onPay={() => simulateRazorpay({ id: reportId })}
 					/>
+					<ShareAuditLinkButton reportId={reportId} />
 					<p className="text-muted-foreground text-xs">
 						{tHeader("markPaidWarning")}
 					</p>
 				</DialogFooter>
 			</DialogContent>
 		</Dialog>
+	);
+}
+
+function ShareAuditLinkButton({ reportId }: { reportId: string }) {
+	const shareQuery = api.report.getShareLink.useQuery({ id: reportId });
+
+	async function handleCopy() {
+		if (!shareQuery.data?.path) return;
+		const url = `${window.location.origin}${shareQuery.data.path}`;
+		await navigator.clipboard.writeText(url);
+		toast.success("Verified read-only audit link copied!");
+	}
+
+	return (
+		<Button
+			disabled={!shareQuery.data}
+			onClick={() => void handleCopy()}
+			variant="outline"
+		>
+			<Share2Icon className="size-4" />
+			Share Audit Link
+		</Button>
 	);
 }
 

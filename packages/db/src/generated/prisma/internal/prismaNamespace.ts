@@ -2361,6 +2361,10 @@ export const OrganizationScalarFieldEnum = {
   logo: 'logo',
   metadata: 'metadata',
   createdAt: 'createdAt',
+  orgType: 'orgType',
+  baseCurrency: 'baseCurrency',
+  defaultLocale: 'defaultLocale',
+  countryCode: 'countryCode',
   reportCounter: 'reportCounter',
   stripeCustomerId: 'stripeCustomerId',
   billingEnforced: 'billingEnforced'
@@ -2417,6 +2421,10 @@ export const ExpenseScalarFieldEnum = {
   id: 'id',
   description: 'description',
   amount: 'amount',
+  originalAmount: 'originalAmount',
+  originalCurrency: 'originalCurrency',
+  fxRate: 'fxRate',
+  taxAmount: 'taxAmount',
   startDate: 'startDate',
   endDate: 'endDate',
   type: 'type',
@@ -2488,7 +2496,8 @@ export const PreferencesScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   notifications: 'notifications',
-  locale: 'locale'
+  locale: 'locale',
+  preferredCurrency: 'preferredCurrency'
 } as const
 
 export type PreferencesScalarFieldEnum = (typeof PreferencesScalarFieldEnum)[keyof typeof PreferencesScalarFieldEnum]
@@ -2692,6 +2701,20 @@ export type EnumLegalAcceptanceTypeFieldRefInput<$PrismaModel> = FieldRefInputTy
  * Reference to a field of type 'LegalAcceptanceType[]'
  */
 export type ListEnumLegalAcceptanceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LegalAcceptanceType[]'>
+    
+
+
+/**
+ * Reference to a field of type 'OrgType'
+ */
+export type EnumOrgTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrgType'>
+    
+
+
+/**
+ * Reference to a field of type 'OrgType[]'
+ */
+export type ListEnumOrgTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrgType[]'>
     
 
 

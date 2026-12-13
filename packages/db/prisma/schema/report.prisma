@@ -56,12 +56,16 @@ enum ReportStatus {
 }
 
 model Expense {
-  id          String      @id @default(cuid())
-  description String?
-  amount      Decimal     @db.Decimal(12, 2)
-  startDate   DateTime
-  endDate     DateTime
-  type        ExpenseType
+  id               String      @id @default(cuid())
+  description      String?
+  amount           Decimal     @db.Decimal(12, 2)
+  originalAmount   Decimal?    @db.Decimal(12, 2)
+  originalCurrency String?
+  fxRate           Decimal     @default(1.000000) @db.Decimal(14, 6)
+  taxAmount        Decimal?    @db.Decimal(12, 2)
+  startDate        DateTime
+  endDate          DateTime
+  type             ExpenseType
 
   // Deprecated: replaced by the typed travelDetail/foodDetail relations.
   // Kept until the contract migration drops it (see docs/schema-audit.md).

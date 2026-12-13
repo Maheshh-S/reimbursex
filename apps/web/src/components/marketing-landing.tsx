@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { LocaleSwitcher } from "@/components/locale-switcher";
 import { getPublicRuntimeEnv } from "@/lib/runtime-env/public";
 
 const PRICING_TIERS = [
@@ -107,6 +108,7 @@ export function MarketingNavbar() {
 					>
 						Pricing
 					</Link>
+					<LocaleSwitcher className="hidden sm:inline-flex" />
 					<Link
 						className={buttonVariants({ size: "sm", variant: "outline" })}
 						href="/auth"

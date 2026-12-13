@@ -41,6 +41,10 @@ export type OrganizationMinAggregateOutputType = {
   logo: string | null
   metadata: string | null
   createdAt: Date | null
+  orgType: $Enums.OrgType | null
+  baseCurrency: string | null
+  defaultLocale: string | null
+  countryCode: string | null
   reportCounter: number | null
   stripeCustomerId: string | null
   billingEnforced: boolean | null
@@ -53,6 +57,10 @@ export type OrganizationMaxAggregateOutputType = {
   logo: string | null
   metadata: string | null
   createdAt: Date | null
+  orgType: $Enums.OrgType | null
+  baseCurrency: string | null
+  defaultLocale: string | null
+  countryCode: string | null
   reportCounter: number | null
   stripeCustomerId: string | null
   billingEnforced: boolean | null
@@ -65,6 +73,10 @@ export type OrganizationCountAggregateOutputType = {
   logo: number
   metadata: number
   createdAt: number
+  orgType: number
+  baseCurrency: number
+  defaultLocale: number
+  countryCode: number
   reportCounter: number
   stripeCustomerId: number
   billingEnforced: number
@@ -87,6 +99,10 @@ export type OrganizationMinAggregateInputType = {
   logo?: true
   metadata?: true
   createdAt?: true
+  orgType?: true
+  baseCurrency?: true
+  defaultLocale?: true
+  countryCode?: true
   reportCounter?: true
   stripeCustomerId?: true
   billingEnforced?: true
@@ -99,6 +115,10 @@ export type OrganizationMaxAggregateInputType = {
   logo?: true
   metadata?: true
   createdAt?: true
+  orgType?: true
+  baseCurrency?: true
+  defaultLocale?: true
+  countryCode?: true
   reportCounter?: true
   stripeCustomerId?: true
   billingEnforced?: true
@@ -111,6 +131,10 @@ export type OrganizationCountAggregateInputType = {
   logo?: true
   metadata?: true
   createdAt?: true
+  orgType?: true
+  baseCurrency?: true
+  defaultLocale?: true
+  countryCode?: true
   reportCounter?: true
   stripeCustomerId?: true
   billingEnforced?: true
@@ -210,6 +234,10 @@ export type OrganizationGroupByOutputType = {
   logo: string | null
   metadata: string | null
   createdAt: Date
+  orgType: $Enums.OrgType
+  baseCurrency: string
+  defaultLocale: string
+  countryCode: string | null
   reportCounter: number
   stripeCustomerId: string | null
   billingEnforced: boolean
@@ -245,6 +273,10 @@ export type OrganizationWhereInput = {
   logo?: Prisma.StringNullableFilter<"Organization"> | string | null
   metadata?: Prisma.StringNullableFilter<"Organization"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
+  orgType?: Prisma.EnumOrgTypeFilter<"Organization"> | $Enums.OrgType
+  baseCurrency?: Prisma.StringFilter<"Organization"> | string
+  defaultLocale?: Prisma.StringFilter<"Organization"> | string
+  countryCode?: Prisma.StringNullableFilter<"Organization"> | string | null
   reportCounter?: Prisma.IntFilter<"Organization"> | number
   stripeCustomerId?: Prisma.StringNullableFilter<"Organization"> | string | null
   billingEnforced?: Prisma.BoolFilter<"Organization"> | boolean
@@ -267,6 +299,10 @@ export type OrganizationOrderByWithRelationInput = {
   logo?: Prisma.SortOrderInput | Prisma.SortOrder
   metadata?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  orgType?: Prisma.SortOrder
+  baseCurrency?: Prisma.SortOrder
+  defaultLocale?: Prisma.SortOrder
+  countryCode?: Prisma.SortOrderInput | Prisma.SortOrder
   reportCounter?: Prisma.SortOrder
   stripeCustomerId?: Prisma.SortOrderInput | Prisma.SortOrder
   billingEnforced?: Prisma.SortOrder
@@ -293,6 +329,10 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   logo?: Prisma.StringNullableFilter<"Organization"> | string | null
   metadata?: Prisma.StringNullableFilter<"Organization"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Organization"> | Date | string
+  orgType?: Prisma.EnumOrgTypeFilter<"Organization"> | $Enums.OrgType
+  baseCurrency?: Prisma.StringFilter<"Organization"> | string
+  defaultLocale?: Prisma.StringFilter<"Organization"> | string
+  countryCode?: Prisma.StringNullableFilter<"Organization"> | string | null
   reportCounter?: Prisma.IntFilter<"Organization"> | number
   billingEnforced?: Prisma.BoolFilter<"Organization"> | boolean
   members?: Prisma.MemberListRelationFilter
@@ -314,6 +354,10 @@ export type OrganizationOrderByWithAggregationInput = {
   logo?: Prisma.SortOrderInput | Prisma.SortOrder
   metadata?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  orgType?: Prisma.SortOrder
+  baseCurrency?: Prisma.SortOrder
+  defaultLocale?: Prisma.SortOrder
+  countryCode?: Prisma.SortOrderInput | Prisma.SortOrder
   reportCounter?: Prisma.SortOrder
   stripeCustomerId?: Prisma.SortOrderInput | Prisma.SortOrder
   billingEnforced?: Prisma.SortOrder
@@ -334,6 +378,10 @@ export type OrganizationScalarWhereWithAggregatesInput = {
   logo?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
   metadata?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Organization"> | Date | string
+  orgType?: Prisma.EnumOrgTypeWithAggregatesFilter<"Organization"> | $Enums.OrgType
+  baseCurrency?: Prisma.StringWithAggregatesFilter<"Organization"> | string
+  defaultLocale?: Prisma.StringWithAggregatesFilter<"Organization"> | string
+  countryCode?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
   reportCounter?: Prisma.IntWithAggregatesFilter<"Organization"> | number
   stripeCustomerId?: Prisma.StringNullableWithAggregatesFilter<"Organization"> | string | null
   billingEnforced?: Prisma.BoolWithAggregatesFilter<"Organization"> | boolean
@@ -346,6 +394,10 @@ export type OrganizationCreateInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -368,6 +420,10 @@ export type OrganizationUncheckedCreateInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -390,6 +446,10 @@ export type OrganizationUpdateInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -412,6 +472,10 @@ export type OrganizationUncheckedUpdateInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -434,6 +498,10 @@ export type OrganizationCreateManyInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -446,6 +514,10 @@ export type OrganizationUpdateManyMutationInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -458,6 +530,10 @@ export type OrganizationUncheckedUpdateManyInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -480,6 +556,10 @@ export type OrganizationCountOrderByAggregateInput = {
   logo?: Prisma.SortOrder
   metadata?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  orgType?: Prisma.SortOrder
+  baseCurrency?: Prisma.SortOrder
+  defaultLocale?: Prisma.SortOrder
+  countryCode?: Prisma.SortOrder
   reportCounter?: Prisma.SortOrder
   stripeCustomerId?: Prisma.SortOrder
   billingEnforced?: Prisma.SortOrder
@@ -496,6 +576,10 @@ export type OrganizationMaxOrderByAggregateInput = {
   logo?: Prisma.SortOrder
   metadata?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  orgType?: Prisma.SortOrder
+  baseCurrency?: Prisma.SortOrder
+  defaultLocale?: Prisma.SortOrder
+  countryCode?: Prisma.SortOrder
   reportCounter?: Prisma.SortOrder
   stripeCustomerId?: Prisma.SortOrder
   billingEnforced?: Prisma.SortOrder
@@ -508,6 +592,10 @@ export type OrganizationMinOrderByAggregateInput = {
   logo?: Prisma.SortOrder
   metadata?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  orgType?: Prisma.SortOrder
+  baseCurrency?: Prisma.SortOrder
+  defaultLocale?: Prisma.SortOrder
+  countryCode?: Prisma.SortOrder
   reportCounter?: Prisma.SortOrder
   stripeCustomerId?: Prisma.SortOrder
   billingEnforced?: Prisma.SortOrder
@@ -603,6 +691,10 @@ export type OrganizationUpdateOneRequiredWithoutJoiningRulesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutJoiningRulesInput, Prisma.OrganizationUpdateWithoutJoiningRulesInput>, Prisma.OrganizationUncheckedUpdateWithoutJoiningRulesInput>
 }
 
+export type EnumOrgTypeFieldUpdateOperationsInput = {
+  set?: $Enums.OrgType
+}
+
 export type OrganizationCreateNestedOneWithoutMembersInput = {
   create?: Prisma.XOR<Prisma.OrganizationCreateWithoutMembersInput, Prisma.OrganizationUncheckedCreateWithoutMembersInput>
   connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutMembersInput
@@ -666,6 +758,10 @@ export type OrganizationCreateWithoutAuditEventsInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -687,6 +783,10 @@ export type OrganizationUncheckedCreateWithoutAuditEventsInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -724,6 +824,10 @@ export type OrganizationUpdateWithoutAuditEventsInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -745,6 +849,10 @@ export type OrganizationUncheckedUpdateWithoutAuditEventsInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -766,6 +874,10 @@ export type OrganizationCreateWithoutLastActiveForInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -787,6 +899,10 @@ export type OrganizationUncheckedCreateWithoutLastActiveForInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -824,6 +940,10 @@ export type OrganizationUpdateWithoutLastActiveForInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -845,6 +965,10 @@ export type OrganizationUncheckedUpdateWithoutLastActiveForInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -866,6 +990,10 @@ export type OrganizationCreateWithoutSubscriptionInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -887,6 +1015,10 @@ export type OrganizationUncheckedCreateWithoutSubscriptionInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -924,6 +1056,10 @@ export type OrganizationUpdateWithoutSubscriptionInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -945,6 +1081,10 @@ export type OrganizationUncheckedUpdateWithoutSubscriptionInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -966,6 +1106,10 @@ export type OrganizationCreateWithoutCostUnitGroupsInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -987,6 +1131,10 @@ export type OrganizationUncheckedCreateWithoutCostUnitGroupsInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -1024,6 +1172,10 @@ export type OrganizationUpdateWithoutCostUnitGroupsInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1045,6 +1197,10 @@ export type OrganizationUncheckedUpdateWithoutCostUnitGroupsInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1066,6 +1222,10 @@ export type OrganizationCreateWithoutCostUnitsInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -1087,6 +1247,10 @@ export type OrganizationUncheckedCreateWithoutCostUnitsInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -1124,6 +1288,10 @@ export type OrganizationUpdateWithoutCostUnitsInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1145,6 +1313,10 @@ export type OrganizationUncheckedUpdateWithoutCostUnitsInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1166,6 +1338,10 @@ export type OrganizationCreateWithoutJoiningRulesInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -1187,6 +1363,10 @@ export type OrganizationUncheckedCreateWithoutJoiningRulesInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -1224,6 +1404,10 @@ export type OrganizationUpdateWithoutJoiningRulesInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1245,6 +1429,10 @@ export type OrganizationUncheckedUpdateWithoutJoiningRulesInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1266,6 +1454,10 @@ export type OrganizationCreateWithoutMembersInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -1287,6 +1479,10 @@ export type OrganizationUncheckedCreateWithoutMembersInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -1324,6 +1520,10 @@ export type OrganizationUpdateWithoutMembersInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1345,6 +1545,10 @@ export type OrganizationUncheckedUpdateWithoutMembersInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1366,6 +1570,10 @@ export type OrganizationCreateWithoutInvitationsInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -1387,6 +1595,10 @@ export type OrganizationUncheckedCreateWithoutInvitationsInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -1424,6 +1636,10 @@ export type OrganizationUpdateWithoutInvitationsInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1445,6 +1661,10 @@ export type OrganizationUncheckedUpdateWithoutInvitationsInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1466,6 +1686,10 @@ export type OrganizationCreateWithoutReportsInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -1487,6 +1711,10 @@ export type OrganizationUncheckedCreateWithoutReportsInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -1524,6 +1752,10 @@ export type OrganizationUpdateWithoutReportsInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1545,6 +1777,10 @@ export type OrganizationUncheckedUpdateWithoutReportsInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1566,6 +1802,10 @@ export type OrganizationCreateWithoutSettingsInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -1587,6 +1827,10 @@ export type OrganizationUncheckedCreateWithoutSettingsInput = {
   logo?: string | null
   metadata?: string | null
   createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
   reportCounter?: number
   stripeCustomerId?: string | null
   billingEnforced?: boolean
@@ -1624,6 +1868,10 @@ export type OrganizationUpdateWithoutSettingsInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1645,6 +1893,10 @@ export type OrganizationUncheckedUpdateWithoutSettingsInput = {
   logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
   stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1760,6 +2012,10 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   logo?: boolean
   metadata?: boolean
   createdAt?: boolean
+  orgType?: boolean
+  baseCurrency?: boolean
+  defaultLocale?: boolean
+  countryCode?: boolean
   reportCounter?: boolean
   stripeCustomerId?: boolean
   billingEnforced?: boolean
@@ -1783,6 +2039,10 @@ export type OrganizationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   logo?: boolean
   metadata?: boolean
   createdAt?: boolean
+  orgType?: boolean
+  baseCurrency?: boolean
+  defaultLocale?: boolean
+  countryCode?: boolean
   reportCounter?: boolean
   stripeCustomerId?: boolean
   billingEnforced?: boolean
@@ -1795,6 +2055,10 @@ export type OrganizationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   logo?: boolean
   metadata?: boolean
   createdAt?: boolean
+  orgType?: boolean
+  baseCurrency?: boolean
+  defaultLocale?: boolean
+  countryCode?: boolean
   reportCounter?: boolean
   stripeCustomerId?: boolean
   billingEnforced?: boolean
@@ -1807,12 +2071,16 @@ export type OrganizationSelectScalar = {
   logo?: boolean
   metadata?: boolean
   createdAt?: boolean
+  orgType?: boolean
+  baseCurrency?: boolean
+  defaultLocale?: boolean
+  countryCode?: boolean
   reportCounter?: boolean
   stripeCustomerId?: boolean
   billingEnforced?: boolean
 }
 
-export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "logo" | "metadata" | "createdAt" | "reportCounter" | "stripeCustomerId" | "billingEnforced", ExtArgs["result"]["organization"]>
+export type OrganizationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "slug" | "logo" | "metadata" | "createdAt" | "orgType" | "baseCurrency" | "defaultLocale" | "countryCode" | "reportCounter" | "stripeCustomerId" | "billingEnforced", ExtArgs["result"]["organization"]>
 export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   members?: boolean | Prisma.Organization$membersArgs<ExtArgs>
   invitations?: boolean | Prisma.Organization$invitationsArgs<ExtArgs>
@@ -1850,6 +2118,10 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     logo: string | null
     metadata: string | null
     createdAt: Date
+    orgType: $Enums.OrgType
+    baseCurrency: string
+    defaultLocale: string
+    countryCode: string | null
     reportCounter: number
     stripeCustomerId: string | null
     billingEnforced: boolean
@@ -2292,6 +2564,10 @@ export interface OrganizationFieldRefs {
   readonly logo: Prisma.FieldRef<"Organization", 'String'>
   readonly metadata: Prisma.FieldRef<"Organization", 'String'>
   readonly createdAt: Prisma.FieldRef<"Organization", 'DateTime'>
+  readonly orgType: Prisma.FieldRef<"Organization", 'OrgType'>
+  readonly baseCurrency: Prisma.FieldRef<"Organization", 'String'>
+  readonly defaultLocale: Prisma.FieldRef<"Organization", 'String'>
+  readonly countryCode: Prisma.FieldRef<"Organization", 'String'>
   readonly reportCounter: Prisma.FieldRef<"Organization", 'Int'>
   readonly stripeCustomerId: Prisma.FieldRef<"Organization", 'String'>
   readonly billingEnforced: Prisma.FieldRef<"Organization", 'Boolean'>

@@ -1,0 +1,40 @@
+"use client";
+
+import { useLocale } from "next-intl";
+import { formatMoney } from "@/lib/currency";
+
+interface CurrencyAmountProps {
+	amount: number;
+	baseCurrency?: string;
+	originalAmount?: number | null;
+	originalCurrency?: string | null;
+	fxRate?: number | null;
+	className?: string;
+}
+
+export function CurrencyAmount({
+	amount,
+	baseCurrency = "INR",
+	originalAmount,
+	originalCurrency,
+	fxRate,
+	className,
+}: CurrencyAmountProps) {
+	const locale = useLocale();
+	const showOriginal =
+		originalCurrency &&
+		originalAmount != null &&
+		originalCurrency.toUpperCase() !== baseCurrency.toUpperCase();
+
+	return (
+		<span className={className}>
+			<span>{formatMoney(amount, baseCurrency, locale)}</span>
+			{showOriginal ? (
+				<span className="ml-1.5 text-muted-foreground text-xs">
+					({formatMoney(originalAmount, originalCurrency, locale)}
+					{fxRate != null && fxRate !== 1 ? ` @ ${fxRate.toFixed(2)}` : ""})
+				</span>
+			) : null}
+		</span>
+	);
+}

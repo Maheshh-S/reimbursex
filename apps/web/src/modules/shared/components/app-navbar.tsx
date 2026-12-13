@@ -9,6 +9,7 @@ import {
 import { CirclePlusIcon, SettingsIcon } from "lucide-react";
 import Link from "next/link";
 import { BetaFeedbackButton } from "@/components/beta-feedback-button";
+import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
@@ -28,6 +29,7 @@ function AppNavbar({ className, ...props }: React.ComponentProps<"nav">) {
 					<AppCommandTrigger className={"hidden sm:flex"} />
 				</AppCommandProvider>
 				<div className="ml-auto flex flex-nowrap items-center justify-center gap-1">
+					<LocaleSwitcher className="hidden sm:inline-flex" />
 					<BetaFeedbackButton />
 					<ThemeToggle className={"rounded-full"} />
 					<Link
