@@ -1,6 +1,7 @@
 import { SidebarProvider } from "@reimbursex/ui";
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
+import { ProductTour } from "@/components/product-tour";
 import {
 	isOrganizationAdminRole,
 	isOrganizationOwnerRole,
@@ -45,6 +46,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
 				</HydrateClient>
 				{children}
 			</div>
+			<ProductTour />
 		</SidebarProvider>
 	);
 }

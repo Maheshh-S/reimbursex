@@ -34,6 +34,7 @@ const sidebarItems = [
 		label: t("nav.dashboard"),
 		href: ROUTES.USER_DASHBOARD(),
 		icon: HomeIcon,
+		tourId: undefined,
 		active: (pathname: string) => {
 			return pathname === ROUTES.USER_DASHBOARD();
 		},
@@ -42,6 +43,7 @@ const sidebarItems = [
 		label: t("nav.myReports"),
 		href: ROUTES.USER_REPORTS_LIST(),
 		icon: FileIcon,
+		tourId: undefined,
 		active: (pathname: string) => {
 			return pathname.startsWith(ROUTES.USER_REPORTS_LIST());
 		},
@@ -50,6 +52,7 @@ const sidebarItems = [
 		label: "Connect AI (MCP)",
 		href: ROUTES.MCP(),
 		icon: SparklesIcon,
+		tourId: "nav-mcp",
 		active: (pathname: string) => {
 			return pathname.startsWith(ROUTES.MCP());
 		},
@@ -58,6 +61,7 @@ const sidebarItems = [
 		label: t("nav.settings"),
 		href: ROUTES.SETTINGS(),
 		icon: SettingsIcon,
+		tourId: "nav-settings",
 		active: (pathname: string) => {
 			return pathname.startsWith(ROUTES.SETTINGS());
 		},
@@ -81,14 +85,17 @@ function AppSidebar({
 
 	return (
 		<Sidebar {...props}>
-			<SidebarHeader className="flex h-11 items-center justify-center border-base-200 border-b p-0">
+			<SidebarHeader
+				className="flex h-11 items-center justify-center border-base-200 border-b p-0"
+				data-tour="org-switcher"
+			>
 				<AppSidebarMenu triggerClassName="h-11 hover:bg-base-100 px-4  rounded-none w-full" />
 			</SidebarHeader>
 			<SidebarContent>
 				<SidebarGroup>
 					<SidebarMenu>
 						{sidebarItems.map((item) => (
-							<SidebarMenuItem key={item.href}>
+							<SidebarMenuItem data-tour={item.tourId} key={item.href}>
 								<SidebarMenuButton
 									isActive={item.active(pathname)}
 									render={
