@@ -28,6 +28,8 @@ function withCors(res: Response): Response {
 async function handleMcpRequest(req: Request): Promise<Response> {
 	const auth = await resolveMcpAuth(req);
 	if (!auth) {
+		const origin = new URL(req.url).origin;
+		const baseUrl = process.env.BETTER_AUTH_URL ?? origin;
 		return withCors(
 			Response.json(
 				{
@@ -35,11 +37,16 @@ async function handleMcpRequest(req: Request): Promise<Response> {
 					error: {
 						code: -32001,
 						message:
-							"Unauthorized. Pass Authorization: Bearer <token> or ?token=<token> (get your personal MCP URL from /mcp in ReimburseX, or use ?token=demo for the demo workspace).",
+							"Unauthorized. Authorize via OAuth 2.1 or pass Authorization: Bearer <token>.",
 					},
 					id: null,
 				},
-				{ status: 401 },
+				{
+					status: 401,
+					headers: {
+						"WWW-Authenticate": `Bearer resource_metadata="${baseUrl}/.well-known/oauth-protected-resource"`,
+					},
+				},
 			),
 		);
 	}

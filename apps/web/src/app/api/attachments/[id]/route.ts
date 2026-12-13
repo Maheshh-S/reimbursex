@@ -76,6 +76,8 @@ export async function GET(
 			"Content-Type": contentType,
 			"Content-Disposition": `${isDownload ? "attachment" : "inline"}; filename="${safeName}"`,
 			"Cache-Control": "private, max-age=300",
+			"X-Content-Type-Options": "nosniff",
+			"Content-Security-Policy": "default-src 'none'; img-src 'self'; sandbox",
 		},
 	});
 }

@@ -1,4 +1,5 @@
 import type { PrismaClient } from "@reimbursex/db";
+import { isSafeExternalUrl } from "@/server/shared/url-safety";
 
 const GSTIN_REGEX = /\b([0-3][0-9][A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z])\b/g;
 const GSTIN_CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -215,7 +216,7 @@ export async function dispatchOrgWebhook(
 	message: { title: string; body: string },
 ): Promise<boolean> {
 	const url = webhookUrl?.trim();
-	if (!url) return false;
+	if (!url || !isSafeExternalUrl(url).ok) return false;
 
 	try {
 		const res = await fetch(url, {

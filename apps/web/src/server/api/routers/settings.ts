@@ -1,3 +1,4 @@
+import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import {
 	updateMealAllowancesSchema,
@@ -14,6 +15,7 @@ import {
 	toSettingsServiceContext,
 	updateSettingsSchema,
 } from "@/server/modules/settings";
+import { isSafeExternalUrl } from "@/server/shared/url-safety";
 
 export const settingsRouter = createTRPCRouter({
 	get: orgProcedure.query(({ ctx }) =>
@@ -52,8 +54,14 @@ export const settingsRouter = createTRPCRouter({
 				webhookUrl: z.string().trim().url().nullable().or(z.literal("")),
 			}),
 		)
-		.mutation(({ ctx, input }) =>
-			ctx.db.settings.upsert({
+		.mutation(({ ctx, input }) => {
+			if (input.webhookUrl) {
+				const check = isSafeExternalUrl(input.webhookUrl);
+				if (!check.ok) {
+					throw new TRPCError({ code: "BAD_REQUEST", message: check.reason });
+				}
+			}
+			return ctx.db.settings.upsert({
 				where: { organizationId: ctx.organizationId },
 				update: { webhookUrl: input.webhookUrl || null },
 				create: {
@@ -61,12 +69,16 @@ export const settingsRouter = createTRPCRouter({
 					webhookUrl: input.webhookUrl || null,
 				},
 				select: { webhookUrl: true },
-			}),
-		),
+			});
+		}),
 
 	testWebhook: orgAdminProcedure
 		.input(z.object({ webhookUrl: z.string().trim().url() }))
 		.mutation(async ({ input }) => {
+			const check = isSafeExternalUrl(input.webhookUrl);
+			if (!check.ok) {
+				throw new TRPCError({ code: "BAD_REQUEST", message: check.reason });
+			}
 			const ok = await dispatchOrgWebhook(input.webhookUrl, {
 				title: "ReimburseX Test Notification",
 				body:

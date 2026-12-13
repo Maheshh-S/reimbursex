@@ -40,6 +40,11 @@ const config = {
 						key: "Permissions-Policy",
 						value: "camera=(), microphone=(), geolocation=()",
 					},
+					{
+						key: "Content-Security-Policy-Report-Only",
+						value:
+							"default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https:; frame-src 'self' https://drive.google.com; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
+					},
 				],
 			},
 		];

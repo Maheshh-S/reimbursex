@@ -109,3 +109,32 @@
   - `bun run typecheck`: 15/15 tasks passed.
   - `bun run test`: Passed.
   - `bunx turbo run build --filter=@reimbursex/web...`: 7/7 tasks passed, 59/59 routes compiled.
+
+---
+
+## Entry 7 — 0-to-100 Security Audit, Client-Side CSP, API Hardening & MCP OAuth 2.1 (PKCE)
+
+- **Why**: Close verified security/API gaps across webhooks, MCP signing, REST v1, and client-side CSP, and upgrade MCP onboarding so any AI agent (Claude, ChatGPT, Cursor) can authenticate via a browser OAuth 2.1 consent flow or 1-click deeplink/prompt.
+- **How Implemented**:
+  - **SSRF Protection (`apps/web/src/server/shared/url-safety.ts`)**: Created `isSafeExternalUrl()` requiring `https:` in production and blocking `localhost`, `.local`, `.internal`, loopback (`127.0.0.0/8`, `::1`), link-local (`169.254.0.0/16`), and private RFC1918 IPv4/IPv6 targets. Enforced at both write-time (`settings.ts`, `developer.ts`) and dispatch-time (`report-guards.ts`, `webhook-dispatcher.ts`).
+  - **MCP Signing & Expiry (`apps/web/src/server/mcp/auth.ts`)**: Removed hardcoded dev fallback secret; enforced `BETTER_AUTH_SECRET` presence; added `iat`/`exp` (30-day default) to signed `rx_` tokens and added 5-minute HMAC-signed `rxcode_` OAuth authorization codes.
+  - **MCP OAuth 2.1 + PKCE Browser Flow**:
+    - `apps/web/src/app/.well-known/oauth-protected-resource/route.ts` (RFC 9728)
+    - `apps/web/src/app/.well-known/oauth-authorization-server/route.ts` (RFC 8414)
+    - `apps/web/src/app/api/mcp/oauth/register/route.ts` (RFC 7591 Dynamic Client Registration)
+    - `apps/web/src/app/mcp/authorize/page.tsx` + `apps/web/src/app/api/mcp/oauth/authorize/route.ts` (Authenticated browser consent UI)
+    - `apps/web/src/app/api/mcp/oauth/token/route.ts` (PKCE `S256` verification & Bearer token issuance)
+    - Updated `apps/web/src/app/api/mcp/route.ts` to emit `WWW-Authenticate: Bearer resource_metadata=...` on `401` responses.
+  - **1-Click `/mcp` Connect Hub (`apps/web/src/modules/mcp/components/mcp-connect-view.tsx`)**: Added **Add to Cursor (1-Click)** (`cursor://anysphere.cursor-deeplink/...`), **Copy 1-Click Agent Prompt**, OAuth 2.1 browser URL display, and all 13 MCP tools (`check_budget_status`, `audit_pending_claims`, `request_pre_spend`, `review_pre_spend`).
+  - **ChatOps & REST v1 Hardening**:
+    - `apps/web/src/app/api/webhooks/slack-action/route.ts`: Enforced 5-minute `x-reimbursex-timestamp` replay check, Zod payload validation, `owner`/`admin` membership check, `preventSelfApproval`, and `multiLevelAbove` checks.
+    - `apps/web/src/app/api/v1/reports/route.ts`: Validated `status` against `z.nativeEnum(ReportStatus)`, added Upstash rate limiting (`checkMcpRateLimit`), and standardized JSON error responses.
+  - **Client-Side Security (`apps/web/next.config.js`, `apps/web/src/app/api/attachments/[id]/route.ts`)**: Added `Content-Security-Policy-Report-Only` in `next.config.js` and `X-Content-Type-Options: nosniff` + `Content-Security-Policy: default-src 'none'; img-src 'self'; sandbox` on inline attachment previews.
+- **Decisions & Trade-offs**:
+  - Shipped `Content-Security-Policy-Report-Only` before enforcing `Content-Security-Policy` to prevent breaking third-party embeds (e.g., Google Drive pitch modal) while capturing violations.
+  - Kept `?token=` compatibility alongside OAuth 2.1 Bearer tokens so existing Claude/Cursor configs continue working without disruption.
+- **Verification**:
+  - `bun run check`: 9/9 packages passed (1,136 i18n keys across 7 locales).
+  - `bun run typecheck`: Passed.
+  - `bun run test`: Passed.
+  - `bunx turbo run build --filter=@reimbursex/web...`: Passed (all routes compiled cleanly).

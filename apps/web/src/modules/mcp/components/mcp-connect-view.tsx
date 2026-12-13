@@ -107,9 +107,32 @@ const TOOLS = [
 		desc: "Admin tool to Approve, Request Revision, Reject, or Mark Paid",
 	},
 	{
+		name: "check_budget_status",
+		category: "READ",
+		desc:
+			"Check live Cost Center spend, remaining budget, and org policy thresholds",
+	},
+	{
+		name: "audit_pending_claims",
+		category: "ADMIN",
+		desc:
+			"Scan pending claims for duplicates, missing receipts, and GSTIN checksums",
+	},
+	{
+		name: "request_pre_spend",
+		category: "WRITE",
+		desc:
+			"Submit a pre-spend or travel budget approval request before incurring costs",
+	},
+	{
+		name: "review_pre_spend",
+		category: "ADMIN",
+		desc: "Admin tool to Approve or Reject pending pre-spend budget requests",
+	},
+	{
 		name: "get_spend_analytics",
 		category: "ADMIN",
-		desc: "Organization spend breakdown in INR (₹) by cost center & expense type",
+		desc: "Organization spend breakdown by cost center & expense type",
 	},
 ] as const;
 
@@ -253,6 +276,20 @@ export function McpConnectView({
 		2,
 	);
 
+	const cursorConfigJson = JSON.stringify({
+		url: endpointUrl,
+		headers: {
+			Authorization: `Bearer ${bearerToken}`,
+		},
+	});
+	const cursorDeepLink = `cursor://anysphere.cursor-deeplink/mcp/install?name=reimbursex&config=${encodeURIComponent(
+		typeof window !== "undefined"
+			? window.btoa(cursorConfigJson)
+			: Buffer.from(cursorConfigJson).toString("base64"),
+	)}`;
+
+	const universalSetupPrompt = `Connect to the ReimburseX MCP server at ${endpointUrl} (supports OAuth 2.1 browser authorization — open my default browser to authorize if prompted — or use Authorization: Bearer ${bearerToken}). Once connected, call list_cost_centers and confirm my active workspace "${organizationName}".`;
+
 	async function testMcpConnection() {
 		setTesting(true);
 		const start = performance.now();
@@ -330,19 +367,46 @@ export function McpConnectView({
 							</p>
 						</div>
 						<div className="flex shrink-0 flex-col items-start gap-2 md:items-end">
-							<Button
-								disabled={testing}
-								onClick={testMcpConnection}
-								size="sm"
-								variant="default"
-							>
-								{testing ? (
-									<Loader2Icon className="size-4 animate-spin" />
-								) : (
-									<ActivityIcon className="size-4" />
-								)}
-								{testing ? "Testing Endpoint..." : "Test Live MCP Connection"}
-							</Button>
+							<div className="flex flex-wrap gap-2">
+								<a
+									className="inline-flex h-8 items-center gap-1.5 rounded-md border bg-background px-3 font-medium text-xs hover:bg-muted"
+									href={cursorDeepLink}
+								>
+									<ExternalLinkIcon className="size-3.5" />
+									Add to Cursor (1-Click)
+								</a>
+								<Button
+									disableAnimation
+									onClick={async () => {
+										await navigator.clipboard.writeText(universalSetupPrompt);
+										toast.success("1-Click AI Agent Setup Prompt copied!");
+									}}
+									size="sm"
+									type="button"
+									variant="outline"
+								>
+									<CopyIcon className="size-3.5" />
+									Copy 1-Click Agent Prompt
+								</Button>
+								<Button
+									disabled={testing}
+									onClick={testMcpConnection}
+									size="sm"
+									variant="default"
+								>
+									{testing ? (
+										<Loader2Icon className="size-4 animate-spin" />
+									) : (
+										<ActivityIcon className="size-4" />
+									)}
+									{testing ? "Testing..." : "Test Live MCP"}
+								</Button>
+							</div>
+							<p className="text-muted-foreground text-xs">
+								OAuth 2.1 URL:{" "}
+								<code className="font-mono text-foreground">{endpointUrl}</code> (opens
+								browser to authorize)
+							</p>
 							{pingResult?.ok && (
 								<span className="inline-flex items-center gap-1 font-medium text-emerald-600 text-xs dark:text-emerald-400">
 									<CheckCircle2Icon className="size-3.5" />

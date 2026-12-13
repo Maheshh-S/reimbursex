@@ -1,6 +1,8 @@
 import crypto from "node:crypto";
+import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import { createTRPCRouter, orgAdminProcedure } from "@/server/api/trpc";
+import { isSafeExternalUrl } from "@/server/shared/url-safety";
 
 export const developerRouter = createTRPCRouter({
 	listApiKeys: orgAdminProcedure.query(({ ctx }) =>
@@ -83,6 +85,10 @@ export const developerRouter = createTRPCRouter({
 			}),
 		)
 		.mutation(async ({ ctx, input }) => {
+			const check = isSafeExternalUrl(input.url);
+			if (!check.ok) {
+				throw new TRPCError({ code: "BAD_REQUEST", message: check.reason });
+			}
 			const secret = `whsec_${crypto.randomBytes(24).toString("hex")}`;
 			const created = await ctx.db.orgWebhookEndpoint.create({
 				data: {
