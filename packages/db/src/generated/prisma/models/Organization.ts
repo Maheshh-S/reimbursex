@@ -290,6 +290,9 @@ export type OrganizationWhereInput = {
   settings?: Prisma.XOR<Prisma.SettingsNullableScalarRelationFilter, Prisma.SettingsWhereInput> | null
   auditEvents?: Prisma.AuditEventListRelationFilter
   subscription?: Prisma.XOR<Prisma.SubscriptionNullableScalarRelationFilter, Prisma.SubscriptionWhereInput> | null
+  preSpendRequests?: Prisma.PreSpendRequestListRelationFilter
+  apiKeys?: Prisma.OrgApiKeyListRelationFilter
+  webhookEndpoints?: Prisma.OrgWebhookEndpointListRelationFilter
 }
 
 export type OrganizationOrderByWithRelationInput = {
@@ -316,6 +319,9 @@ export type OrganizationOrderByWithRelationInput = {
   settings?: Prisma.SettingsOrderByWithRelationInput
   auditEvents?: Prisma.AuditEventOrderByRelationAggregateInput
   subscription?: Prisma.SubscriptionOrderByWithRelationInput
+  preSpendRequests?: Prisma.PreSpendRequestOrderByRelationAggregateInput
+  apiKeys?: Prisma.OrgApiKeyOrderByRelationAggregateInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointOrderByRelationAggregateInput
 }
 
 export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
@@ -345,6 +351,9 @@ export type OrganizationWhereUniqueInput = Prisma.AtLeast<{
   settings?: Prisma.XOR<Prisma.SettingsNullableScalarRelationFilter, Prisma.SettingsWhereInput> | null
   auditEvents?: Prisma.AuditEventListRelationFilter
   subscription?: Prisma.XOR<Prisma.SubscriptionNullableScalarRelationFilter, Prisma.SubscriptionWhereInput> | null
+  preSpendRequests?: Prisma.PreSpendRequestListRelationFilter
+  apiKeys?: Prisma.OrgApiKeyListRelationFilter
+  webhookEndpoints?: Prisma.OrgWebhookEndpointListRelationFilter
 }, "id" | "slug" | "stripeCustomerId">
 
 export type OrganizationOrderByWithAggregationInput = {
@@ -411,6 +420,9 @@ export type OrganizationCreateInput = {
   settings?: Prisma.SettingsCreateNestedOneWithoutOrganizationInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutOrganizationInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateInput = {
@@ -437,6 +449,9 @@ export type OrganizationUncheckedCreateInput = {
   settings?: Prisma.SettingsUncheckedCreateNestedOneWithoutOrganizationInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutOrganizationInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUpdateInput = {
@@ -463,6 +478,9 @@ export type OrganizationUpdateInput = {
   settings?: Prisma.SettingsUpdateOneWithoutOrganizationNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutOrganizationNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateInput = {
@@ -489,6 +507,9 @@ export type OrganizationUncheckedUpdateInput = {
   settings?: Prisma.SettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutOrganizationNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateManyInput = {
@@ -677,6 +698,34 @@ export type OrganizationUpdateOneRequiredWithoutCostUnitsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutCostUnitsInput, Prisma.OrganizationUpdateWithoutCostUnitsInput>, Prisma.OrganizationUncheckedUpdateWithoutCostUnitsInput>
 }
 
+export type OrganizationCreateNestedOneWithoutApiKeysInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutApiKeysInput, Prisma.OrganizationUncheckedCreateWithoutApiKeysInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutApiKeysInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutApiKeysNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutApiKeysInput, Prisma.OrganizationUncheckedCreateWithoutApiKeysInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutApiKeysInput
+  upsert?: Prisma.OrganizationUpsertWithoutApiKeysInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutApiKeysInput, Prisma.OrganizationUpdateWithoutApiKeysInput>, Prisma.OrganizationUncheckedUpdateWithoutApiKeysInput>
+}
+
+export type OrganizationCreateNestedOneWithoutWebhookEndpointsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutWebhookEndpointsInput, Prisma.OrganizationUncheckedCreateWithoutWebhookEndpointsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutWebhookEndpointsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutWebhookEndpointsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutWebhookEndpointsInput, Prisma.OrganizationUncheckedCreateWithoutWebhookEndpointsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutWebhookEndpointsInput
+  upsert?: Prisma.OrganizationUpsertWithoutWebhookEndpointsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutWebhookEndpointsInput, Prisma.OrganizationUpdateWithoutWebhookEndpointsInput>, Prisma.OrganizationUncheckedUpdateWithoutWebhookEndpointsInput>
+}
+
 export type OrganizationCreateNestedOneWithoutJoiningRulesInput = {
   create?: Prisma.XOR<Prisma.OrganizationCreateWithoutJoiningRulesInput, Prisma.OrganizationUncheckedCreateWithoutJoiningRulesInput>
   connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutJoiningRulesInput
@@ -721,6 +770,20 @@ export type OrganizationUpdateOneRequiredWithoutInvitationsNestedInput = {
   upsert?: Prisma.OrganizationUpsertWithoutInvitationsInput
   connect?: Prisma.OrganizationWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutInvitationsInput, Prisma.OrganizationUpdateWithoutInvitationsInput>, Prisma.OrganizationUncheckedUpdateWithoutInvitationsInput>
+}
+
+export type OrganizationCreateNestedOneWithoutPreSpendRequestsInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPreSpendRequestsInput, Prisma.OrganizationUncheckedCreateWithoutPreSpendRequestsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPreSpendRequestsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+}
+
+export type OrganizationUpdateOneRequiredWithoutPreSpendRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.OrganizationCreateWithoutPreSpendRequestsInput, Prisma.OrganizationUncheckedCreateWithoutPreSpendRequestsInput>
+  connectOrCreate?: Prisma.OrganizationCreateOrConnectWithoutPreSpendRequestsInput
+  upsert?: Prisma.OrganizationUpsertWithoutPreSpendRequestsInput
+  connect?: Prisma.OrganizationWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.OrganizationUpdateToOneWithWhereWithoutPreSpendRequestsInput, Prisma.OrganizationUpdateWithoutPreSpendRequestsInput>, Prisma.OrganizationUncheckedUpdateWithoutPreSpendRequestsInput>
 }
 
 export type OrganizationCreateNestedOneWithoutReportsInput = {
@@ -774,6 +837,9 @@ export type OrganizationCreateWithoutAuditEventsInput = {
   costUnitGroups?: Prisma.CostUnitGroupCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.SettingsCreateNestedOneWithoutOrganizationInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutAuditEventsInput = {
@@ -799,6 +865,9 @@ export type OrganizationUncheckedCreateWithoutAuditEventsInput = {
   costUnitGroups?: Prisma.CostUnitGroupUncheckedCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.SettingsUncheckedCreateNestedOneWithoutOrganizationInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutAuditEventsInput = {
@@ -840,6 +909,9 @@ export type OrganizationUpdateWithoutAuditEventsInput = {
   costUnitGroups?: Prisma.CostUnitGroupUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.SettingsUpdateOneWithoutOrganizationNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutAuditEventsInput = {
@@ -865,6 +937,9 @@ export type OrganizationUncheckedUpdateWithoutAuditEventsInput = {
   costUnitGroups?: Prisma.CostUnitGroupUncheckedUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.SettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutLastActiveForInput = {
@@ -890,6 +965,9 @@ export type OrganizationCreateWithoutLastActiveForInput = {
   settings?: Prisma.SettingsCreateNestedOneWithoutOrganizationInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutOrganizationInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutLastActiveForInput = {
@@ -915,6 +993,9 @@ export type OrganizationUncheckedCreateWithoutLastActiveForInput = {
   settings?: Prisma.SettingsUncheckedCreateNestedOneWithoutOrganizationInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutOrganizationInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutLastActiveForInput = {
@@ -956,6 +1037,9 @@ export type OrganizationUpdateWithoutLastActiveForInput = {
   settings?: Prisma.SettingsUpdateOneWithoutOrganizationNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutOrganizationNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutLastActiveForInput = {
@@ -981,6 +1065,9 @@ export type OrganizationUncheckedUpdateWithoutLastActiveForInput = {
   settings?: Prisma.SettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutOrganizationNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutSubscriptionInput = {
@@ -1006,6 +1093,9 @@ export type OrganizationCreateWithoutSubscriptionInput = {
   costUnitGroups?: Prisma.CostUnitGroupCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.SettingsCreateNestedOneWithoutOrganizationInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutSubscriptionInput = {
@@ -1031,6 +1121,9 @@ export type OrganizationUncheckedCreateWithoutSubscriptionInput = {
   costUnitGroups?: Prisma.CostUnitGroupUncheckedCreateNestedManyWithoutOrganizationInput
   settings?: Prisma.SettingsUncheckedCreateNestedOneWithoutOrganizationInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutSubscriptionInput = {
@@ -1072,6 +1165,9 @@ export type OrganizationUpdateWithoutSubscriptionInput = {
   costUnitGroups?: Prisma.CostUnitGroupUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.SettingsUpdateOneWithoutOrganizationNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutSubscriptionInput = {
@@ -1097,6 +1193,9 @@ export type OrganizationUncheckedUpdateWithoutSubscriptionInput = {
   costUnitGroups?: Prisma.CostUnitGroupUncheckedUpdateManyWithoutOrganizationNestedInput
   settings?: Prisma.SettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCostUnitGroupsInput = {
@@ -1122,6 +1221,9 @@ export type OrganizationCreateWithoutCostUnitGroupsInput = {
   settings?: Prisma.SettingsCreateNestedOneWithoutOrganizationInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutOrganizationInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCostUnitGroupsInput = {
@@ -1147,6 +1249,9 @@ export type OrganizationUncheckedCreateWithoutCostUnitGroupsInput = {
   settings?: Prisma.SettingsUncheckedCreateNestedOneWithoutOrganizationInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutOrganizationInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCostUnitGroupsInput = {
@@ -1188,6 +1293,9 @@ export type OrganizationUpdateWithoutCostUnitGroupsInput = {
   settings?: Prisma.SettingsUpdateOneWithoutOrganizationNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutOrganizationNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCostUnitGroupsInput = {
@@ -1213,6 +1321,9 @@ export type OrganizationUncheckedUpdateWithoutCostUnitGroupsInput = {
   settings?: Prisma.SettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutOrganizationNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutCostUnitsInput = {
@@ -1238,6 +1349,9 @@ export type OrganizationCreateWithoutCostUnitsInput = {
   settings?: Prisma.SettingsCreateNestedOneWithoutOrganizationInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutOrganizationInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutCostUnitsInput = {
@@ -1263,6 +1377,9 @@ export type OrganizationUncheckedCreateWithoutCostUnitsInput = {
   settings?: Prisma.SettingsUncheckedCreateNestedOneWithoutOrganizationInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutOrganizationInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutCostUnitsInput = {
@@ -1304,6 +1421,9 @@ export type OrganizationUpdateWithoutCostUnitsInput = {
   settings?: Prisma.SettingsUpdateOneWithoutOrganizationNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutOrganizationNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutCostUnitsInput = {
@@ -1329,6 +1449,265 @@ export type OrganizationUncheckedUpdateWithoutCostUnitsInput = {
   settings?: Prisma.SettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutOrganizationNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutApiKeysInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  metadata?: string | null
+  createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
+  reportCounter?: number
+  stripeCustomerId?: string | null
+  billingEnforced?: boolean
+  members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  joiningRules?: Prisma.JoiningRuleCreateNestedManyWithoutOrganizationInput
+  lastActiveFor?: Prisma.UserCreateNestedManyWithoutLastActiveOrganizationInput
+  reports?: Prisma.ReportCreateNestedManyWithoutOrganizationInput
+  costUnits?: Prisma.CostUnitCreateNestedManyWithoutOrganizationInput
+  costUnitGroups?: Prisma.CostUnitGroupCreateNestedManyWithoutOrganizationInput
+  settings?: Prisma.SettingsCreateNestedOneWithoutOrganizationInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.SubscriptionCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutApiKeysInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  metadata?: string | null
+  createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
+  reportCounter?: number
+  stripeCustomerId?: string | null
+  billingEnforced?: boolean
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  joiningRules?: Prisma.JoiningRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  lastActiveFor?: Prisma.UserUncheckedCreateNestedManyWithoutLastActiveOrganizationInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutOrganizationInput
+  costUnits?: Prisma.CostUnitUncheckedCreateNestedManyWithoutOrganizationInput
+  costUnitGroups?: Prisma.CostUnitGroupUncheckedCreateNestedManyWithoutOrganizationInput
+  settings?: Prisma.SettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutApiKeysInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutApiKeysInput, Prisma.OrganizationUncheckedCreateWithoutApiKeysInput>
+}
+
+export type OrganizationUpsertWithoutApiKeysInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutApiKeysInput, Prisma.OrganizationUncheckedUpdateWithoutApiKeysInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutApiKeysInput, Prisma.OrganizationUncheckedCreateWithoutApiKeysInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutApiKeysInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutApiKeysInput, Prisma.OrganizationUncheckedUpdateWithoutApiKeysInput>
+}
+
+export type OrganizationUpdateWithoutApiKeysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  joiningRules?: Prisma.JoiningRuleUpdateManyWithoutOrganizationNestedInput
+  lastActiveFor?: Prisma.UserUpdateManyWithoutLastActiveOrganizationNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutOrganizationNestedInput
+  costUnits?: Prisma.CostUnitUpdateManyWithoutOrganizationNestedInput
+  costUnitGroups?: Prisma.CostUnitGroupUpdateManyWithoutOrganizationNestedInput
+  settings?: Prisma.SettingsUpdateOneWithoutOrganizationNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.SubscriptionUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutApiKeysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  joiningRules?: Prisma.JoiningRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  lastActiveFor?: Prisma.UserUncheckedUpdateManyWithoutLastActiveOrganizationNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutOrganizationNestedInput
+  costUnits?: Prisma.CostUnitUncheckedUpdateManyWithoutOrganizationNestedInput
+  costUnitGroups?: Prisma.CostUnitGroupUncheckedUpdateManyWithoutOrganizationNestedInput
+  settings?: Prisma.SettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutWebhookEndpointsInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  metadata?: string | null
+  createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
+  reportCounter?: number
+  stripeCustomerId?: string | null
+  billingEnforced?: boolean
+  members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  joiningRules?: Prisma.JoiningRuleCreateNestedManyWithoutOrganizationInput
+  lastActiveFor?: Prisma.UserCreateNestedManyWithoutLastActiveOrganizationInput
+  reports?: Prisma.ReportCreateNestedManyWithoutOrganizationInput
+  costUnits?: Prisma.CostUnitCreateNestedManyWithoutOrganizationInput
+  costUnitGroups?: Prisma.CostUnitGroupCreateNestedManyWithoutOrganizationInput
+  settings?: Prisma.SettingsCreateNestedOneWithoutOrganizationInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.SubscriptionCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutWebhookEndpointsInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  metadata?: string | null
+  createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
+  reportCounter?: number
+  stripeCustomerId?: string | null
+  billingEnforced?: boolean
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  joiningRules?: Prisma.JoiningRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  lastActiveFor?: Prisma.UserUncheckedCreateNestedManyWithoutLastActiveOrganizationInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutOrganizationInput
+  costUnits?: Prisma.CostUnitUncheckedCreateNestedManyWithoutOrganizationInput
+  costUnitGroups?: Prisma.CostUnitGroupUncheckedCreateNestedManyWithoutOrganizationInput
+  settings?: Prisma.SettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutWebhookEndpointsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutWebhookEndpointsInput, Prisma.OrganizationUncheckedCreateWithoutWebhookEndpointsInput>
+}
+
+export type OrganizationUpsertWithoutWebhookEndpointsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutWebhookEndpointsInput, Prisma.OrganizationUncheckedUpdateWithoutWebhookEndpointsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutWebhookEndpointsInput, Prisma.OrganizationUncheckedCreateWithoutWebhookEndpointsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutWebhookEndpointsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutWebhookEndpointsInput, Prisma.OrganizationUncheckedUpdateWithoutWebhookEndpointsInput>
+}
+
+export type OrganizationUpdateWithoutWebhookEndpointsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  joiningRules?: Prisma.JoiningRuleUpdateManyWithoutOrganizationNestedInput
+  lastActiveFor?: Prisma.UserUpdateManyWithoutLastActiveOrganizationNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutOrganizationNestedInput
+  costUnits?: Prisma.CostUnitUpdateManyWithoutOrganizationNestedInput
+  costUnitGroups?: Prisma.CostUnitGroupUpdateManyWithoutOrganizationNestedInput
+  settings?: Prisma.SettingsUpdateOneWithoutOrganizationNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.SubscriptionUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutWebhookEndpointsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  joiningRules?: Prisma.JoiningRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  lastActiveFor?: Prisma.UserUncheckedUpdateManyWithoutLastActiveOrganizationNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutOrganizationNestedInput
+  costUnits?: Prisma.CostUnitUncheckedUpdateManyWithoutOrganizationNestedInput
+  costUnitGroups?: Prisma.CostUnitGroupUncheckedUpdateManyWithoutOrganizationNestedInput
+  settings?: Prisma.SettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutJoiningRulesInput = {
@@ -1354,6 +1733,9 @@ export type OrganizationCreateWithoutJoiningRulesInput = {
   settings?: Prisma.SettingsCreateNestedOneWithoutOrganizationInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutOrganizationInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutJoiningRulesInput = {
@@ -1379,6 +1761,9 @@ export type OrganizationUncheckedCreateWithoutJoiningRulesInput = {
   settings?: Prisma.SettingsUncheckedCreateNestedOneWithoutOrganizationInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutOrganizationInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutJoiningRulesInput = {
@@ -1420,6 +1805,9 @@ export type OrganizationUpdateWithoutJoiningRulesInput = {
   settings?: Prisma.SettingsUpdateOneWithoutOrganizationNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutOrganizationNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutJoiningRulesInput = {
@@ -1445,6 +1833,9 @@ export type OrganizationUncheckedUpdateWithoutJoiningRulesInput = {
   settings?: Prisma.SettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutOrganizationNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutMembersInput = {
@@ -1470,6 +1861,9 @@ export type OrganizationCreateWithoutMembersInput = {
   settings?: Prisma.SettingsCreateNestedOneWithoutOrganizationInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutOrganizationInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutMembersInput = {
@@ -1495,6 +1889,9 @@ export type OrganizationUncheckedCreateWithoutMembersInput = {
   settings?: Prisma.SettingsUncheckedCreateNestedOneWithoutOrganizationInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutOrganizationInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutMembersInput = {
@@ -1536,6 +1933,9 @@ export type OrganizationUpdateWithoutMembersInput = {
   settings?: Prisma.SettingsUpdateOneWithoutOrganizationNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutOrganizationNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutMembersInput = {
@@ -1561,6 +1961,9 @@ export type OrganizationUncheckedUpdateWithoutMembersInput = {
   settings?: Prisma.SettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutOrganizationNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutInvitationsInput = {
@@ -1586,6 +1989,9 @@ export type OrganizationCreateWithoutInvitationsInput = {
   settings?: Prisma.SettingsCreateNestedOneWithoutOrganizationInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutOrganizationInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutInvitationsInput = {
@@ -1611,6 +2017,9 @@ export type OrganizationUncheckedCreateWithoutInvitationsInput = {
   settings?: Prisma.SettingsUncheckedCreateNestedOneWithoutOrganizationInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutOrganizationInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutInvitationsInput = {
@@ -1652,6 +2061,9 @@ export type OrganizationUpdateWithoutInvitationsInput = {
   settings?: Prisma.SettingsUpdateOneWithoutOrganizationNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutOrganizationNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutInvitationsInput = {
@@ -1677,6 +2089,137 @@ export type OrganizationUncheckedUpdateWithoutInvitationsInput = {
   settings?: Prisma.SettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutOrganizationNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationCreateWithoutPreSpendRequestsInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  metadata?: string | null
+  createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
+  reportCounter?: number
+  stripeCustomerId?: string | null
+  billingEnforced?: boolean
+  members?: Prisma.MemberCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationCreateNestedManyWithoutOrganizationInput
+  joiningRules?: Prisma.JoiningRuleCreateNestedManyWithoutOrganizationInput
+  lastActiveFor?: Prisma.UserCreateNestedManyWithoutLastActiveOrganizationInput
+  reports?: Prisma.ReportCreateNestedManyWithoutOrganizationInput
+  costUnits?: Prisma.CostUnitCreateNestedManyWithoutOrganizationInput
+  costUnitGroups?: Prisma.CostUnitGroupCreateNestedManyWithoutOrganizationInput
+  settings?: Prisma.SettingsCreateNestedOneWithoutOrganizationInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.SubscriptionCreateNestedOneWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationUncheckedCreateWithoutPreSpendRequestsInput = {
+  id: string
+  name: string
+  slug: string
+  logo?: string | null
+  metadata?: string | null
+  createdAt: Date | string
+  orgType?: $Enums.OrgType
+  baseCurrency?: string
+  defaultLocale?: string
+  countryCode?: string | null
+  reportCounter?: number
+  stripeCustomerId?: string | null
+  billingEnforced?: boolean
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutOrganizationInput
+  invitations?: Prisma.InvitationUncheckedCreateNestedManyWithoutOrganizationInput
+  joiningRules?: Prisma.JoiningRuleUncheckedCreateNestedManyWithoutOrganizationInput
+  lastActiveFor?: Prisma.UserUncheckedCreateNestedManyWithoutLastActiveOrganizationInput
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutOrganizationInput
+  costUnits?: Prisma.CostUnitUncheckedCreateNestedManyWithoutOrganizationInput
+  costUnitGroups?: Prisma.CostUnitGroupUncheckedCreateNestedManyWithoutOrganizationInput
+  settings?: Prisma.SettingsUncheckedCreateNestedOneWithoutOrganizationInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutOrganizationInput
+  subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedCreateNestedManyWithoutOrganizationInput
+}
+
+export type OrganizationCreateOrConnectWithoutPreSpendRequestsInput = {
+  where: Prisma.OrganizationWhereUniqueInput
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPreSpendRequestsInput, Prisma.OrganizationUncheckedCreateWithoutPreSpendRequestsInput>
+}
+
+export type OrganizationUpsertWithoutPreSpendRequestsInput = {
+  update: Prisma.XOR<Prisma.OrganizationUpdateWithoutPreSpendRequestsInput, Prisma.OrganizationUncheckedUpdateWithoutPreSpendRequestsInput>
+  create: Prisma.XOR<Prisma.OrganizationCreateWithoutPreSpendRequestsInput, Prisma.OrganizationUncheckedCreateWithoutPreSpendRequestsInput>
+  where?: Prisma.OrganizationWhereInput
+}
+
+export type OrganizationUpdateToOneWithWhereWithoutPreSpendRequestsInput = {
+  where?: Prisma.OrganizationWhereInput
+  data: Prisma.XOR<Prisma.OrganizationUpdateWithoutPreSpendRequestsInput, Prisma.OrganizationUncheckedUpdateWithoutPreSpendRequestsInput>
+}
+
+export type OrganizationUpdateWithoutPreSpendRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  members?: Prisma.MemberUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUpdateManyWithoutOrganizationNestedInput
+  joiningRules?: Prisma.JoiningRuleUpdateManyWithoutOrganizationNestedInput
+  lastActiveFor?: Prisma.UserUpdateManyWithoutLastActiveOrganizationNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutOrganizationNestedInput
+  costUnits?: Prisma.CostUnitUpdateManyWithoutOrganizationNestedInput
+  costUnitGroups?: Prisma.CostUnitGroupUpdateManyWithoutOrganizationNestedInput
+  settings?: Prisma.SettingsUpdateOneWithoutOrganizationNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.SubscriptionUpdateOneWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUpdateManyWithoutOrganizationNestedInput
+}
+
+export type OrganizationUncheckedUpdateWithoutPreSpendRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  logo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  metadata?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  orgType?: Prisma.EnumOrgTypeFieldUpdateOperationsInput | $Enums.OrgType
+  baseCurrency?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultLocale?: Prisma.StringFieldUpdateOperationsInput | string
+  countryCode?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reportCounter?: Prisma.IntFieldUpdateOperationsInput | number
+  stripeCustomerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  billingEnforced?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  members?: Prisma.MemberUncheckedUpdateManyWithoutOrganizationNestedInput
+  invitations?: Prisma.InvitationUncheckedUpdateManyWithoutOrganizationNestedInput
+  joiningRules?: Prisma.JoiningRuleUncheckedUpdateManyWithoutOrganizationNestedInput
+  lastActiveFor?: Prisma.UserUncheckedUpdateManyWithoutLastActiveOrganizationNestedInput
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutOrganizationNestedInput
+  costUnits?: Prisma.CostUnitUncheckedUpdateManyWithoutOrganizationNestedInput
+  costUnitGroups?: Prisma.CostUnitGroupUncheckedUpdateManyWithoutOrganizationNestedInput
+  settings?: Prisma.SettingsUncheckedUpdateOneWithoutOrganizationNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutOrganizationNestedInput
+  subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutReportsInput = {
@@ -1702,6 +2245,9 @@ export type OrganizationCreateWithoutReportsInput = {
   settings?: Prisma.SettingsCreateNestedOneWithoutOrganizationInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutOrganizationInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutReportsInput = {
@@ -1727,6 +2273,9 @@ export type OrganizationUncheckedCreateWithoutReportsInput = {
   settings?: Prisma.SettingsUncheckedCreateNestedOneWithoutOrganizationInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutOrganizationInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutReportsInput = {
@@ -1768,6 +2317,9 @@ export type OrganizationUpdateWithoutReportsInput = {
   settings?: Prisma.SettingsUpdateOneWithoutOrganizationNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutOrganizationNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutReportsInput = {
@@ -1793,6 +2345,9 @@ export type OrganizationUncheckedUpdateWithoutReportsInput = {
   settings?: Prisma.SettingsUncheckedUpdateOneWithoutOrganizationNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutOrganizationNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationCreateWithoutSettingsInput = {
@@ -1818,6 +2373,9 @@ export type OrganizationCreateWithoutSettingsInput = {
   costUnitGroups?: Prisma.CostUnitGroupCreateNestedManyWithoutOrganizationInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutOrganizationInput
   subscription?: Prisma.SubscriptionCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationUncheckedCreateWithoutSettingsInput = {
@@ -1843,6 +2401,9 @@ export type OrganizationUncheckedCreateWithoutSettingsInput = {
   costUnitGroups?: Prisma.CostUnitGroupUncheckedCreateNestedManyWithoutOrganizationInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutOrganizationInput
   subscription?: Prisma.SubscriptionUncheckedCreateNestedOneWithoutOrganizationInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutOrganizationInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutOrganizationInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedCreateNestedManyWithoutOrganizationInput
 }
 
 export type OrganizationCreateOrConnectWithoutSettingsInput = {
@@ -1884,6 +2445,9 @@ export type OrganizationUpdateWithoutSettingsInput = {
   costUnitGroups?: Prisma.CostUnitGroupUpdateManyWithoutOrganizationNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutOrganizationNestedInput
   subscription?: Prisma.SubscriptionUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUpdateManyWithoutOrganizationNestedInput
 }
 
 export type OrganizationUncheckedUpdateWithoutSettingsInput = {
@@ -1909,6 +2473,9 @@ export type OrganizationUncheckedUpdateWithoutSettingsInput = {
   costUnitGroups?: Prisma.CostUnitGroupUncheckedUpdateManyWithoutOrganizationNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutOrganizationNestedInput
   subscription?: Prisma.SubscriptionUncheckedUpdateOneWithoutOrganizationNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutOrganizationNestedInput
+  apiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutOrganizationNestedInput
+  webhookEndpoints?: Prisma.OrgWebhookEndpointUncheckedUpdateManyWithoutOrganizationNestedInput
 }
 
 
@@ -1925,6 +2492,9 @@ export type OrganizationCountOutputType = {
   costUnits: number
   costUnitGroups: number
   auditEvents: number
+  preSpendRequests: number
+  apiKeys: number
+  webhookEndpoints: number
 }
 
 export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1936,6 +2506,9 @@ export type OrganizationCountOutputTypeSelect<ExtArgs extends runtime.Types.Exte
   costUnits?: boolean | OrganizationCountOutputTypeCountCostUnitsArgs
   costUnitGroups?: boolean | OrganizationCountOutputTypeCountCostUnitGroupsArgs
   auditEvents?: boolean | OrganizationCountOutputTypeCountAuditEventsArgs
+  preSpendRequests?: boolean | OrganizationCountOutputTypeCountPreSpendRequestsArgs
+  apiKeys?: boolean | OrganizationCountOutputTypeCountApiKeysArgs
+  webhookEndpoints?: boolean | OrganizationCountOutputTypeCountWebhookEndpointsArgs
 }
 
 /**
@@ -2004,6 +2577,27 @@ export type OrganizationCountOutputTypeCountAuditEventsArgs<ExtArgs extends runt
   where?: Prisma.AuditEventWhereInput
 }
 
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountPreSpendRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PreSpendRequestWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountApiKeysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrgApiKeyWhereInput
+}
+
+/**
+ * OrganizationCountOutputType without action
+ */
+export type OrganizationCountOutputTypeCountWebhookEndpointsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrgWebhookEndpointWhereInput
+}
+
 
 export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2029,6 +2623,9 @@ export type OrganizationSelect<ExtArgs extends runtime.Types.Extensions.Internal
   settings?: boolean | Prisma.Organization$settingsArgs<ExtArgs>
   auditEvents?: boolean | Prisma.Organization$auditEventsArgs<ExtArgs>
   subscription?: boolean | Prisma.Organization$subscriptionArgs<ExtArgs>
+  preSpendRequests?: boolean | Prisma.Organization$preSpendRequestsArgs<ExtArgs>
+  apiKeys?: boolean | Prisma.Organization$apiKeysArgs<ExtArgs>
+  webhookEndpoints?: boolean | Prisma.Organization$webhookEndpointsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["organization"]>
 
@@ -2092,6 +2689,9 @@ export type OrganizationInclude<ExtArgs extends runtime.Types.Extensions.Interna
   settings?: boolean | Prisma.Organization$settingsArgs<ExtArgs>
   auditEvents?: boolean | Prisma.Organization$auditEventsArgs<ExtArgs>
   subscription?: boolean | Prisma.Organization$subscriptionArgs<ExtArgs>
+  preSpendRequests?: boolean | Prisma.Organization$preSpendRequestsArgs<ExtArgs>
+  apiKeys?: boolean | Prisma.Organization$apiKeysArgs<ExtArgs>
+  webhookEndpoints?: boolean | Prisma.Organization$webhookEndpointsArgs<ExtArgs>
   _count?: boolean | Prisma.OrganizationCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type OrganizationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2110,6 +2710,9 @@ export type $OrganizationPayload<ExtArgs extends runtime.Types.Extensions.Intern
     settings: Prisma.$SettingsPayload<ExtArgs> | null
     auditEvents: Prisma.$AuditEventPayload<ExtArgs>[]
     subscription: Prisma.$SubscriptionPayload<ExtArgs> | null
+    preSpendRequests: Prisma.$PreSpendRequestPayload<ExtArgs>[]
+    apiKeys: Prisma.$OrgApiKeyPayload<ExtArgs>[]
+    webhookEndpoints: Prisma.$OrgWebhookEndpointPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2529,6 +3132,9 @@ export interface Prisma__OrganizationClient<T, Null = never, ExtArgs extends run
   settings<T extends Prisma.Organization$settingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$settingsArgs<ExtArgs>>): Prisma.Prisma__SettingsClient<runtime.Types.Result.GetResult<Prisma.$SettingsPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   auditEvents<T extends Prisma.Organization$auditEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$auditEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   subscription<T extends Prisma.Organization$subscriptionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$subscriptionArgs<ExtArgs>>): Prisma.Prisma__SubscriptionClient<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  preSpendRequests<T extends Prisma.Organization$preSpendRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$preSpendRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PreSpendRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  apiKeys<T extends Prisma.Organization$apiKeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$apiKeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrgApiKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  webhookEndpoints<T extends Prisma.Organization$webhookEndpointsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Organization$webhookEndpointsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrgWebhookEndpointPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3191,6 +3797,78 @@ export type Organization$subscriptionArgs<ExtArgs extends runtime.Types.Extensio
    */
   include?: Prisma.SubscriptionInclude<ExtArgs> | null
   where?: Prisma.SubscriptionWhereInput
+}
+
+/**
+ * Organization.preSpendRequests
+ */
+export type Organization$preSpendRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PreSpendRequest
+   */
+  select?: Prisma.PreSpendRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PreSpendRequest
+   */
+  omit?: Prisma.PreSpendRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PreSpendRequestInclude<ExtArgs> | null
+  where?: Prisma.PreSpendRequestWhereInput
+  orderBy?: Prisma.PreSpendRequestOrderByWithRelationInput | Prisma.PreSpendRequestOrderByWithRelationInput[]
+  cursor?: Prisma.PreSpendRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PreSpendRequestScalarFieldEnum | Prisma.PreSpendRequestScalarFieldEnum[]
+}
+
+/**
+ * Organization.apiKeys
+ */
+export type Organization$apiKeysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrgApiKey
+   */
+  select?: Prisma.OrgApiKeySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrgApiKey
+   */
+  omit?: Prisma.OrgApiKeyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrgApiKeyInclude<ExtArgs> | null
+  where?: Prisma.OrgApiKeyWhereInput
+  orderBy?: Prisma.OrgApiKeyOrderByWithRelationInput | Prisma.OrgApiKeyOrderByWithRelationInput[]
+  cursor?: Prisma.OrgApiKeyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrgApiKeyScalarFieldEnum | Prisma.OrgApiKeyScalarFieldEnum[]
+}
+
+/**
+ * Organization.webhookEndpoints
+ */
+export type Organization$webhookEndpointsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrgWebhookEndpoint
+   */
+  select?: Prisma.OrgWebhookEndpointSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrgWebhookEndpoint
+   */
+  omit?: Prisma.OrgWebhookEndpointOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrgWebhookEndpointInclude<ExtArgs> | null
+  where?: Prisma.OrgWebhookEndpointWhereInput
+  orderBy?: Prisma.OrgWebhookEndpointOrderByWithRelationInput | Prisma.OrgWebhookEndpointOrderByWithRelationInput[]
+  cursor?: Prisma.OrgWebhookEndpointWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrgWebhookEndpointScalarFieldEnum | Prisma.OrgWebhookEndpointScalarFieldEnum[]
 }
 
 /**

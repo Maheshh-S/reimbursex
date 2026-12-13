@@ -11,6 +11,7 @@ export const ROUTES = {
 	SETTINGS_ORG_ALLOWANCES: () => "/settings/org/allowances",
 	SETTINGS_ORG_COST_UNITS: () => "/settings/org/cost-units",
 	SETTINGS_ORG_BILLING: () => "/settings/org/billing",
+	SETTINGS_ORG_DEVELOPERS: () => "/settings/org/developers",
 	/** One named organization's billing, switching to it first. For links sent
 	 * outside a session, such as mail, which cannot know the active one. */
 	SETTINGS_ORGANIZATION_BILLING: (organizationId: string) =>
@@ -26,6 +27,7 @@ export const ROUTES = {
 	ADMIN_REVIEW_OVERVIEW: () => "/admin/reports",
 
 	USER_REPORTS_LIST: () => "/reports",
+	USER_PRE_SPEND: () => "/pre-spend",
 	USER_REPORT_DETAILS: (reportId: string) => `/reports/${reportId}`,
 	USER_DASHBOARD: () => "/dashboard",
 	MCP: () => "/mcp",

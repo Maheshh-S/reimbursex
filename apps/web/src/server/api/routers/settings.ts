@@ -82,6 +82,9 @@ export const settingsRouter = createTRPCRouter({
 				receiptRequiredAbove: true,
 				enforceBudgetCap: true,
 				preventSelfApproval: true,
+				autoApproveBelow: true,
+				multiLevelAbove: true,
+				categoryCaps: true,
 			},
 		});
 		return {
@@ -89,6 +92,12 @@ export const settingsRouter = createTRPCRouter({
 				row?.receiptRequiredAbove != null ? Number(row.receiptRequiredAbove) : null,
 			enforceBudgetCap: row?.enforceBudgetCap ?? false,
 			preventSelfApproval: row?.preventSelfApproval ?? true,
+			autoApproveBelow:
+				row?.autoApproveBelow != null ? Number(row.autoApproveBelow) : null,
+			multiLevelAbove:
+				row?.multiLevelAbove != null ? Number(row.multiLevelAbove) : null,
+			categoryCaps:
+				(row?.categoryCaps as Record<string, number | null> | null) ?? null,
 		};
 	}),
 
@@ -98,6 +107,16 @@ export const settingsRouter = createTRPCRouter({
 				receiptRequiredAbove: z.number().min(0).max(1_000_000).nullable(),
 				enforceBudgetCap: z.boolean(),
 				preventSelfApproval: z.boolean(),
+				autoApproveBelow: z.number().min(0).max(1_000_000).nullable().optional(),
+				multiLevelAbove: z.number().min(0).max(10_000_000).nullable().optional(),
+				categoryCaps: z
+					.object({
+						RECEIPT: z.number().min(0).max(10_000_000).nullable().optional(),
+						TRAVEL: z.number().min(0).max(10_000_000).nullable().optional(),
+						FOOD: z.number().min(0).max(10_000_000).nullable().optional(),
+					})
+					.nullable()
+					.optional(),
 			}),
 		)
 		.mutation(async ({ ctx, input }) => {
@@ -107,17 +126,32 @@ export const settingsRouter = createTRPCRouter({
 					receiptRequiredAbove: input.receiptRequiredAbove,
 					enforceBudgetCap: input.enforceBudgetCap,
 					preventSelfApproval: input.preventSelfApproval,
+					...(input.autoApproveBelow !== undefined && {
+						autoApproveBelow: input.autoApproveBelow,
+					}),
+					...(input.multiLevelAbove !== undefined && {
+						multiLevelAbove: input.multiLevelAbove,
+					}),
+					...(input.categoryCaps !== undefined && {
+						categoryCaps: input.categoryCaps ?? undefined,
+					}),
 				},
 				create: {
 					organizationId: ctx.organizationId,
 					receiptRequiredAbove: input.receiptRequiredAbove,
 					enforceBudgetCap: input.enforceBudgetCap,
 					preventSelfApproval: input.preventSelfApproval,
+					autoApproveBelow: input.autoApproveBelow ?? null,
+					multiLevelAbove: input.multiLevelAbove ?? null,
+					categoryCaps: input.categoryCaps ?? undefined,
 				},
 				select: {
 					receiptRequiredAbove: true,
 					enforceBudgetCap: true,
 					preventSelfApproval: true,
+					autoApproveBelow: true,
+					multiLevelAbove: true,
+					categoryCaps: true,
 				},
 			});
 			return {
@@ -127,6 +161,12 @@ export const settingsRouter = createTRPCRouter({
 						: null,
 				enforceBudgetCap: updated.enforceBudgetCap,
 				preventSelfApproval: updated.preventSelfApproval,
+				autoApproveBelow:
+					updated.autoApproveBelow != null ? Number(updated.autoApproveBelow) : null,
+				multiLevelAbove:
+					updated.multiLevelAbove != null ? Number(updated.multiLevelAbove) : null,
+				categoryCaps:
+					(updated.categoryCaps as Record<string, number | null> | null) ?? null,
 			};
 		}),
 });

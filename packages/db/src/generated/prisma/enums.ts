@@ -80,6 +80,16 @@ export const OrgType = {
 export type OrgType = (typeof OrgType)[keyof typeof OrgType]
 
 
+export const PreSpendStatus = {
+  PENDING: 'PENDING',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  CONVERTED: 'CONVERTED'
+} as const
+
+export type PreSpendStatus = (typeof PreSpendStatus)[keyof typeof PreSpendStatus]
+
+
 export const ReportStatus = {
   DRAFT: 'DRAFT',
   PENDING_APPROVAL: 'PENDING_APPROVAL',

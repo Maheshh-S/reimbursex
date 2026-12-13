@@ -263,6 +263,7 @@ export type CostUnitWhereInput = {
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   costUnitGroup?: Prisma.XOR<Prisma.CostUnitGroupNullableScalarRelationFilter, Prisma.CostUnitGroupWhereInput> | null
   reports?: Prisma.ReportListRelationFilter
+  preSpendRequests?: Prisma.PreSpendRequestListRelationFilter
 }
 
 export type CostUnitOrderByWithRelationInput = {
@@ -280,6 +281,7 @@ export type CostUnitOrderByWithRelationInput = {
   organization?: Prisma.OrganizationOrderByWithRelationInput
   costUnitGroup?: Prisma.CostUnitGroupOrderByWithRelationInput
   reports?: Prisma.ReportOrderByRelationAggregateInput
+  preSpendRequests?: Prisma.PreSpendRequestOrderByRelationAggregateInput
 }
 
 export type CostUnitWhereUniqueInput = Prisma.AtLeast<{
@@ -301,6 +303,7 @@ export type CostUnitWhereUniqueInput = Prisma.AtLeast<{
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
   costUnitGroup?: Prisma.XOR<Prisma.CostUnitGroupNullableScalarRelationFilter, Prisma.CostUnitGroupWhereInput> | null
   reports?: Prisma.ReportListRelationFilter
+  preSpendRequests?: Prisma.PreSpendRequestListRelationFilter
 }, "id" | "organizationId_tag">
 
 export type CostUnitOrderByWithAggregationInput = {
@@ -352,6 +355,7 @@ export type CostUnitCreateInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutCostUnitsInput
   costUnitGroup?: Prisma.CostUnitGroupCreateNestedOneWithoutCostUnitsInput
   reports?: Prisma.ReportCreateNestedManyWithoutCostUnitInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutCostCenterInput
 }
 
 export type CostUnitUncheckedCreateInput = {
@@ -367,6 +371,7 @@ export type CostUnitUncheckedCreateInput = {
   updatedAt?: Date | string
   costUnitGroupId?: string | null
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCostUnitInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutCostCenterInput
 }
 
 export type CostUnitUpdateInput = {
@@ -382,6 +387,7 @@ export type CostUnitUpdateInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutCostUnitsNestedInput
   costUnitGroup?: Prisma.CostUnitGroupUpdateOneWithoutCostUnitsNestedInput
   reports?: Prisma.ReportUpdateManyWithoutCostUnitNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutCostCenterNestedInput
 }
 
 export type CostUnitUncheckedUpdateInput = {
@@ -397,6 +403,7 @@ export type CostUnitUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   costUnitGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCostUnitNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutCostCenterNestedInput
 }
 
 export type CostUnitCreateManyInput = {
@@ -508,6 +515,11 @@ export type CostUnitMinOrderByAggregateInput = {
 
 export type CostUnitSumOrderByAggregateInput = {
   budgetLimit?: Prisma.SortOrder
+}
+
+export type CostUnitNullableScalarRelationFilter = {
+  is?: Prisma.CostUnitWhereInput | null
+  isNot?: Prisma.CostUnitWhereInput | null
 }
 
 export type CostUnitScalarRelationFilter = {
@@ -624,6 +636,22 @@ export type CostUnitUncheckedUpdateManyWithoutOrganizationNestedInput = {
   deleteMany?: Prisma.CostUnitScalarWhereInput | Prisma.CostUnitScalarWhereInput[]
 }
 
+export type CostUnitCreateNestedOneWithoutPreSpendRequestsInput = {
+  create?: Prisma.XOR<Prisma.CostUnitCreateWithoutPreSpendRequestsInput, Prisma.CostUnitUncheckedCreateWithoutPreSpendRequestsInput>
+  connectOrCreate?: Prisma.CostUnitCreateOrConnectWithoutPreSpendRequestsInput
+  connect?: Prisma.CostUnitWhereUniqueInput
+}
+
+export type CostUnitUpdateOneWithoutPreSpendRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.CostUnitCreateWithoutPreSpendRequestsInput, Prisma.CostUnitUncheckedCreateWithoutPreSpendRequestsInput>
+  connectOrCreate?: Prisma.CostUnitCreateOrConnectWithoutPreSpendRequestsInput
+  upsert?: Prisma.CostUnitUpsertWithoutPreSpendRequestsInput
+  disconnect?: Prisma.CostUnitWhereInput | boolean
+  delete?: Prisma.CostUnitWhereInput | boolean
+  connect?: Prisma.CostUnitWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CostUnitUpdateToOneWithWhereWithoutPreSpendRequestsInput, Prisma.CostUnitUpdateWithoutPreSpendRequestsInput>, Prisma.CostUnitUncheckedUpdateWithoutPreSpendRequestsInput>
+}
+
 export type CostUnitCreateNestedOneWithoutReportsInput = {
   create?: Prisma.XOR<Prisma.CostUnitCreateWithoutReportsInput, Prisma.CostUnitUncheckedCreateWithoutReportsInput>
   connectOrCreate?: Prisma.CostUnitCreateOrConnectWithoutReportsInput
@@ -650,6 +678,7 @@ export type CostUnitCreateWithoutCostUnitGroupInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutCostUnitsInput
   reports?: Prisma.ReportCreateNestedManyWithoutCostUnitInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutCostCenterInput
 }
 
 export type CostUnitUncheckedCreateWithoutCostUnitGroupInput = {
@@ -664,6 +693,7 @@ export type CostUnitUncheckedCreateWithoutCostUnitGroupInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCostUnitInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutCostCenterInput
 }
 
 export type CostUnitCreateOrConnectWithoutCostUnitGroupInput = {
@@ -721,6 +751,7 @@ export type CostUnitCreateWithoutOrganizationInput = {
   updatedAt?: Date | string
   costUnitGroup?: Prisma.CostUnitGroupCreateNestedOneWithoutCostUnitsInput
   reports?: Prisma.ReportCreateNestedManyWithoutCostUnitInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutCostCenterInput
 }
 
 export type CostUnitUncheckedCreateWithoutOrganizationInput = {
@@ -735,6 +766,7 @@ export type CostUnitUncheckedCreateWithoutOrganizationInput = {
   updatedAt?: Date | string
   costUnitGroupId?: string | null
   reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCostUnitInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutCostCenterInput
 }
 
 export type CostUnitCreateOrConnectWithoutOrganizationInput = {
@@ -763,6 +795,82 @@ export type CostUnitUpdateManyWithWhereWithoutOrganizationInput = {
   data: Prisma.XOR<Prisma.CostUnitUpdateManyMutationInput, Prisma.CostUnitUncheckedUpdateManyWithoutOrganizationInput>
 }
 
+export type CostUnitCreateWithoutPreSpendRequestsInput = {
+  id?: string
+  tag: string
+  title: string
+  examples?: Prisma.CostUnitCreateexamplesInput | string[]
+  status?: $Enums.CostUnitStatus
+  color?: $Enums.CostUnitColor
+  budgetLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  organization: Prisma.OrganizationCreateNestedOneWithoutCostUnitsInput
+  costUnitGroup?: Prisma.CostUnitGroupCreateNestedOneWithoutCostUnitsInput
+  reports?: Prisma.ReportCreateNestedManyWithoutCostUnitInput
+}
+
+export type CostUnitUncheckedCreateWithoutPreSpendRequestsInput = {
+  id?: string
+  tag: string
+  title: string
+  examples?: Prisma.CostUnitCreateexamplesInput | string[]
+  organizationId: string
+  status?: $Enums.CostUnitStatus
+  color?: $Enums.CostUnitColor
+  budgetLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  costUnitGroupId?: string | null
+  reports?: Prisma.ReportUncheckedCreateNestedManyWithoutCostUnitInput
+}
+
+export type CostUnitCreateOrConnectWithoutPreSpendRequestsInput = {
+  where: Prisma.CostUnitWhereUniqueInput
+  create: Prisma.XOR<Prisma.CostUnitCreateWithoutPreSpendRequestsInput, Prisma.CostUnitUncheckedCreateWithoutPreSpendRequestsInput>
+}
+
+export type CostUnitUpsertWithoutPreSpendRequestsInput = {
+  update: Prisma.XOR<Prisma.CostUnitUpdateWithoutPreSpendRequestsInput, Prisma.CostUnitUncheckedUpdateWithoutPreSpendRequestsInput>
+  create: Prisma.XOR<Prisma.CostUnitCreateWithoutPreSpendRequestsInput, Prisma.CostUnitUncheckedCreateWithoutPreSpendRequestsInput>
+  where?: Prisma.CostUnitWhereInput
+}
+
+export type CostUnitUpdateToOneWithWhereWithoutPreSpendRequestsInput = {
+  where?: Prisma.CostUnitWhereInput
+  data: Prisma.XOR<Prisma.CostUnitUpdateWithoutPreSpendRequestsInput, Prisma.CostUnitUncheckedUpdateWithoutPreSpendRequestsInput>
+}
+
+export type CostUnitUpdateWithoutPreSpendRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tag?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  examples?: Prisma.CostUnitUpdateexamplesInput | string[]
+  status?: Prisma.EnumCostUnitStatusFieldUpdateOperationsInput | $Enums.CostUnitStatus
+  color?: Prisma.EnumCostUnitColorFieldUpdateOperationsInput | $Enums.CostUnitColor
+  budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  organization?: Prisma.OrganizationUpdateOneRequiredWithoutCostUnitsNestedInput
+  costUnitGroup?: Prisma.CostUnitGroupUpdateOneWithoutCostUnitsNestedInput
+  reports?: Prisma.ReportUpdateManyWithoutCostUnitNestedInput
+}
+
+export type CostUnitUncheckedUpdateWithoutPreSpendRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  tag?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  examples?: Prisma.CostUnitUpdateexamplesInput | string[]
+  organizationId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumCostUnitStatusFieldUpdateOperationsInput | $Enums.CostUnitStatus
+  color?: Prisma.EnumCostUnitColorFieldUpdateOperationsInput | $Enums.CostUnitColor
+  budgetLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  costUnitGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reports?: Prisma.ReportUncheckedUpdateManyWithoutCostUnitNestedInput
+}
+
 export type CostUnitCreateWithoutReportsInput = {
   id?: string
   tag: string
@@ -775,6 +883,7 @@ export type CostUnitCreateWithoutReportsInput = {
   updatedAt?: Date | string
   organization: Prisma.OrganizationCreateNestedOneWithoutCostUnitsInput
   costUnitGroup?: Prisma.CostUnitGroupCreateNestedOneWithoutCostUnitsInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutCostCenterInput
 }
 
 export type CostUnitUncheckedCreateWithoutReportsInput = {
@@ -789,6 +898,7 @@ export type CostUnitUncheckedCreateWithoutReportsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   costUnitGroupId?: string | null
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutCostCenterInput
 }
 
 export type CostUnitCreateOrConnectWithoutReportsInput = {
@@ -819,6 +929,7 @@ export type CostUnitUpdateWithoutReportsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutCostUnitsNestedInput
   costUnitGroup?: Prisma.CostUnitGroupUpdateOneWithoutCostUnitsNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutCostCenterNestedInput
 }
 
 export type CostUnitUncheckedUpdateWithoutReportsInput = {
@@ -833,6 +944,7 @@ export type CostUnitUncheckedUpdateWithoutReportsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   costUnitGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutCostCenterNestedInput
 }
 
 export type CostUnitCreateManyCostUnitGroupInput = {
@@ -860,6 +972,7 @@ export type CostUnitUpdateWithoutCostUnitGroupInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutCostUnitsNestedInput
   reports?: Prisma.ReportUpdateManyWithoutCostUnitNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutCostCenterNestedInput
 }
 
 export type CostUnitUncheckedUpdateWithoutCostUnitGroupInput = {
@@ -874,6 +987,7 @@ export type CostUnitUncheckedUpdateWithoutCostUnitGroupInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCostUnitNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutCostCenterNestedInput
 }
 
 export type CostUnitUncheckedUpdateManyWithoutCostUnitGroupInput = {
@@ -914,6 +1028,7 @@ export type CostUnitUpdateWithoutOrganizationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   costUnitGroup?: Prisma.CostUnitGroupUpdateOneWithoutCostUnitsNestedInput
   reports?: Prisma.ReportUpdateManyWithoutCostUnitNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutCostCenterNestedInput
 }
 
 export type CostUnitUncheckedUpdateWithoutOrganizationInput = {
@@ -928,6 +1043,7 @@ export type CostUnitUncheckedUpdateWithoutOrganizationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   costUnitGroupId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reports?: Prisma.ReportUncheckedUpdateManyWithoutCostUnitNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutCostCenterNestedInput
 }
 
 export type CostUnitUncheckedUpdateManyWithoutOrganizationInput = {
@@ -950,10 +1066,12 @@ export type CostUnitUncheckedUpdateManyWithoutOrganizationInput = {
 
 export type CostUnitCountOutputType = {
   reports: number
+  preSpendRequests: number
 }
 
 export type CostUnitCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   reports?: boolean | CostUnitCountOutputTypeCountReportsArgs
+  preSpendRequests?: boolean | CostUnitCountOutputTypeCountPreSpendRequestsArgs
 }
 
 /**
@@ -973,6 +1091,13 @@ export type CostUnitCountOutputTypeCountReportsArgs<ExtArgs extends runtime.Type
   where?: Prisma.ReportWhereInput
 }
 
+/**
+ * CostUnitCountOutputType without action
+ */
+export type CostUnitCountOutputTypeCountPreSpendRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PreSpendRequestWhereInput
+}
+
 
 export type CostUnitSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -989,6 +1114,7 @@ export type CostUnitSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   costUnitGroup?: boolean | Prisma.CostUnit$costUnitGroupArgs<ExtArgs>
   reports?: boolean | Prisma.CostUnit$reportsArgs<ExtArgs>
+  preSpendRequests?: boolean | Prisma.CostUnit$preSpendRequestsArgs<ExtArgs>
   _count?: boolean | Prisma.CostUnitCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["costUnit"]>
 
@@ -1043,6 +1169,7 @@ export type CostUnitInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
   costUnitGroup?: boolean | Prisma.CostUnit$costUnitGroupArgs<ExtArgs>
   reports?: boolean | Prisma.CostUnit$reportsArgs<ExtArgs>
+  preSpendRequests?: boolean | Prisma.CostUnit$preSpendRequestsArgs<ExtArgs>
   _count?: boolean | Prisma.CostUnitCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CostUnitIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1060,6 +1187,7 @@ export type $CostUnitPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     organization: Prisma.$OrganizationPayload<ExtArgs>
     costUnitGroup: Prisma.$CostUnitGroupPayload<ExtArgs> | null
     reports: Prisma.$ReportPayload<ExtArgs>[]
+    preSpendRequests: Prisma.$PreSpendRequestPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1470,6 +1598,7 @@ export interface Prisma__CostUnitClient<T, Null = never, ExtArgs extends runtime
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   costUnitGroup<T extends Prisma.CostUnit$costUnitGroupArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CostUnit$costUnitGroupArgs<ExtArgs>>): Prisma.Prisma__CostUnitGroupClient<runtime.Types.Result.GetResult<Prisma.$CostUnitGroupPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   reports<T extends Prisma.CostUnit$reportsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CostUnit$reportsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReportPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  preSpendRequests<T extends Prisma.CostUnit$preSpendRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CostUnit$preSpendRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PreSpendRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1951,6 +2080,30 @@ export type CostUnit$reportsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.ReportScalarFieldEnum | Prisma.ReportScalarFieldEnum[]
+}
+
+/**
+ * CostUnit.preSpendRequests
+ */
+export type CostUnit$preSpendRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PreSpendRequest
+   */
+  select?: Prisma.PreSpendRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PreSpendRequest
+   */
+  omit?: Prisma.PreSpendRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PreSpendRequestInclude<ExtArgs> | null
+  where?: Prisma.PreSpendRequestWhereInput
+  orderBy?: Prisma.PreSpendRequestOrderByWithRelationInput | Prisma.PreSpendRequestOrderByWithRelationInput[]
+  cursor?: Prisma.PreSpendRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PreSpendRequestScalarFieldEnum | Prisma.PreSpendRequestScalarFieldEnum[]
 }
 
 /**

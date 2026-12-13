@@ -7,6 +7,7 @@ import {
 	orgAdminProcedure,
 	orgProcedure,
 } from "@/server/api/trpc";
+import { dispatchOrgEventWebhooks } from "@/server/modules/developer/webhook-dispatcher";
 import {
 	registerReportEmailSubscribers,
 	reportIdInputSchema,
@@ -68,9 +69,22 @@ export const reportRouter = createTRPCRouter({
 		reportService.remove(toReportServiceContext(ctx), ctx.report),
 	),
 
-	submit: reportProcedure("submit").mutation(({ ctx }) =>
-		reportService.submit(toReportServiceContext(ctx), ctx.report),
-	),
+	submit: reportProcedure("submit").mutation(async ({ ctx }) => {
+		const res = await reportService.submit(
+			toReportServiceContext(ctx),
+			ctx.report,
+		);
+		void dispatchOrgEventWebhooks(ctx.db, {
+			organizationId: ctx.organizationId,
+			event: "report.submitted",
+			data: {
+				reportId: ctx.report.id,
+				tag: ctx.report.tag,
+				title: ctx.report.title,
+			},
+		});
+		return res;
+	}),
 
 	transition: reportProcedure("transition")
 		.input(transitionReportSchema)
@@ -80,6 +94,25 @@ export const reportRouter = createTRPCRouter({
 				ctx.report,
 				input,
 			);
+			const eventMap = {
+				ACCEPTED: "report.accepted",
+				REJECTED: "report.rejected",
+				PAID: "report.paid",
+				PENDING_APPROVAL: "report.submitted",
+			} as const;
+			const webhookEvent = eventMap[input.status as keyof typeof eventMap];
+			if (webhookEvent) {
+				void dispatchOrgEventWebhooks(ctx.db, {
+					organizationId: ctx.organizationId,
+					event: webhookEvent,
+					data: {
+						reportId: ctx.report.id,
+						tag: ctx.report.tag,
+						title: ctx.report.title,
+						status: input.status,
+					},
+				});
+			}
 			const orgSettings = await ctx.db.settings.findUnique({
 				where: { organizationId: ctx.organizationId },
 				select: { webhookUrl: true },

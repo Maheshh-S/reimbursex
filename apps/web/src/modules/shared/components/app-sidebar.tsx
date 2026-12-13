@@ -14,6 +14,7 @@ import {
 } from "@reimbursex/ui";
 import {
 	ChartPieIcon,
+	ClipboardCheckIcon,
 	FileIcon,
 	HomeIcon,
 	ListIcon,
@@ -46,6 +47,15 @@ const sidebarItems = [
 		tourId: undefined,
 		active: (pathname: string) => {
 			return pathname.startsWith(ROUTES.USER_REPORTS_LIST());
+		},
+	},
+	{
+		label: "Pre-Spend",
+		href: ROUTES.USER_PRE_SPEND(),
+		icon: ClipboardCheckIcon,
+		tourId: undefined,
+		active: (pathname: string) => {
+			return pathname.startsWith(ROUTES.USER_PRE_SPEND());
 		},
 	},
 	{

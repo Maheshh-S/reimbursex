@@ -73,6 +73,16 @@ export type CostUnitGroup = Prisma.CostUnitGroupModel
  */
 export type CostUnit = Prisma.CostUnitModel
 /**
+ * Model OrgApiKey
+ * 
+ */
+export type OrgApiKey = Prisma.OrgApiKeyModel
+/**
+ * Model OrgWebhookEndpoint
+ * 
+ */
+export type OrgWebhookEndpoint = Prisma.OrgWebhookEndpointModel
+/**
  * Model JoiningRule
  * 
  */
@@ -97,6 +107,11 @@ export type Member = Prisma.MemberModel
  * 
  */
 export type Invitation = Prisma.InvitationModel
+/**
+ * Model PreSpendRequest
+ * 
+ */
+export type PreSpendRequest = Prisma.PreSpendRequestModel
 /**
  * Model Report
  * 

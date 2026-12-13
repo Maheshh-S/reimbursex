@@ -21,6 +21,11 @@ model Settings {
   enforceBudgetCap     Boolean  @default(false)
   preventSelfApproval  Boolean  @default(true)
 
+  // Phase 3: Policy Rules Engine v2
+  autoApproveBelow Decimal? @db.Decimal(12, 2)
+  multiLevelAbove  Decimal? @db.Decimal(12, 2)
+  categoryCaps     Json?
+
   @@map("settings")
 }
 

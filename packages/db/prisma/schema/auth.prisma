@@ -50,9 +50,12 @@ model User {
 
   preferences Preferences?
 
-  bankingDetails   BankingDetails[]
-  legalAcceptances LegalAcceptance[]
-  auditEvents      AuditEvent[]
+  bankingDetails        BankingDetails[]
+  legalAcceptances      LegalAcceptance[]
+  auditEvents           AuditEvent[]
+  preSpendRequests      PreSpendRequest[] @relation("PreSpendRequester")
+  preSpendReviewed      PreSpendRequest[] @relation("PreSpendReviewer")
+  createdOrgApiKeys     OrgApiKey[]
 
   @@unique([email])
   // Postgres does not index a foreign key on its own, and this one is read

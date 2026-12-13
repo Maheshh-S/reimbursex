@@ -62,11 +62,14 @@ export const ModelName = {
   ProcessedStripeEvent: 'ProcessedStripeEvent',
   CostUnitGroup: 'CostUnitGroup',
   CostUnit: 'CostUnit',
+  OrgApiKey: 'OrgApiKey',
+  OrgWebhookEndpoint: 'OrgWebhookEndpoint',
   JoiningRule: 'JoiningRule',
   LegalAcceptance: 'LegalAcceptance',
   Organization: 'Organization',
   Member: 'Member',
   Invitation: 'Invitation',
+  PreSpendRequest: 'PreSpendRequest',
   Report: 'Report',
   Expense: 'Expense',
   TravelExpenseDetail: 'TravelExpenseDetail',
@@ -255,6 +258,37 @@ export const CostUnitScalarFieldEnum = {
 export type CostUnitScalarFieldEnum = (typeof CostUnitScalarFieldEnum)[keyof typeof CostUnitScalarFieldEnum]
 
 
+export const OrgApiKeyScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  name: 'name',
+  keyPrefix: 'keyPrefix',
+  keyHash: 'keyHash',
+  createdById: 'createdById',
+  lastUsedAt: 'lastUsedAt',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type OrgApiKeyScalarFieldEnum = (typeof OrgApiKeyScalarFieldEnum)[keyof typeof OrgApiKeyScalarFieldEnum]
+
+
+export const OrgWebhookEndpointScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  url: 'url',
+  secret: 'secret',
+  events: 'events',
+  active: 'active',
+  lastStatus: 'lastStatus',
+  lastDeliveredAt: 'lastDeliveredAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OrgWebhookEndpointScalarFieldEnum = (typeof OrgWebhookEndpointScalarFieldEnum)[keyof typeof OrgWebhookEndpointScalarFieldEnum]
+
+
 export const JoiningRuleScalarFieldEnum = {
   id: 'id',
   organizationId: 'organizationId',
@@ -321,6 +355,27 @@ export const InvitationScalarFieldEnum = {
 } as const
 
 export type InvitationScalarFieldEnum = (typeof InvitationScalarFieldEnum)[keyof typeof InvitationScalarFieldEnum]
+
+
+export const PreSpendRequestScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  requesterId: 'requesterId',
+  costCenterId: 'costCenterId',
+  title: 'title',
+  purpose: 'purpose',
+  estimatedAmount: 'estimatedAmount',
+  currency: 'currency',
+  status: 'status',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  reviewNote: 'reviewNote',
+  convertedReportId: 'convertedReportId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PreSpendRequestScalarFieldEnum = (typeof PreSpendRequestScalarFieldEnum)[keyof typeof PreSpendRequestScalarFieldEnum]
 
 
 export const ReportScalarFieldEnum = {
@@ -411,7 +466,10 @@ export const SettingsScalarFieldEnum = {
   dinnerDeduction: 'dinnerDeduction',
   receiptRequiredAbove: 'receiptRequiredAbove',
   enforceBudgetCap: 'enforceBudgetCap',
-  preventSelfApproval: 'preventSelfApproval'
+  preventSelfApproval: 'preventSelfApproval',
+  autoApproveBelow: 'autoApproveBelow',
+  multiLevelAbove: 'multiLevelAbove',
+  categoryCaps: 'categoryCaps'
 } as const
 
 export type SettingsScalarFieldEnum = (typeof SettingsScalarFieldEnum)[keyof typeof SettingsScalarFieldEnum]

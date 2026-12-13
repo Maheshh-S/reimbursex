@@ -356,56 +356,82 @@ export function createReportService(deps: {
 
 			const policySettings = await ctx.db.settings.findUnique({
 				where: { organizationId: ctx.organizationId },
-				select: { receiptRequiredAbove: true, enforceBudgetCap: true },
+				select: {
+					receiptRequiredAbove: true,
+					enforceBudgetCap: true,
+					autoApproveBelow: true,
+					categoryCaps: true,
+				},
 			});
-			if (
-				policySettings?.receiptRequiredAbove != null ||
-				policySettings?.enforceBudgetCap
-			) {
-				const reportExpenses = await ctx.db.expense.findMany({
-					where: { reportId: report.id },
-					select: {
-						type: true,
-						amount: true,
-						_count: { select: { attachments: true } },
-					},
-				});
+			let autoApprove = false;
+			const reportExpenses = await ctx.db.expense.findMany({
+				where: { reportId: report.id },
+				select: {
+					type: true,
+					amount: true,
+					_count: { select: { attachments: true } },
+				},
+			});
+			const reportTotal = reportExpenses.reduce(
+				(sum, exp) => sum + Number(exp.amount),
+				0,
+			);
 
-				if (policySettings.receiptRequiredAbove != null) {
-					const threshold = Number(policySettings.receiptRequiredAbove);
-					const missingReceipt = reportExpenses.find(
-						(exp) =>
-							exp.type === "RECEIPT" &&
-							Number(exp.amount) >= threshold &&
-							exp._count.attachments === 0,
-					);
-					if (missingReceipt) {
+			if (policySettings?.categoryCaps) {
+				const caps = policySettings.categoryCaps as Record<string, number | null>;
+				for (const exp of reportExpenses) {
+					const cap = caps[exp.type];
+					if (cap != null && Number(exp.amount) > cap) {
 						throw new TRPCError({
 							code: "BAD_REQUEST",
-							message: `Receipt attachment is required for expenses of ₹${threshold.toLocaleString("en-IN")} or more.`,
+							message: `Expense (${exp.type}) of ${Number(exp.amount).toLocaleString()} exceeds the policy cap of ${cap.toLocaleString()}.`,
 						});
 					}
 				}
+			}
 
-				if (policySettings.enforceBudgetCap) {
-					const budgetStatus = await getCostUnitBudgetStatus(ctx.db, {
-						costUnitId: report.costUnitId,
-						organizationId: ctx.organizationId,
+			if (policySettings?.receiptRequiredAbove != null) {
+				const threshold = Number(policySettings.receiptRequiredAbove);
+				const missingReceipt = reportExpenses.find(
+					(exp) =>
+						exp.type === "RECEIPT" &&
+						Number(exp.amount) >= threshold &&
+						exp._count.attachments === 0,
+				);
+				if (missingReceipt) {
+					throw new TRPCError({
+						code: "BAD_REQUEST",
+						message: `Receipt attachment is required for expenses of ${threshold.toLocaleString()} or more.`,
 					});
-					if (budgetStatus?.budgetLimit != null) {
-						const reportTotal = reportExpenses.reduce(
-							(sum, exp) => sum + Number(exp.amount),
-							0,
-						);
-						if (budgetStatus.currentSpend + reportTotal > budgetStatus.budgetLimit) {
-							throw new TRPCError({
-								code: "BAD_REQUEST",
-								message: `Submitting this report (₹${reportTotal.toLocaleString("en-IN")}) exceeds the Cost Center "${budgetStatus.title}" budget cap of ₹${budgetStatus.budgetLimit.toLocaleString("en-IN")}.`,
-							});
-						}
+				}
+			}
+
+			if (policySettings?.enforceBudgetCap) {
+				const budgetStatus = await getCostUnitBudgetStatus(ctx.db, {
+					costUnitId: report.costUnitId,
+					organizationId: ctx.organizationId,
+				});
+				if (budgetStatus?.budgetLimit != null) {
+					if (budgetStatus.currentSpend + reportTotal > budgetStatus.budgetLimit) {
+						throw new TRPCError({
+							code: "BAD_REQUEST",
+							message: `Submitting this report (${reportTotal.toLocaleString()}) exceeds the Cost Center "${budgetStatus.title}" budget cap of ${budgetStatus.budgetLimit.toLocaleString()}.`,
+						});
 					}
 				}
 			}
+
+			if (
+				policySettings?.autoApproveBelow != null &&
+				reportTotal > 0 &&
+				reportTotal <= Number(policySettings.autoApproveBelow)
+			) {
+				autoApprove = true;
+			}
+
+			const targetStatus = autoApprove
+				? ReportStatus.ACCEPTED
+				: ReportStatus.PENDING_APPROVAL;
 
 			await transact(ctx.db, async (db) => {
 				const snapshotted = await repo.snapshotBankingDetails(db, {
@@ -421,7 +447,7 @@ export function createReportService(deps: {
 				}
 				await repo.setStatus(db, {
 					id: report.id,
-					status: ReportStatus.PENDING_APPROVAL,
+					status: targetStatus,
 				});
 				await audit.append(db, {
 					organizationId: ctx.organizationId,
@@ -431,7 +457,7 @@ export function createReportService(deps: {
 					action: "report.status_changed",
 					diff: {
 						before: { status: report.status },
-						after: { status: ReportStatus.PENDING_APPROVAL },
+						after: { status: targetStatus },
 					},
 					payload: null,
 				});
@@ -477,15 +503,36 @@ export function createReportService(deps: {
 			}
 
 			if (
-				report.ownerId === ctx.userId &&
-				(input.status === ReportStatus.ACCEPTED ||
-					input.status === ReportStatus.PAID)
+				input.status === ReportStatus.ACCEPTED ||
+				input.status === ReportStatus.PAID
 			) {
 				const policy = await ctx.db.settings.findUnique({
 					where: { organizationId: ctx.organizationId },
-					select: { preventSelfApproval: true },
+					select: { preventSelfApproval: true, multiLevelAbove: true },
 				});
-				if (policy?.preventSelfApproval) {
+				if (policy?.multiLevelAbove != null) {
+					const expenses = await ctx.db.expense.findMany({
+						where: { reportId: report.id },
+						select: { amount: true },
+					});
+					const reportTotal = expenses.reduce((sum, e) => sum + Number(e.amount), 0);
+					if (reportTotal >= Number(policy.multiLevelAbove)) {
+						const actorMember = await ctx.db.member.findFirst({
+							where: {
+								organizationId: ctx.organizationId,
+								userId: ctx.userId,
+							},
+							select: { role: true },
+						});
+						if (actorMember?.role !== "owner") {
+							throw new TRPCError({
+								code: "FORBIDDEN",
+								message: `Claims of ${Number(policy.multiLevelAbove).toLocaleString()} or more require final Owner sign-off (multi-level approval policy).`,
+							});
+						}
+					}
+				}
+				if (report.ownerId === ctx.userId && policy?.preventSelfApproval) {
 					const otherAdmins = await ctx.db.member.count({
 						where: {
 							organizationId: ctx.organizationId,

@@ -9,6 +9,7 @@ import {
 	CreditCardIcon,
 	FolderTreeIcon,
 	IndianRupeeIcon,
+	KeyIcon,
 	SettingsIcon,
 	Users2Icon,
 } from "lucide-react";
@@ -81,6 +82,13 @@ const settingsRoutes: SettingsGroup[] = [
 				href: ROUTES.SETTINGS_ORG_COST_UNITS(),
 				icon: FolderTreeIcon,
 				description: t("items.orgCostUnits.description"),
+			},
+			{
+				label: "Developers & Webhooks",
+				href: ROUTES.SETTINGS_ORG_DEVELOPERS(),
+				icon: KeyIcon,
+				description:
+					"Manage organization API keys and HMAC-signed outbound webhooks.",
 			},
 			{
 				label: t("items.orgBilling.label"),

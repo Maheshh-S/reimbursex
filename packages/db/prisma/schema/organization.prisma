@@ -50,12 +50,15 @@ model Organization {
   // relation needs both sides; nothing reads it.
   lastActiveFor User[] @relation("LastActiveOrganization")
 
-  reports        Report[]
-  costUnits      CostUnit[]
-  costUnitGroups CostUnitGroup[]
-  settings       Settings?
-  auditEvents    AuditEvent[]
-  subscription   Subscription?
+  reports          Report[]
+  costUnits        CostUnit[]
+  costUnitGroups   CostUnitGroup[]
+  settings         Settings?
+  auditEvents      AuditEvent[]
+  subscription     Subscription?
+  preSpendRequests PreSpendRequest[]
+  apiKeys          OrgApiKey[]
+  webhookEndpoints OrgWebhookEndpoint[]
 
   @@map("organization")
 }

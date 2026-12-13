@@ -2,11 +2,13 @@ import { auditRouter } from "@/server/api/routers/audit";
 import { billingRouter } from "@/server/api/routers/billing";
 import { costUnitRouter } from "@/server/api/routers/cost-unit";
 import { dashboardRouter } from "@/server/api/routers/dashboard";
+import { developerRouter } from "@/server/api/routers/developer";
 import { expenseRouter } from "@/server/api/routers/expense";
 import { fxRouter } from "@/server/api/routers/fx";
 import { membershipRouter } from "@/server/api/routers/membership";
 import { organizationRouter } from "@/server/api/routers/organization";
 import { platformAdminRouter } from "@/server/api/routers/platform-admin";
+import { preSpendRouter } from "@/server/api/routers/pre-spend";
 import { reportRouter } from "@/server/api/routers/report";
 import { reportFiltersRouter } from "@/server/api/routers/report-filters";
 import { reportingRouter } from "@/server/api/routers/reporting";
@@ -40,6 +42,8 @@ export const appRouter = createTRPCRouter({
 	platformAdmin: platformAdminRouter,
 	attachment: attachmentRouter,
 	billing: billingRouter,
+	preSpend: preSpendRouter,
+	developer: developerRouter,
 });
 
 // export type definition of API

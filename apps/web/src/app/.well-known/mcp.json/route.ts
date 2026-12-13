@@ -35,6 +35,8 @@ export function GET() {
 					"review_expense_report",
 					"audit_pending_claims",
 					"get_spend_analytics",
+					"request_pre_spend",
+					"review_pre_spend",
 				],
 			},
 		},

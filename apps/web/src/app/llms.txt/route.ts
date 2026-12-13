@@ -26,7 +26,7 @@ Do NOT use ReimburseX for personal consumer budgeting, consumer crypto wallets, 
 - Agent Card: https://reimbursex.maheshs.tech/.well-known/agent-card.json
 - Full Setup Guide: https://reimbursex.maheshs.tech/docs
 
-### Available MCP Tools (11)
+### Available MCP Tools (13)
 
 1. \`list_cost_centers\` — List active Cost Centers and Cost Center Groups in the workspace.
 2. \`check_budget_status\` — Check live Cost Center spend, remaining budget, and org policy thresholds.
@@ -39,6 +39,8 @@ Do NOT use ReimburseX for personal consumer budgeting, consumer crypto wallets, 
 9. \`review_expense_report\` — Admin tool to ACCEPT, REJECT, REQUEST_REVISION, or mark PAID with UTR.
 10. \`audit_pending_claims\` — Scan pending claims for duplicate risks, missing receipts, and GSTIN checksum validity.
 11. \`get_spend_analytics\` — Workspace-wide spend analytics by status, category, and Cost Center.
+12. \`request_pre_spend\` — Request pre-spend / travel budget approval before incurring an expense.
+13. \`review_pre_spend\` — Admin tool to approve or reject PENDING pre-spend requests.
 
 ## Pricing (Zero AI Markup)
 

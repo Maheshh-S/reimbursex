@@ -395,11 +395,14 @@ export const ModelName = {
   ProcessedStripeEvent: 'ProcessedStripeEvent',
   CostUnitGroup: 'CostUnitGroup',
   CostUnit: 'CostUnit',
+  OrgApiKey: 'OrgApiKey',
+  OrgWebhookEndpoint: 'OrgWebhookEndpoint',
   JoiningRule: 'JoiningRule',
   LegalAcceptance: 'LegalAcceptance',
   Organization: 'Organization',
   Member: 'Member',
   Invitation: 'Invitation',
+  PreSpendRequest: 'PreSpendRequest',
   Report: 'Report',
   Expense: 'Expense',
   TravelExpenseDetail: 'TravelExpenseDetail',
@@ -422,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "auditEvent" | "user" | "session" | "account" | "verification" | "bankingDetails" | "reportBankingSnapshot" | "subscription" | "processedStripeEvent" | "costUnitGroup" | "costUnit" | "joiningRule" | "legalAcceptance" | "organization" | "member" | "invitation" | "report" | "expense" | "travelExpenseDetail" | "foodExpenseDetail" | "attachment" | "settings" | "preferences"
+    modelProps: "auditEvent" | "user" | "session" | "account" | "verification" | "bankingDetails" | "reportBankingSnapshot" | "subscription" | "processedStripeEvent" | "costUnitGroup" | "costUnit" | "orgApiKey" | "orgWebhookEndpoint" | "joiningRule" | "legalAcceptance" | "organization" | "member" | "invitation" | "preSpendRequest" | "report" | "expense" | "travelExpenseDetail" | "foodExpenseDetail" | "attachment" | "settings" | "preferences"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1240,6 +1243,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    OrgApiKey: {
+      payload: Prisma.$OrgApiKeyPayload<ExtArgs>
+      fields: Prisma.OrgApiKeyFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OrgApiKeyFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgApiKeyPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OrgApiKeyFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgApiKeyPayload>
+        }
+        findFirst: {
+          args: Prisma.OrgApiKeyFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgApiKeyPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OrgApiKeyFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgApiKeyPayload>
+        }
+        findMany: {
+          args: Prisma.OrgApiKeyFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgApiKeyPayload>[]
+        }
+        create: {
+          args: Prisma.OrgApiKeyCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgApiKeyPayload>
+        }
+        createMany: {
+          args: Prisma.OrgApiKeyCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OrgApiKeyCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgApiKeyPayload>[]
+        }
+        delete: {
+          args: Prisma.OrgApiKeyDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgApiKeyPayload>
+        }
+        update: {
+          args: Prisma.OrgApiKeyUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgApiKeyPayload>
+        }
+        deleteMany: {
+          args: Prisma.OrgApiKeyDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OrgApiKeyUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OrgApiKeyUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgApiKeyPayload>[]
+        }
+        upsert: {
+          args: Prisma.OrgApiKeyUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgApiKeyPayload>
+        }
+        aggregate: {
+          args: Prisma.OrgApiKeyAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOrgApiKey>
+        }
+        groupBy: {
+          args: Prisma.OrgApiKeyGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OrgApiKeyGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OrgApiKeyCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OrgApiKeyCountAggregateOutputType> | number
+        }
+      }
+    }
+    OrgWebhookEndpoint: {
+      payload: Prisma.$OrgWebhookEndpointPayload<ExtArgs>
+      fields: Prisma.OrgWebhookEndpointFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.OrgWebhookEndpointFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgWebhookEndpointPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.OrgWebhookEndpointFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgWebhookEndpointPayload>
+        }
+        findFirst: {
+          args: Prisma.OrgWebhookEndpointFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgWebhookEndpointPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.OrgWebhookEndpointFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgWebhookEndpointPayload>
+        }
+        findMany: {
+          args: Prisma.OrgWebhookEndpointFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgWebhookEndpointPayload>[]
+        }
+        create: {
+          args: Prisma.OrgWebhookEndpointCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgWebhookEndpointPayload>
+        }
+        createMany: {
+          args: Prisma.OrgWebhookEndpointCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.OrgWebhookEndpointCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgWebhookEndpointPayload>[]
+        }
+        delete: {
+          args: Prisma.OrgWebhookEndpointDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgWebhookEndpointPayload>
+        }
+        update: {
+          args: Prisma.OrgWebhookEndpointUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgWebhookEndpointPayload>
+        }
+        deleteMany: {
+          args: Prisma.OrgWebhookEndpointDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.OrgWebhookEndpointUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.OrgWebhookEndpointUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgWebhookEndpointPayload>[]
+        }
+        upsert: {
+          args: Prisma.OrgWebhookEndpointUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$OrgWebhookEndpointPayload>
+        }
+        aggregate: {
+          args: Prisma.OrgWebhookEndpointAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateOrgWebhookEndpoint>
+        }
+        groupBy: {
+          args: Prisma.OrgWebhookEndpointGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OrgWebhookEndpointGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.OrgWebhookEndpointCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.OrgWebhookEndpointCountAggregateOutputType> | number
+        }
+      }
+    }
     JoiningRule: {
       payload: Prisma.$JoiningRulePayload<ExtArgs>
       fields: Prisma.JoiningRuleFieldRefs
@@ -1607,6 +1758,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.InvitationCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.InvitationCountAggregateOutputType> | number
+        }
+      }
+    }
+    PreSpendRequest: {
+      payload: Prisma.$PreSpendRequestPayload<ExtArgs>
+      fields: Prisma.PreSpendRequestFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PreSpendRequestFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreSpendRequestPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PreSpendRequestFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreSpendRequestPayload>
+        }
+        findFirst: {
+          args: Prisma.PreSpendRequestFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreSpendRequestPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PreSpendRequestFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreSpendRequestPayload>
+        }
+        findMany: {
+          args: Prisma.PreSpendRequestFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreSpendRequestPayload>[]
+        }
+        create: {
+          args: Prisma.PreSpendRequestCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreSpendRequestPayload>
+        }
+        createMany: {
+          args: Prisma.PreSpendRequestCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.PreSpendRequestCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreSpendRequestPayload>[]
+        }
+        delete: {
+          args: Prisma.PreSpendRequestDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreSpendRequestPayload>
+        }
+        update: {
+          args: Prisma.PreSpendRequestUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreSpendRequestPayload>
+        }
+        deleteMany: {
+          args: Prisma.PreSpendRequestDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PreSpendRequestUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.PreSpendRequestUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreSpendRequestPayload>[]
+        }
+        upsert: {
+          args: Prisma.PreSpendRequestUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PreSpendRequestPayload>
+        }
+        aggregate: {
+          args: Prisma.PreSpendRequestAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePreSpendRequest>
+        }
+        groupBy: {
+          args: Prisma.PreSpendRequestGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PreSpendRequestGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PreSpendRequestCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PreSpendRequestCountAggregateOutputType> | number
         }
       }
     }
@@ -2330,6 +2555,37 @@ export const CostUnitScalarFieldEnum = {
 export type CostUnitScalarFieldEnum = (typeof CostUnitScalarFieldEnum)[keyof typeof CostUnitScalarFieldEnum]
 
 
+export const OrgApiKeyScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  name: 'name',
+  keyPrefix: 'keyPrefix',
+  keyHash: 'keyHash',
+  createdById: 'createdById',
+  lastUsedAt: 'lastUsedAt',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type OrgApiKeyScalarFieldEnum = (typeof OrgApiKeyScalarFieldEnum)[keyof typeof OrgApiKeyScalarFieldEnum]
+
+
+export const OrgWebhookEndpointScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  url: 'url',
+  secret: 'secret',
+  events: 'events',
+  active: 'active',
+  lastStatus: 'lastStatus',
+  lastDeliveredAt: 'lastDeliveredAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type OrgWebhookEndpointScalarFieldEnum = (typeof OrgWebhookEndpointScalarFieldEnum)[keyof typeof OrgWebhookEndpointScalarFieldEnum]
+
+
 export const JoiningRuleScalarFieldEnum = {
   id: 'id',
   organizationId: 'organizationId',
@@ -2396,6 +2652,27 @@ export const InvitationScalarFieldEnum = {
 } as const
 
 export type InvitationScalarFieldEnum = (typeof InvitationScalarFieldEnum)[keyof typeof InvitationScalarFieldEnum]
+
+
+export const PreSpendRequestScalarFieldEnum = {
+  id: 'id',
+  organizationId: 'organizationId',
+  requesterId: 'requesterId',
+  costCenterId: 'costCenterId',
+  title: 'title',
+  purpose: 'purpose',
+  estimatedAmount: 'estimatedAmount',
+  currency: 'currency',
+  status: 'status',
+  reviewedById: 'reviewedById',
+  reviewedAt: 'reviewedAt',
+  reviewNote: 'reviewNote',
+  convertedReportId: 'convertedReportId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PreSpendRequestScalarFieldEnum = (typeof PreSpendRequestScalarFieldEnum)[keyof typeof PreSpendRequestScalarFieldEnum]
 
 
 export const ReportScalarFieldEnum = {
@@ -2486,7 +2763,10 @@ export const SettingsScalarFieldEnum = {
   dinnerDeduction: 'dinnerDeduction',
   receiptRequiredAbove: 'receiptRequiredAbove',
   enforceBudgetCap: 'enforceBudgetCap',
-  preventSelfApproval: 'preventSelfApproval'
+  preventSelfApproval: 'preventSelfApproval',
+  autoApproveBelow: 'autoApproveBelow',
+  multiLevelAbove: 'multiLevelAbove',
+  categoryCaps: 'categoryCaps'
 } as const
 
 export type SettingsScalarFieldEnum = (typeof SettingsScalarFieldEnum)[keyof typeof SettingsScalarFieldEnum]
@@ -2719,6 +2999,20 @@ export type ListEnumOrgTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$Pris
 
 
 /**
+ * Reference to a field of type 'PreSpendStatus'
+ */
+export type EnumPreSpendStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PreSpendStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'PreSpendStatus[]'
+ */
+export type ListEnumPreSpendStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PreSpendStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'ReportStatus'
  */
 export type EnumReportStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReportStatus'>
@@ -2908,11 +3202,14 @@ export type GlobalOmitConfig = {
   processedStripeEvent?: Prisma.ProcessedStripeEventOmit
   costUnitGroup?: Prisma.CostUnitGroupOmit
   costUnit?: Prisma.CostUnitOmit
+  orgApiKey?: Prisma.OrgApiKeyOmit
+  orgWebhookEndpoint?: Prisma.OrgWebhookEndpointOmit
   joiningRule?: Prisma.JoiningRuleOmit
   legalAcceptance?: Prisma.LegalAcceptanceOmit
   organization?: Prisma.OrganizationOmit
   member?: Prisma.MemberOmit
   invitation?: Prisma.InvitationOmit
+  preSpendRequest?: Prisma.PreSpendRequestOmit
   report?: Prisma.ReportOmit
   expense?: Prisma.ExpenseOmit
   travelExpenseDetail?: Prisma.TravelExpenseDetailOmit

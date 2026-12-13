@@ -272,6 +272,9 @@ export type UserWhereInput = {
   bankingDetails?: Prisma.BankingDetailsListRelationFilter
   legalAcceptances?: Prisma.LegalAcceptanceListRelationFilter
   auditEvents?: Prisma.AuditEventListRelationFilter
+  preSpendRequests?: Prisma.PreSpendRequestListRelationFilter
+  preSpendReviewed?: Prisma.PreSpendRequestListRelationFilter
+  createdOrgApiKeys?: Prisma.OrgApiKeyListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -300,6 +303,9 @@ export type UserOrderByWithRelationInput = {
   bankingDetails?: Prisma.BankingDetailsOrderByRelationAggregateInput
   legalAcceptances?: Prisma.LegalAcceptanceOrderByRelationAggregateInput
   auditEvents?: Prisma.AuditEventOrderByRelationAggregateInput
+  preSpendRequests?: Prisma.PreSpendRequestOrderByRelationAggregateInput
+  preSpendReviewed?: Prisma.PreSpendRequestOrderByRelationAggregateInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -331,6 +337,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   bankingDetails?: Prisma.BankingDetailsListRelationFilter
   legalAcceptances?: Prisma.LegalAcceptanceListRelationFilter
   auditEvents?: Prisma.AuditEventListRelationFilter
+  preSpendRequests?: Prisma.PreSpendRequestListRelationFilter
+  preSpendReviewed?: Prisma.PreSpendRequestListRelationFilter
+  createdOrgApiKeys?: Prisma.OrgApiKeyListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -400,6 +409,9 @@ export type UserCreateInput = {
   bankingDetails?: Prisma.BankingDetailsCreateNestedManyWithoutUserInput
   legalAcceptances?: Prisma.LegalAcceptanceCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -427,6 +439,9 @@ export type UserUncheckedCreateInput = {
   bankingDetails?: Prisma.BankingDetailsUncheckedCreateNestedManyWithoutUserInput
   legalAcceptances?: Prisma.LegalAcceptanceUncheckedCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUpdateInput = {
@@ -454,6 +469,9 @@ export type UserUpdateInput = {
   bankingDetails?: Prisma.BankingDetailsUpdateManyWithoutUserNestedInput
   legalAcceptances?: Prisma.LegalAcceptanceUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -481,6 +499,9 @@ export type UserUncheckedUpdateInput = {
   bankingDetails?: Prisma.BankingDetailsUncheckedUpdateManyWithoutUserNestedInput
   legalAcceptances?: Prisma.LegalAcceptanceUncheckedUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -605,6 +626,11 @@ export type UserOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
+}
+
 export type UserCreateNestedOneWithoutAuditEventsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutAuditEventsInput, Prisma.UserUncheckedCreateWithoutAuditEventsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditEventsInput
@@ -675,6 +701,20 @@ export type UserUpdateOneRequiredWithoutBankingDetailsNestedInput = {
   upsert?: Prisma.UserUpsertWithoutBankingDetailsInput
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutBankingDetailsInput, Prisma.UserUpdateWithoutBankingDetailsInput>, Prisma.UserUncheckedUpdateWithoutBankingDetailsInput>
+}
+
+export type UserCreateNestedOneWithoutCreatedOrgApiKeysInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedOrgApiKeysInput, Prisma.UserUncheckedCreateWithoutCreatedOrgApiKeysInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedOrgApiKeysInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutCreatedOrgApiKeysNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedOrgApiKeysInput, Prisma.UserUncheckedCreateWithoutCreatedOrgApiKeysInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedOrgApiKeysInput
+  upsert?: Prisma.UserUpsertWithoutCreatedOrgApiKeysInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedOrgApiKeysInput, Prisma.UserUpdateWithoutCreatedOrgApiKeysInput>, Prisma.UserUncheckedUpdateWithoutCreatedOrgApiKeysInput>
 }
 
 export type UserCreateNestedOneWithoutLegalAcceptancesInput = {
@@ -761,6 +801,36 @@ export type UserUpdateOneRequiredWithoutInvitationsSentNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutInvitationsSentInput, Prisma.UserUpdateWithoutInvitationsSentInput>, Prisma.UserUncheckedUpdateWithoutInvitationsSentInput>
 }
 
+export type UserCreateNestedOneWithoutPreSpendRequestsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPreSpendRequestsInput, Prisma.UserUncheckedCreateWithoutPreSpendRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPreSpendRequestsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutPreSpendReviewedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPreSpendReviewedInput, Prisma.UserUncheckedCreateWithoutPreSpendReviewedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPreSpendReviewedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPreSpendRequestsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPreSpendRequestsInput, Prisma.UserUncheckedCreateWithoutPreSpendRequestsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPreSpendRequestsInput
+  upsert?: Prisma.UserUpsertWithoutPreSpendRequestsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPreSpendRequestsInput, Prisma.UserUpdateWithoutPreSpendRequestsInput>, Prisma.UserUncheckedUpdateWithoutPreSpendRequestsInput>
+}
+
+export type UserUpdateOneWithoutPreSpendReviewedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPreSpendReviewedInput, Prisma.UserUncheckedCreateWithoutPreSpendReviewedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPreSpendReviewedInput
+  upsert?: Prisma.UserUpsertWithoutPreSpendReviewedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPreSpendReviewedInput, Prisma.UserUpdateWithoutPreSpendReviewedInput>, Prisma.UserUncheckedUpdateWithoutPreSpendReviewedInput>
+}
+
 export type UserCreateNestedOneWithoutOwnReportsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutOwnReportsInput, Prisma.UserUncheckedCreateWithoutOwnReportsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutOwnReportsInput
@@ -813,6 +883,9 @@ export type UserCreateWithoutAuditEventsInput = {
   preferences?: Prisma.PreferencesCreateNestedOneWithoutUserInput
   bankingDetails?: Prisma.BankingDetailsCreateNestedManyWithoutUserInput
   legalAcceptances?: Prisma.LegalAcceptanceCreateNestedManyWithoutUserInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutAuditEventsInput = {
@@ -839,6 +912,9 @@ export type UserUncheckedCreateWithoutAuditEventsInput = {
   preferences?: Prisma.PreferencesUncheckedCreateNestedOneWithoutUserInput
   bankingDetails?: Prisma.BankingDetailsUncheckedCreateNestedManyWithoutUserInput
   legalAcceptances?: Prisma.LegalAcceptanceUncheckedCreateNestedManyWithoutUserInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutAuditEventsInput = {
@@ -881,6 +957,9 @@ export type UserUpdateWithoutAuditEventsInput = {
   preferences?: Prisma.PreferencesUpdateOneWithoutUserNestedInput
   bankingDetails?: Prisma.BankingDetailsUpdateManyWithoutUserNestedInput
   legalAcceptances?: Prisma.LegalAcceptanceUpdateManyWithoutUserNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAuditEventsInput = {
@@ -907,6 +986,9 @@ export type UserUncheckedUpdateWithoutAuditEventsInput = {
   preferences?: Prisma.PreferencesUncheckedUpdateOneWithoutUserNestedInput
   bankingDetails?: Prisma.BankingDetailsUncheckedUpdateManyWithoutUserNestedInput
   legalAcceptances?: Prisma.LegalAcceptanceUncheckedUpdateManyWithoutUserNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutSessionsInput = {
@@ -933,6 +1015,9 @@ export type UserCreateWithoutSessionsInput = {
   bankingDetails?: Prisma.BankingDetailsCreateNestedManyWithoutUserInput
   legalAcceptances?: Prisma.LegalAcceptanceCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -959,6 +1044,9 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   bankingDetails?: Prisma.BankingDetailsUncheckedCreateNestedManyWithoutUserInput
   legalAcceptances?: Prisma.LegalAcceptanceUncheckedCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -1001,6 +1089,9 @@ export type UserUpdateWithoutSessionsInput = {
   bankingDetails?: Prisma.BankingDetailsUpdateManyWithoutUserNestedInput
   legalAcceptances?: Prisma.LegalAcceptanceUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -1027,6 +1118,9 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   bankingDetails?: Prisma.BankingDetailsUncheckedUpdateManyWithoutUserNestedInput
   legalAcceptances?: Prisma.LegalAcceptanceUncheckedUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutAccountsInput = {
@@ -1053,6 +1147,9 @@ export type UserCreateWithoutAccountsInput = {
   bankingDetails?: Prisma.BankingDetailsCreateNestedManyWithoutUserInput
   legalAcceptances?: Prisma.LegalAcceptanceCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutAccountsInput = {
@@ -1079,6 +1176,9 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   bankingDetails?: Prisma.BankingDetailsUncheckedCreateNestedManyWithoutUserInput
   legalAcceptances?: Prisma.LegalAcceptanceUncheckedCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutAccountsInput = {
@@ -1121,6 +1221,9 @@ export type UserUpdateWithoutAccountsInput = {
   bankingDetails?: Prisma.BankingDetailsUpdateManyWithoutUserNestedInput
   legalAcceptances?: Prisma.LegalAcceptanceUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutAccountsInput = {
@@ -1147,6 +1250,9 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   bankingDetails?: Prisma.BankingDetailsUncheckedUpdateManyWithoutUserNestedInput
   legalAcceptances?: Prisma.LegalAcceptanceUncheckedUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutBankingDetailsInput = {
@@ -1173,6 +1279,9 @@ export type UserCreateWithoutBankingDetailsInput = {
   preferences?: Prisma.PreferencesCreateNestedOneWithoutUserInput
   legalAcceptances?: Prisma.LegalAcceptanceCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutBankingDetailsInput = {
@@ -1199,6 +1308,9 @@ export type UserUncheckedCreateWithoutBankingDetailsInput = {
   preferences?: Prisma.PreferencesUncheckedCreateNestedOneWithoutUserInput
   legalAcceptances?: Prisma.LegalAcceptanceUncheckedCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutBankingDetailsInput = {
@@ -1241,6 +1353,9 @@ export type UserUpdateWithoutBankingDetailsInput = {
   preferences?: Prisma.PreferencesUpdateOneWithoutUserNestedInput
   legalAcceptances?: Prisma.LegalAcceptanceUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutBankingDetailsInput = {
@@ -1267,6 +1382,141 @@ export type UserUncheckedUpdateWithoutBankingDetailsInput = {
   preferences?: Prisma.PreferencesUncheckedUpdateOneWithoutUserNestedInput
   legalAcceptances?: Prisma.LegalAcceptanceUncheckedUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutCreatedOrgApiKeysInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: string
+  microsoftTenantId?: string | null
+  onboardingCompletedAt?: Date | string | null
+  trialClaimedAt?: Date | string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  invitationsSent?: Prisma.InvitationCreateNestedManyWithoutInviterInput
+  members?: Prisma.MemberCreateNestedManyWithoutUserInput
+  ownReports?: Prisma.ReportCreateNestedManyWithoutOwnerInput
+  lastActiveOrganization?: Prisma.OrganizationCreateNestedOneWithoutLastActiveForInput
+  preferences?: Prisma.PreferencesCreateNestedOneWithoutUserInput
+  bankingDetails?: Prisma.BankingDetailsCreateNestedManyWithoutUserInput
+  legalAcceptances?: Prisma.LegalAcceptanceCreateNestedManyWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserUncheckedCreateWithoutCreatedOrgApiKeysInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: string
+  microsoftTenantId?: string | null
+  onboardingCompletedAt?: Date | string | null
+  lastActiveOrganizationId?: string | null
+  trialClaimedAt?: Date | string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  invitationsSent?: Prisma.InvitationUncheckedCreateNestedManyWithoutInviterInput
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutUserInput
+  ownReports?: Prisma.ReportUncheckedCreateNestedManyWithoutOwnerInput
+  preferences?: Prisma.PreferencesUncheckedCreateNestedOneWithoutUserInput
+  bankingDetails?: Prisma.BankingDetailsUncheckedCreateNestedManyWithoutUserInput
+  legalAcceptances?: Prisma.LegalAcceptanceUncheckedCreateNestedManyWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutReviewedByInput
+}
+
+export type UserCreateOrConnectWithoutCreatedOrgApiKeysInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedOrgApiKeysInput, Prisma.UserUncheckedCreateWithoutCreatedOrgApiKeysInput>
+}
+
+export type UserUpsertWithoutCreatedOrgApiKeysInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutCreatedOrgApiKeysInput, Prisma.UserUncheckedUpdateWithoutCreatedOrgApiKeysInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutCreatedOrgApiKeysInput, Prisma.UserUncheckedCreateWithoutCreatedOrgApiKeysInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutCreatedOrgApiKeysInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutCreatedOrgApiKeysInput, Prisma.UserUncheckedUpdateWithoutCreatedOrgApiKeysInput>
+}
+
+export type UserUpdateWithoutCreatedOrgApiKeysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  microsoftTenantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboardingCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trialClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  invitationsSent?: Prisma.InvitationUpdateManyWithoutInviterNestedInput
+  members?: Prisma.MemberUpdateManyWithoutUserNestedInput
+  ownReports?: Prisma.ReportUpdateManyWithoutOwnerNestedInput
+  lastActiveOrganization?: Prisma.OrganizationUpdateOneWithoutLastActiveForNestedInput
+  preferences?: Prisma.PreferencesUpdateOneWithoutUserNestedInput
+  bankingDetails?: Prisma.BankingDetailsUpdateManyWithoutUserNestedInput
+  legalAcceptances?: Prisma.LegalAcceptanceUpdateManyWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUpdateManyWithoutReviewedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutCreatedOrgApiKeysInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  microsoftTenantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboardingCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActiveOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trialClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  invitationsSent?: Prisma.InvitationUncheckedUpdateManyWithoutInviterNestedInput
+  members?: Prisma.MemberUncheckedUpdateManyWithoutUserNestedInput
+  ownReports?: Prisma.ReportUncheckedUpdateManyWithoutOwnerNestedInput
+  preferences?: Prisma.PreferencesUncheckedUpdateOneWithoutUserNestedInput
+  bankingDetails?: Prisma.BankingDetailsUncheckedUpdateManyWithoutUserNestedInput
+  legalAcceptances?: Prisma.LegalAcceptanceUncheckedUpdateManyWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutReviewedByNestedInput
 }
 
 export type UserCreateWithoutLegalAcceptancesInput = {
@@ -1293,6 +1543,9 @@ export type UserCreateWithoutLegalAcceptancesInput = {
   preferences?: Prisma.PreferencesCreateNestedOneWithoutUserInput
   bankingDetails?: Prisma.BankingDetailsCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutLegalAcceptancesInput = {
@@ -1319,6 +1572,9 @@ export type UserUncheckedCreateWithoutLegalAcceptancesInput = {
   preferences?: Prisma.PreferencesUncheckedCreateNestedOneWithoutUserInput
   bankingDetails?: Prisma.BankingDetailsUncheckedCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutLegalAcceptancesInput = {
@@ -1361,6 +1617,9 @@ export type UserUpdateWithoutLegalAcceptancesInput = {
   preferences?: Prisma.PreferencesUpdateOneWithoutUserNestedInput
   bankingDetails?: Prisma.BankingDetailsUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLegalAcceptancesInput = {
@@ -1387,6 +1646,9 @@ export type UserUncheckedUpdateWithoutLegalAcceptancesInput = {
   preferences?: Prisma.PreferencesUncheckedUpdateOneWithoutUserNestedInput
   bankingDetails?: Prisma.BankingDetailsUncheckedUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutLastActiveOrganizationInput = {
@@ -1413,6 +1675,9 @@ export type UserCreateWithoutLastActiveOrganizationInput = {
   bankingDetails?: Prisma.BankingDetailsCreateNestedManyWithoutUserInput
   legalAcceptances?: Prisma.LegalAcceptanceCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutLastActiveOrganizationInput = {
@@ -1439,6 +1704,9 @@ export type UserUncheckedCreateWithoutLastActiveOrganizationInput = {
   bankingDetails?: Prisma.BankingDetailsUncheckedCreateNestedManyWithoutUserInput
   legalAcceptances?: Prisma.LegalAcceptanceUncheckedCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutLastActiveOrganizationInput = {
@@ -1512,6 +1780,9 @@ export type UserCreateWithoutMembersInput = {
   bankingDetails?: Prisma.BankingDetailsCreateNestedManyWithoutUserInput
   legalAcceptances?: Prisma.LegalAcceptanceCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutMembersInput = {
@@ -1538,6 +1809,9 @@ export type UserUncheckedCreateWithoutMembersInput = {
   bankingDetails?: Prisma.BankingDetailsUncheckedCreateNestedManyWithoutUserInput
   legalAcceptances?: Prisma.LegalAcceptanceUncheckedCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutMembersInput = {
@@ -1580,6 +1854,9 @@ export type UserUpdateWithoutMembersInput = {
   bankingDetails?: Prisma.BankingDetailsUpdateManyWithoutUserNestedInput
   legalAcceptances?: Prisma.LegalAcceptanceUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutMembersInput = {
@@ -1606,6 +1883,9 @@ export type UserUncheckedUpdateWithoutMembersInput = {
   bankingDetails?: Prisma.BankingDetailsUncheckedUpdateManyWithoutUserNestedInput
   legalAcceptances?: Prisma.LegalAcceptanceUncheckedUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutInvitationsSentInput = {
@@ -1632,6 +1912,9 @@ export type UserCreateWithoutInvitationsSentInput = {
   bankingDetails?: Prisma.BankingDetailsCreateNestedManyWithoutUserInput
   legalAcceptances?: Prisma.LegalAcceptanceCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutInvitationsSentInput = {
@@ -1658,6 +1941,9 @@ export type UserUncheckedCreateWithoutInvitationsSentInput = {
   bankingDetails?: Prisma.BankingDetailsUncheckedCreateNestedManyWithoutUserInput
   legalAcceptances?: Prisma.LegalAcceptanceUncheckedCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutInvitationsSentInput = {
@@ -1700,6 +1986,9 @@ export type UserUpdateWithoutInvitationsSentInput = {
   bankingDetails?: Prisma.BankingDetailsUpdateManyWithoutUserNestedInput
   legalAcceptances?: Prisma.LegalAcceptanceUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInvitationsSentInput = {
@@ -1726,6 +2015,273 @@ export type UserUncheckedUpdateWithoutInvitationsSentInput = {
   bankingDetails?: Prisma.BankingDetailsUncheckedUpdateManyWithoutUserNestedInput
   legalAcceptances?: Prisma.LegalAcceptanceUncheckedUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserCreateWithoutPreSpendRequestsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: string
+  microsoftTenantId?: string | null
+  onboardingCompletedAt?: Date | string | null
+  trialClaimedAt?: Date | string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  invitationsSent?: Prisma.InvitationCreateNestedManyWithoutInviterInput
+  members?: Prisma.MemberCreateNestedManyWithoutUserInput
+  ownReports?: Prisma.ReportCreateNestedManyWithoutOwnerInput
+  lastActiveOrganization?: Prisma.OrganizationCreateNestedOneWithoutLastActiveForInput
+  preferences?: Prisma.PreferencesCreateNestedOneWithoutUserInput
+  bankingDetails?: Prisma.BankingDetailsCreateNestedManyWithoutUserInput
+  legalAcceptances?: Prisma.LegalAcceptanceCreateNestedManyWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  preSpendReviewed?: Prisma.PreSpendRequestCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutPreSpendRequestsInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: string
+  microsoftTenantId?: string | null
+  onboardingCompletedAt?: Date | string | null
+  lastActiveOrganizationId?: string | null
+  trialClaimedAt?: Date | string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  invitationsSent?: Prisma.InvitationUncheckedCreateNestedManyWithoutInviterInput
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutUserInput
+  ownReports?: Prisma.ReportUncheckedCreateNestedManyWithoutOwnerInput
+  preferences?: Prisma.PreferencesUncheckedCreateNestedOneWithoutUserInput
+  bankingDetails?: Prisma.BankingDetailsUncheckedCreateNestedManyWithoutUserInput
+  legalAcceptances?: Prisma.LegalAcceptanceUncheckedCreateNestedManyWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutPreSpendRequestsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPreSpendRequestsInput, Prisma.UserUncheckedCreateWithoutPreSpendRequestsInput>
+}
+
+export type UserCreateWithoutPreSpendReviewedInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: string
+  microsoftTenantId?: string | null
+  onboardingCompletedAt?: Date | string | null
+  trialClaimedAt?: Date | string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  invitationsSent?: Prisma.InvitationCreateNestedManyWithoutInviterInput
+  members?: Prisma.MemberCreateNestedManyWithoutUserInput
+  ownReports?: Prisma.ReportCreateNestedManyWithoutOwnerInput
+  lastActiveOrganization?: Prisma.OrganizationCreateNestedOneWithoutLastActiveForInput
+  preferences?: Prisma.PreferencesCreateNestedOneWithoutUserInput
+  bankingDetails?: Prisma.BankingDetailsCreateNestedManyWithoutUserInput
+  legalAcceptances?: Prisma.LegalAcceptanceCreateNestedManyWithoutUserInput
+  auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutRequesterInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserUncheckedCreateWithoutPreSpendReviewedInput = {
+  id: string
+  name: string
+  email: string
+  emailVerified?: boolean
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  role?: string
+  microsoftTenantId?: string | null
+  onboardingCompletedAt?: Date | string | null
+  lastActiveOrganizationId?: string | null
+  trialClaimedAt?: Date | string | null
+  banned?: boolean | null
+  banReason?: string | null
+  banExpires?: Date | string | null
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  invitationsSent?: Prisma.InvitationUncheckedCreateNestedManyWithoutInviterInput
+  members?: Prisma.MemberUncheckedCreateNestedManyWithoutUserInput
+  ownReports?: Prisma.ReportUncheckedCreateNestedManyWithoutOwnerInput
+  preferences?: Prisma.PreferencesUncheckedCreateNestedOneWithoutUserInput
+  bankingDetails?: Prisma.BankingDetailsUncheckedCreateNestedManyWithoutUserInput
+  legalAcceptances?: Prisma.LegalAcceptanceUncheckedCreateNestedManyWithoutUserInput
+  auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutRequesterInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
+}
+
+export type UserCreateOrConnectWithoutPreSpendReviewedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPreSpendReviewedInput, Prisma.UserUncheckedCreateWithoutPreSpendReviewedInput>
+}
+
+export type UserUpsertWithoutPreSpendRequestsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPreSpendRequestsInput, Prisma.UserUncheckedUpdateWithoutPreSpendRequestsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPreSpendRequestsInput, Prisma.UserUncheckedCreateWithoutPreSpendRequestsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPreSpendRequestsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPreSpendRequestsInput, Prisma.UserUncheckedUpdateWithoutPreSpendRequestsInput>
+}
+
+export type UserUpdateWithoutPreSpendRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  microsoftTenantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboardingCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trialClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  invitationsSent?: Prisma.InvitationUpdateManyWithoutInviterNestedInput
+  members?: Prisma.MemberUpdateManyWithoutUserNestedInput
+  ownReports?: Prisma.ReportUpdateManyWithoutOwnerNestedInput
+  lastActiveOrganization?: Prisma.OrganizationUpdateOneWithoutLastActiveForNestedInput
+  preferences?: Prisma.PreferencesUpdateOneWithoutUserNestedInput
+  bankingDetails?: Prisma.BankingDetailsUpdateManyWithoutUserNestedInput
+  legalAcceptances?: Prisma.LegalAcceptanceUpdateManyWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPreSpendRequestsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  microsoftTenantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboardingCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActiveOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trialClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  invitationsSent?: Prisma.InvitationUncheckedUpdateManyWithoutInviterNestedInput
+  members?: Prisma.MemberUncheckedUpdateManyWithoutUserNestedInput
+  ownReports?: Prisma.ReportUncheckedUpdateManyWithoutOwnerNestedInput
+  preferences?: Prisma.PreferencesUncheckedUpdateOneWithoutUserNestedInput
+  bankingDetails?: Prisma.BankingDetailsUncheckedUpdateManyWithoutUserNestedInput
+  legalAcceptances?: Prisma.LegalAcceptanceUncheckedUpdateManyWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUpsertWithoutPreSpendReviewedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPreSpendReviewedInput, Prisma.UserUncheckedUpdateWithoutPreSpendReviewedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPreSpendReviewedInput, Prisma.UserUncheckedCreateWithoutPreSpendReviewedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPreSpendReviewedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPreSpendReviewedInput, Prisma.UserUncheckedUpdateWithoutPreSpendReviewedInput>
+}
+
+export type UserUpdateWithoutPreSpendReviewedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  microsoftTenantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboardingCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  trialClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  invitationsSent?: Prisma.InvitationUpdateManyWithoutInviterNestedInput
+  members?: Prisma.MemberUpdateManyWithoutUserNestedInput
+  ownReports?: Prisma.ReportUpdateManyWithoutOwnerNestedInput
+  lastActiveOrganization?: Prisma.OrganizationUpdateOneWithoutLastActiveForNestedInput
+  preferences?: Prisma.PreferencesUpdateOneWithoutUserNestedInput
+  bankingDetails?: Prisma.BankingDetailsUpdateManyWithoutUserNestedInput
+  legalAcceptances?: Prisma.LegalAcceptanceUpdateManyWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutRequesterNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUpdateManyWithoutCreatedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPreSpendReviewedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  role?: Prisma.StringFieldUpdateOperationsInput | string
+  microsoftTenantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  onboardingCompletedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  lastActiveOrganizationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  trialClaimedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  banned?: Prisma.NullableBoolFieldUpdateOperationsInput | boolean | null
+  banReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  banExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  invitationsSent?: Prisma.InvitationUncheckedUpdateManyWithoutInviterNestedInput
+  members?: Prisma.MemberUncheckedUpdateManyWithoutUserNestedInput
+  ownReports?: Prisma.ReportUncheckedUpdateManyWithoutOwnerNestedInput
+  preferences?: Prisma.PreferencesUncheckedUpdateOneWithoutUserNestedInput
+  bankingDetails?: Prisma.BankingDetailsUncheckedUpdateManyWithoutUserNestedInput
+  legalAcceptances?: Prisma.LegalAcceptanceUncheckedUpdateManyWithoutUserNestedInput
+  auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutOwnReportsInput = {
@@ -1752,6 +2308,9 @@ export type UserCreateWithoutOwnReportsInput = {
   bankingDetails?: Prisma.BankingDetailsCreateNestedManyWithoutUserInput
   legalAcceptances?: Prisma.LegalAcceptanceCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutOwnReportsInput = {
@@ -1778,6 +2337,9 @@ export type UserUncheckedCreateWithoutOwnReportsInput = {
   bankingDetails?: Prisma.BankingDetailsUncheckedCreateNestedManyWithoutUserInput
   legalAcceptances?: Prisma.LegalAcceptanceUncheckedCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutOwnReportsInput = {
@@ -1820,6 +2382,9 @@ export type UserUpdateWithoutOwnReportsInput = {
   bankingDetails?: Prisma.BankingDetailsUpdateManyWithoutUserNestedInput
   legalAcceptances?: Prisma.LegalAcceptanceUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOwnReportsInput = {
@@ -1846,6 +2411,9 @@ export type UserUncheckedUpdateWithoutOwnReportsInput = {
   bankingDetails?: Prisma.BankingDetailsUncheckedUpdateManyWithoutUserNestedInput
   legalAcceptances?: Prisma.LegalAcceptanceUncheckedUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutPreferencesInput = {
@@ -1872,6 +2440,9 @@ export type UserCreateWithoutPreferencesInput = {
   bankingDetails?: Prisma.BankingDetailsCreateNestedManyWithoutUserInput
   legalAcceptances?: Prisma.LegalAcceptanceCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserUncheckedCreateWithoutPreferencesInput = {
@@ -1898,6 +2469,9 @@ export type UserUncheckedCreateWithoutPreferencesInput = {
   bankingDetails?: Prisma.BankingDetailsUncheckedCreateNestedManyWithoutUserInput
   legalAcceptances?: Prisma.LegalAcceptanceUncheckedCreateNestedManyWithoutUserInput
   auditEvents?: Prisma.AuditEventUncheckedCreateNestedManyWithoutActorInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutRequesterInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedCreateNestedManyWithoutReviewedByInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedCreateNestedManyWithoutCreatedByInput
 }
 
 export type UserCreateOrConnectWithoutPreferencesInput = {
@@ -1940,6 +2514,9 @@ export type UserUpdateWithoutPreferencesInput = {
   bankingDetails?: Prisma.BankingDetailsUpdateManyWithoutUserNestedInput
   legalAcceptances?: Prisma.LegalAcceptanceUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPreferencesInput = {
@@ -1966,6 +2543,9 @@ export type UserUncheckedUpdateWithoutPreferencesInput = {
   bankingDetails?: Prisma.BankingDetailsUncheckedUpdateManyWithoutUserNestedInput
   legalAcceptances?: Prisma.LegalAcceptanceUncheckedUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateManyLastActiveOrganizationInput = {
@@ -2009,6 +2589,9 @@ export type UserUpdateWithoutLastActiveOrganizationInput = {
   bankingDetails?: Prisma.BankingDetailsUpdateManyWithoutUserNestedInput
   legalAcceptances?: Prisma.LegalAcceptanceUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLastActiveOrganizationInput = {
@@ -2035,6 +2618,9 @@ export type UserUncheckedUpdateWithoutLastActiveOrganizationInput = {
   bankingDetails?: Prisma.BankingDetailsUncheckedUpdateManyWithoutUserNestedInput
   legalAcceptances?: Prisma.LegalAcceptanceUncheckedUpdateManyWithoutUserNestedInput
   auditEvents?: Prisma.AuditEventUncheckedUpdateManyWithoutActorNestedInput
+  preSpendRequests?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutRequesterNestedInput
+  preSpendReviewed?: Prisma.PreSpendRequestUncheckedUpdateManyWithoutReviewedByNestedInput
+  createdOrgApiKeys?: Prisma.OrgApiKeyUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserUncheckedUpdateManyWithoutLastActiveOrganizationInput = {
@@ -2068,6 +2654,9 @@ export type UserCountOutputType = {
   bankingDetails: number
   legalAcceptances: number
   auditEvents: number
+  preSpendRequests: number
+  preSpendReviewed: number
+  createdOrgApiKeys: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2079,6 +2668,9 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   bankingDetails?: boolean | UserCountOutputTypeCountBankingDetailsArgs
   legalAcceptances?: boolean | UserCountOutputTypeCountLegalAcceptancesArgs
   auditEvents?: boolean | UserCountOutputTypeCountAuditEventsArgs
+  preSpendRequests?: boolean | UserCountOutputTypeCountPreSpendRequestsArgs
+  preSpendReviewed?: boolean | UserCountOutputTypeCountPreSpendReviewedArgs
+  createdOrgApiKeys?: boolean | UserCountOutputTypeCountCreatedOrgApiKeysArgs
 }
 
 /**
@@ -2147,6 +2739,27 @@ export type UserCountOutputTypeCountAuditEventsArgs<ExtArgs extends runtime.Type
   where?: Prisma.AuditEventWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPreSpendRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PreSpendRequestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountPreSpendReviewedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PreSpendRequestWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountCreatedOrgApiKeysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.OrgApiKeyWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -2174,6 +2787,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   bankingDetails?: boolean | Prisma.User$bankingDetailsArgs<ExtArgs>
   legalAcceptances?: boolean | Prisma.User$legalAcceptancesArgs<ExtArgs>
   auditEvents?: boolean | Prisma.User$auditEventsArgs<ExtArgs>
+  preSpendRequests?: boolean | Prisma.User$preSpendRequestsArgs<ExtArgs>
+  preSpendReviewed?: boolean | Prisma.User$preSpendReviewedArgs<ExtArgs>
+  createdOrgApiKeys?: boolean | Prisma.User$createdOrgApiKeysArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -2245,6 +2861,9 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   bankingDetails?: boolean | Prisma.User$bankingDetailsArgs<ExtArgs>
   legalAcceptances?: boolean | Prisma.User$legalAcceptancesArgs<ExtArgs>
   auditEvents?: boolean | Prisma.User$auditEventsArgs<ExtArgs>
+  preSpendRequests?: boolean | Prisma.User$preSpendRequestsArgs<ExtArgs>
+  preSpendReviewed?: boolean | Prisma.User$preSpendReviewedArgs<ExtArgs>
+  createdOrgApiKeys?: boolean | Prisma.User$createdOrgApiKeysArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2267,6 +2886,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     bankingDetails: Prisma.$BankingDetailsPayload<ExtArgs>[]
     legalAcceptances: Prisma.$LegalAcceptancePayload<ExtArgs>[]
     auditEvents: Prisma.$AuditEventPayload<ExtArgs>[]
+    preSpendRequests: Prisma.$PreSpendRequestPayload<ExtArgs>[]
+    preSpendReviewed: Prisma.$PreSpendRequestPayload<ExtArgs>[]
+    createdOrgApiKeys: Prisma.$OrgApiKeyPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2688,6 +3310,9 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   bankingDetails<T extends Prisma.User$bankingDetailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$bankingDetailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BankingDetailsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   legalAcceptances<T extends Prisma.User$legalAcceptancesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$legalAcceptancesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LegalAcceptancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditEvents<T extends Prisma.User$auditEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  preSpendRequests<T extends Prisma.User$preSpendRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$preSpendRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PreSpendRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  preSpendReviewed<T extends Prisma.User$preSpendReviewedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$preSpendReviewedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PreSpendRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  createdOrgApiKeys<T extends Prisma.User$createdOrgApiKeysArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdOrgApiKeysArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrgApiKeyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3360,6 +3985,78 @@ export type User$auditEventsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.AuditEventScalarFieldEnum | Prisma.AuditEventScalarFieldEnum[]
+}
+
+/**
+ * User.preSpendRequests
+ */
+export type User$preSpendRequestsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PreSpendRequest
+   */
+  select?: Prisma.PreSpendRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PreSpendRequest
+   */
+  omit?: Prisma.PreSpendRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PreSpendRequestInclude<ExtArgs> | null
+  where?: Prisma.PreSpendRequestWhereInput
+  orderBy?: Prisma.PreSpendRequestOrderByWithRelationInput | Prisma.PreSpendRequestOrderByWithRelationInput[]
+  cursor?: Prisma.PreSpendRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PreSpendRequestScalarFieldEnum | Prisma.PreSpendRequestScalarFieldEnum[]
+}
+
+/**
+ * User.preSpendReviewed
+ */
+export type User$preSpendReviewedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PreSpendRequest
+   */
+  select?: Prisma.PreSpendRequestSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PreSpendRequest
+   */
+  omit?: Prisma.PreSpendRequestOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PreSpendRequestInclude<ExtArgs> | null
+  where?: Prisma.PreSpendRequestWhereInput
+  orderBy?: Prisma.PreSpendRequestOrderByWithRelationInput | Prisma.PreSpendRequestOrderByWithRelationInput[]
+  cursor?: Prisma.PreSpendRequestWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PreSpendRequestScalarFieldEnum | Prisma.PreSpendRequestScalarFieldEnum[]
+}
+
+/**
+ * User.createdOrgApiKeys
+ */
+export type User$createdOrgApiKeysArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the OrgApiKey
+   */
+  select?: Prisma.OrgApiKeySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the OrgApiKey
+   */
+  omit?: Prisma.OrgApiKeyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.OrgApiKeyInclude<ExtArgs> | null
+  where?: Prisma.OrgApiKeyWhereInput
+  orderBy?: Prisma.OrgApiKeyOrderByWithRelationInput | Prisma.OrgApiKeyOrderByWithRelationInput[]
+  cursor?: Prisma.OrgApiKeyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.OrgApiKeyScalarFieldEnum | Prisma.OrgApiKeyScalarFieldEnum[]
 }
 
 /**

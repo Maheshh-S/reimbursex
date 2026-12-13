@@ -10,11 +10,20 @@ import {
 	Separator,
 } from "@reimbursex/ui";
 import { format } from "date-fns";
-import { CalendarIcon, DownloadIcon } from "lucide-react";
+import {
+	CalendarIcon,
+	DownloadIcon,
+	FileCode2Icon,
+	FileSpreadsheetIcon,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import type * as React from "react";
 import { useState } from "react";
 import { toast } from "sonner";
+import {
+	buildAccountingJournalCsv,
+	buildTallyPrimeXml,
+} from "@/lib/accounting-export";
 import { cn } from "@/lib/utils";
 import { api } from "@/trpc/react";
 import { useReportingStore } from "../state/reporting.store";
@@ -28,29 +37,61 @@ function ReportingHeader({
 	const [isExporting, setIsExporting] = useState(false);
 	const utils = api.useUtils();
 
-	async function handleExportCsv() {
+	function downloadFile(content: string, filename: string, mimeType: string) {
+		const blob = new Blob([content], { type: mimeType });
+		const url = URL.createObjectURL(blob);
+		const link = document.createElement("a");
+		link.href = url;
+		link.download = filename;
+		link.click();
+		URL.revokeObjectURL(url);
+	}
+
+	async function fetchRows() {
+		return utils.reporting.export.fetch({
+			filters:
+				dates?.start && dates?.end
+					? {
+							logic: "and",
+							rules: [
+								{
+									field: "createdAt",
+									op: "between",
+									value: {
+										start: dates.start,
+										end: dates.end,
+									},
+								},
+							],
+						}
+					: undefined,
+		});
+	}
+
+	async function handleExportFormat(formatType: "csv" | "tally" | "journal") {
 		setIsExporting(true);
 		try {
-			const rows = await utils.reporting.export.fetch({
-				filters:
-					dates?.start && dates?.end
-						? {
-								logic: "and",
-								rules: [
-									{
-										field: "createdAt",
-										op: "between",
-										value: {
-											start: dates.start,
-											end: dates.end,
-										},
-									},
-								],
-							}
-						: undefined,
-			});
+			const rows = await fetchRows();
 			if (!rows.length) {
 				toast.info("No expense rows found for the selected date range.");
+				return;
+			}
+			if (formatType === "tally") {
+				downloadFile(
+					buildTallyPrimeXml(rows),
+					"reimbursex-tally-prime-vouchers.xml",
+					"application/xml;charset=utf-8;",
+				);
+				toast.success(`Exported ${rows.length} Tally Prime vouchers`);
+				return;
+			}
+			if (formatType === "journal") {
+				downloadFile(
+					buildAccountingJournalCsv(rows),
+					"reimbursex-zoho-quickbooks-journal.csv",
+					"text/csv;charset=utf-8;",
+				);
+				toast.success(`Exported ${rows.length} journal entries`);
 				return;
 			}
 			const headers = [
@@ -63,7 +104,7 @@ function ReportingHeader({
 				"Description",
 				"Start Date",
 				"End Date",
-				"Amount (INR)",
+				"Amount",
 			];
 			const csvLines = rows.map((row) =>
 				[
@@ -80,16 +121,14 @@ function ReportingHeader({
 				].join(","),
 			);
 			const csv = [headers.join(","), ...csvLines].join("\n");
-			const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-			const url = URL.createObjectURL(blob);
-			const link = document.createElement("a");
-			link.href = url;
-			link.download = `reimbursex-accounting-export.csv`;
-			link.click();
-			URL.revokeObjectURL(url);
+			downloadFile(
+				csv,
+				"reimbursex-accounting-export.csv",
+				"text/csv;charset=utf-8;",
+			);
 			toast.success(`Exported ${rows.length} accounting rows`);
 		} catch {
-			toast.error("Failed to export accounting CSV");
+			toast.error("Failed to export accounting data");
 		} finally {
 			setIsExporting(false);
 		}
@@ -103,11 +142,31 @@ function ReportingHeader({
 		>
 			<div className="flex flex-wrap justify-between gap-4">
 				<h1 className="font-semibold text-2xl text-slate-800">{t("title")}</h1>
-				<div className="flex items-center justify-center gap-4">
+				<div className="flex flex-wrap items-center justify-center gap-2">
 					<DatePickerWithRange />
-					<Button disabled={isExporting} onClick={handleExportCsv} variant="outline">
+					<Button
+						disabled={isExporting}
+						onClick={() => handleExportFormat("csv")}
+						variant="outline"
+					>
 						<DownloadIcon className="size-4" />
 						{isExporting ? "Exporting…" : t("exportButton")}
+					</Button>
+					<Button
+						disabled={isExporting}
+						onClick={() => handleExportFormat("tally")}
+						variant="outline"
+					>
+						<FileCode2Icon className="size-4" />
+						Tally XML
+					</Button>
+					<Button
+						disabled={isExporting}
+						onClick={() => handleExportFormat("journal")}
+						variant="outline"
+					>
+						<FileSpreadsheetIcon className="size-4" />
+						Zoho / QB Journal
 					</Button>
 				</div>
 			</div>

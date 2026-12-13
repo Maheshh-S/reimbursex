@@ -1099,5 +1099,117 @@ export function createReimburseXMcpServer(auth: McpAuthContext): McpServer {
 		},
 	);
 
+	// ── 12. request_pre_spend ───────────────────────────────────────────
+	server.registerTool(
+		"request_pre_spend",
+		{
+			title: "Request Pre-Spend / Travel Approval",
+			description:
+				"Submits a pre-spend or travel budget approval request before incurring an expense.",
+			inputSchema: {
+				title: z.string().min(2).max(120),
+				estimatedAmount: z.number().positive(),
+				currency: z.string().length(3).optional(),
+				costCenterTag: z.string().optional(),
+				purpose: z.string().max(500).optional(),
+			},
+		},
+		async ({ title, estimatedAmount, currency, costCenterTag, purpose }) => {
+			const costCenter = costCenterTag
+				? await db.costUnit.findFirst({
+						where: {
+							organizationId: auth.organizationId,
+							tag: costCenterTag,
+						},
+						select: { id: true, tag: true, title: true },
+					})
+				: null;
+
+			const created = await db.preSpendRequest.create({
+				data: {
+					organizationId: auth.organizationId,
+					requesterId: auth.userId,
+					costCenterId: costCenter?.id ?? null,
+					title,
+					purpose: purpose ?? null,
+					estimatedAmount,
+					currency: (currency ?? "INR").toUpperCase(),
+				},
+			});
+
+			return {
+				content: [
+					{
+						type: "text",
+						text: JSON.stringify(
+							{
+								preSpendId: created.id,
+								status: created.status,
+								title: created.title,
+								estimatedAmount: Number(created.estimatedAmount),
+								currency: created.currency,
+								costCenter: costCenter
+									? `${costCenter.tag} · ${costCenter.title}`
+									: null,
+							},
+							null,
+							2,
+						),
+					},
+				],
+			};
+		},
+	);
+
+	// ── 13. review_pre_spend ────────────────────────────────────────────
+	server.registerTool(
+		"review_pre_spend",
+		{
+			title: "Review Pre-Spend Request (Admin)",
+			description:
+				"Approve or reject a PENDING pre-spend budget request (requires owner/admin role).",
+			inputSchema: {
+				preSpendId: z.string(),
+				decision: z.enum(["APPROVED", "REJECTED"]),
+				reviewNote: z.string().max(300).optional(),
+			},
+		},
+		async ({ preSpendId, decision, reviewNote }) => {
+			if (auth.orgRole !== "owner" && auth.orgRole !== "admin") {
+				return {
+					content: [
+						{
+							type: "text",
+							text: JSON.stringify({ error: "Admin or owner role required." }),
+						},
+					],
+				};
+			}
+
+			const updated = await db.preSpendRequest.updateMany({
+				where: { id: preSpendId, organizationId: auth.organizationId },
+				data: {
+					status: decision,
+					reviewedById: auth.userId,
+					reviewedAt: new Date(),
+					reviewNote: reviewNote ?? null,
+				},
+			});
+
+			return {
+				content: [
+					{
+						type: "text",
+						text: JSON.stringify({
+							updatedCount: updated.count,
+							preSpendId,
+							status: decision,
+						}),
+					},
+				],
+			};
+		},
+	);
+
 	return server;
 }

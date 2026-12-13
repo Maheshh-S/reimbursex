@@ -10,6 +10,9 @@ const ALLOW_PUBLIC = [
 	"/llms.txt",
 	"/legal/",
 	"/.well-known/",
+	"/tools/",
+	"/compare/",
+	"/solutions/",
 ];
 
 const DISALLOW_PRIVATE = [

@@ -60,7 +60,8 @@ model CostUnit {
   costUnitGroupId String?
   costUnitGroup   CostUnitGroup? @relation(fields: [costUnitGroupId], references: [id], onDelete: SetNull)
 
-  reports Report[]
+  reports          Report[]
+  preSpendRequests PreSpendRequest[]
 
   @@unique([organizationId, tag])
   @@index([tag])

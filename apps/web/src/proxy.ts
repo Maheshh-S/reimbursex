@@ -14,6 +14,7 @@ const KNOWN_APP_PREFIXES = [
 	"/auth",
 	"/dashboard",
 	"/reports",
+	"/pre-spend",
 	"/admin",
 	"/settings",
 	"/onboarding",
@@ -21,6 +22,9 @@ const KNOWN_APP_PREFIXES = [
 	"/mcp",
 	"/legal",
 	"/r",
+	"/tools",
+	"/compare",
+	"/solutions",
 ];
 
 function isKnownPath(pathname: string): boolean {
