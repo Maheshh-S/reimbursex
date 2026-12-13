@@ -1,5 +1,6 @@
 "use client";
 
+import { locales } from "@reimbursex/i18n";
 import {
 	Avatar,
 	AvatarFallback,
@@ -13,11 +14,13 @@ import {
 	Skeleton,
 } from "@reimbursex/ui";
 import { useForm } from "@tanstack/react-form";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type React from "react";
 import { toast } from "sonner";
 import type z from "zod";
 import { useSaveBar } from "@/components/save-bar";
+import { SUPPORTED_CURRENCIES } from "@/lib/currency";
 import { cn } from "@/lib/utils";
 import { updateUserProfileSchema } from "@/lib/validators";
 import { api } from "@/trpc/react";
@@ -41,8 +44,9 @@ function UserSettingsGeneral({
 				<SettingsTitle>{t("title")}</SettingsTitle>
 				<SettingsSubtitle>{t("description")}</SettingsSubtitle>
 			</div>
-			<div className="container mt-12 max-w-4xl">
+			<div className="container mt-12 max-w-4xl space-y-8">
 				<ProfileSection />
+				<LanguageAndCurrencySection />
 			</div>
 		</main>
 	);
@@ -242,6 +246,109 @@ function ProfileForm({ defaultValues, ...props }: ProfileFormProps) {
 				}}
 			</form.Field>
 		</form>
+	);
+}
+
+const LOCALE_LABELS: Record<string, string> = {
+	en: "English",
+	hi: "हिन्दी (Hindi)",
+	de: "Deutsch (German)",
+	es: "Español (Spanish)",
+	fr: "Français (French)",
+	ja: "日本語 (Japanese)",
+	ar: "العربية (Arabic RTL)",
+};
+
+function LanguageAndCurrencySection() {
+	const router = useRouter();
+	const utils = api.useUtils();
+	const displayQuery = api.preferences.getDisplay.useQuery();
+	const updateDisplay = api.preferences.updateDisplay.useMutation({
+		onSuccess: () => {
+			void utils.preferences.getDisplay.invalidate();
+			toast.success("Preferences updated");
+		},
+		onError: (err) => toast.error(err.message),
+	});
+
+	if (displayQuery.isPending) {
+		return <Skeleton className="h-44 w-full" />;
+	}
+
+	const currentLocale = displayQuery.data?.locale ?? "en";
+	const currentCurrency = displayQuery.data?.preferredCurrency ?? "INR";
+
+	async function handleLocaleChange(nextLocale: string) {
+		await fetch("/api/locale", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ locale: nextLocale }),
+		});
+		await updateDisplay.mutateAsync({
+			locale: nextLocale as (typeof locales)[number],
+		});
+		router.refresh();
+	}
+
+	return (
+		<SettingsCard data-slot="user-settings-language-currency">
+			<SettingsCardLabel>Language &amp; Display Currency</SettingsCardLabel>
+			<SettingsCardContent>
+				<div className="divide-y">
+					<Field className="grid grid-cols-2 gap-8 px-4 py-6">
+						<FieldContent>
+							<FieldLabel htmlFor="user-locale-select">Platform Language</FieldLabel>
+							<FieldDescription>
+								Choose your preferred interface language (supports Arabic RTL).
+							</FieldDescription>
+						</FieldContent>
+						<div>
+							<select
+								className="w-full rounded-md border bg-background px-3 py-2 text-sm"
+								disabled={updateDisplay.isPending}
+								id="user-locale-select"
+								onChange={(e) => void handleLocaleChange(e.target.value)}
+								value={currentLocale}
+							>
+								{locales.map((loc) => (
+									<option key={loc} value={loc}>
+										{LOCALE_LABELS[loc] ?? loc}
+									</option>
+								))}
+							</select>
+						</div>
+					</Field>
+
+					<Field className="grid grid-cols-2 gap-8 px-4 py-6">
+						<FieldContent>
+							<FieldLabel htmlFor="user-currency-select">
+								Preferred Currency
+							</FieldLabel>
+							<FieldDescription>
+								Default currency for viewing converted amounts and creating claims.
+							</FieldDescription>
+						</FieldContent>
+						<div>
+							<select
+								className="w-full rounded-md border bg-background px-3 py-2 text-sm"
+								disabled={updateDisplay.isPending}
+								id="user-currency-select"
+								onChange={(e) =>
+									updateDisplay.mutate({ preferredCurrency: e.target.value })
+								}
+								value={currentCurrency}
+							>
+								{SUPPORTED_CURRENCIES.map((cur) => (
+									<option key={cur.code} value={cur.code}>
+										{cur.code} ({cur.symbol}) — {cur.name}
+									</option>
+								))}
+							</select>
+						</div>
+					</Field>
+				</div>
+			</SettingsCardContent>
+		</SettingsCard>
 	);
 }
 

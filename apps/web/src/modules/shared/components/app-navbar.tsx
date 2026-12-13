@@ -34,7 +34,7 @@ function AppNavbar({ className, ...props }: React.ComponentProps<"nav">) {
 				<div className="ml-auto flex flex-nowrap items-center justify-center gap-1">
 					<ProductTourTriggerButton />
 					<div data-tour="locale-switcher">
-						<LocaleSwitcher className="hidden sm:inline-flex" />
+						<LocaleSwitcher />
 					</div>
 					<BetaFeedbackButton />
 					<ThemeToggle className={"rounded-full"} />

@@ -278,9 +278,6 @@ export function McpConnectView({
 
 	const cursorConfigJson = JSON.stringify({
 		url: endpointUrl,
-		headers: {
-			Authorization: `Bearer ${bearerToken}`,
-		},
 	});
 	const cursorDeepLink = `cursor://anysphere.cursor-deeplink/mcp/install?name=reimbursex&config=${encodeURIComponent(
 		typeof window !== "undefined"
@@ -288,7 +285,7 @@ export function McpConnectView({
 			: Buffer.from(cursorConfigJson).toString("base64"),
 	)}`;
 
-	const universalSetupPrompt = `Connect to the ReimburseX MCP server at ${endpointUrl} (supports OAuth 2.1 browser authorization — open my default browser to authorize if prompted — or use Authorization: Bearer ${bearerToken}). Once connected, call list_cost_centers and confirm my active workspace "${organizationName}".`;
+	const universalSetupPrompt = `Connect to the ReimburseX MCP server at ${endpointUrl} using OAuth 2.1 browser authorization (when prompted, open my default browser to authorize access to "${organizationName}" — do not ask me for secret tokens in chat). Once connected, run list_cost_centers to verify my active workspace.`;
 
 	async function testMcpConnection() {
 		setTesting(true);

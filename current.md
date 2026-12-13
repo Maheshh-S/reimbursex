@@ -154,3 +154,27 @@
   - `bun run typecheck`: Passed.
   - `bun run test`: Passed.
   - `bunx turbo run build --filter=@reimbursex/web...`: Passed cleanly.
+
+---
+
+## Entry 9 — User Language & Currency Settings, Member Removal & MCP Prompt Security Fix
+
+- **Why**:
+  1. Remove the Bearer token leak from the 1-click copyable MCP prompt and Cursor deeplink (`mcp-connect-view.tsx`).
+  2. Give every user a clear UI in `/settings/user/general` (and mobile navbar) to change their **Platform Language** (7 languages incl. Arabic RTL) and **Preferred Currency** (`INR`, `USD`, `EUR`, `GBP`, `AED`, `SGD`, `JPY`, `AUD`, `CAD`).
+  3. Enable organization admins/owners to **remove members** from an organization cleanly with audit logging.
+- **How Implemented**:
+  - **MCP OAuth-Only 1-Click Prompt & Cursor Deeplink (`apps/web/src/modules/mcp/components/mcp-connect-view.tsx`)**: Removed `bearerToken` from `universalSetupPrompt` and `cursorDeepLink`; both now point strictly to the OAuth 2.1 endpoint (`https://reimbursex.maheshs.tech/api/mcp`) so agents open the browser consent page (`/mcp/authorize`) instead of embedding secret tokens in chat prompts or deeplink URLs.
+  - **User Language & Preferred Currency (`apps/web/src/lib/currency.ts`, `apps/web/src/server/api/routers/preferences.ts`, `apps/web/src/modules/settings/components/user/general-content.tsx`, `app-navbar.tsx`)**:
+    - Exported `SUPPORTED_CURRENCIES` from `lib/currency.ts`.
+    - Added `preferences.getDisplay` and `preferences.updateDisplay` in `preferences.ts`.
+    - Added `LanguageAndCurrencySection` in `general-content.tsx` (syncs `/api/locale` cookie + DB `preferences.locale` + `preferences.preferredCurrency` + `router.refresh()`).
+    - Made `LocaleSwitcher` visible on mobile as well in `app-navbar.tsx`.
+  - **Remove Organization Member (`apps/web/src/server/api/routers/membership.ts`, `apps/web/src/modules/settings/components/org/update-member.tsx`)**:
+    - Added `membership.remove` (`membershipProcedure`) blocking self-removal and owner removal, deleting the `Member` row and writing a `member.removed` `AuditEvent`.
+    - Added 2-step **Remove Member → Confirm Remove** button inside `UpdateMemberSheet`.
+- **Verification**:
+  - `bun run check`: 9/9 packages passed (`1136 keys across 7 locales`).
+  - `bun run typecheck`: Passed.
+  - `bun run test`: Passed.
+  - `bunx turbo run build --filter=@reimbursex/web...`: Passed cleanly.

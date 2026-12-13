@@ -23,9 +23,10 @@ import {
 } from "@reimbursex/ui";
 import { useForm } from "@tanstack/react-form";
 import { format } from "date-fns";
-import { CircleIcon } from "lucide-react";
+import { CircleIcon, Trash2Icon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type React from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import z from "zod";
 import { AsyncBoundary } from "@/components/async-boundary";
@@ -118,6 +119,17 @@ function UpdateCostUnitFormConnected({
 		},
 	});
 
+	const removeMember = api.membership.remove.useMutation({
+		onSuccess: () => {
+			utils.membership.list.invalidate();
+			toast.success("Member removed from organization");
+			handle.close();
+		},
+		onError: (error) => {
+			toast.error(error.message ?? "Could not remove member");
+		},
+	});
+
 	return (
 		<UpdateMemberForm
 			defaultValues={{
@@ -127,6 +139,14 @@ function UpdateCostUnitFormConnected({
 				name: membership.user.name,
 				createdAt: format(membership.createdAt, "dd.MM.yyyy, HH:mm"),
 			}}
+			isRemoving={removeMember.isPending}
+			onRemove={
+				membership.role === "owner"
+					? undefined
+					: async () => {
+							await removeMember.mutateAsync({ id: membership.id });
+						}
+			}
 			onSubmit={async (values) => {
 				await setRole.mutateAsync({
 					id: values.id,
@@ -139,11 +159,18 @@ function UpdateCostUnitFormConnected({
 
 type UpdateMemberFormProps = {
 	defaultValues: UpdateMemberFormValues;
-
+	isRemoving?: boolean;
+	onRemove?: () => Promise<void>;
 	onSubmit: (values: UpdateMemberFormValues) => Promise<void> | void;
 };
 
-function UpdateMemberForm({ defaultValues, onSubmit }: UpdateMemberFormProps) {
+function UpdateMemberForm({
+	defaultValues,
+	isRemoving,
+	onRemove,
+	onSubmit,
+}: UpdateMemberFormProps) {
+	const [confirmRemove, setConfirmRemove] = useState(false);
 	const t = useTranslations("modules.settings.members.updateSheet");
 	const tActions = useTranslations("modules.settings.actions");
 	const form = useForm({
@@ -268,32 +295,56 @@ function UpdateMemberForm({ defaultValues, onSubmit }: UpdateMemberFormProps) {
 					</FieldGroup>
 				</form>
 			</SheetBody>
-			<SheetFooter>
-				<SheetClose
-					render={
-						<Button type="button" variant="outline">
-							{tActions("cancel")}
-						</Button>
-					}
-				/>
-
-				<form.Subscribe
-					selector={(s) => ({
-						canSubmit: s.canSubmit,
-						isSubmitting: s.isSubmitting,
-						isDefaultValue: s.isDefaultValue,
-					})}
-				>
-					{({ canSubmit, isSubmitting, isDefaultValue }) => (
+			<SheetFooter className="flex-wrap justify-between gap-2">
+				{onRemove ? (
+					confirmRemove ? (
 						<Button
-							disabled={!canSubmit || isSubmitting || isDefaultValue}
-							form={FORM_ID}
-							type="submit"
+							disabled={isRemoving}
+							onClick={() => void onRemove()}
+							type="button"
+							variant="destructive"
 						>
-							{isSubmitting ? tActions("updating") : tActions("update")}
+							<Trash2Icon className="size-4" />
+							{isRemoving ? "Removing…" : "Confirm Remove"}
 						</Button>
-					)}
-				</form.Subscribe>
+					) : (
+						<Button
+							onClick={() => setConfirmRemove(true)}
+							type="button"
+							variant="outline"
+						>
+							<Trash2Icon className="size-4" />
+							Remove Member
+						</Button>
+					)
+				) : null}
+				<div className="ml-auto flex gap-2">
+					<SheetClose
+						render={
+							<Button type="button" variant="outline">
+								{tActions("cancel")}
+							</Button>
+						}
+					/>
+
+					<form.Subscribe
+						selector={(s) => ({
+							canSubmit: s.canSubmit,
+							isSubmitting: s.isSubmitting,
+							isDefaultValue: s.isDefaultValue,
+						})}
+					>
+						{({ canSubmit, isSubmitting, isDefaultValue }) => (
+							<Button
+								disabled={!canSubmit || isSubmitting || isDefaultValue}
+								form={FORM_ID}
+								type="submit"
+							>
+								{isSubmitting ? tActions("updating") : tActions("update")}
+							</Button>
+						)}
+					</form.Subscribe>
+				</div>
 			</SheetFooter>
 		</>
 	);
