@@ -138,3 +138,19 @@
   - `bun run typecheck`: Passed.
   - `bun run test`: Passed.
   - `bunx turbo run build --filter=@reimbursex/web...`: Passed (all routes compiled cleanly).
+
+---
+
+## Entry 8 — Feature-by-Feature UI/UX, Internal Linking & Policy Controls Iteration
+
+- **Why**: Iterate across every customer-facing and admin-facing feature to ensure complete UI parity, internal SEO linking, and smooth end-to-end workflows.
+- **How Implemented**:
+  - **Public Landing & Docs (`marketing-landing.tsx`, `apps/web/src/app/docs/page.tsx`)**: Added Docs & Free Tools links in `MarketingNavbar`, added footer internal links to `/tools/gstin-validator`, `/tools/fx-expense-calculator`, `/compare/reimbursex-vs-expensify`, and `/solutions/startups`, and updated `/docs` to document all 13 MCP tools, OAuth 2.1 browser authorization, and `GET /api/v1/reports`.
+  - **Pre-Spend KPIs & Filtering (`apps/web/src/app/(app)/pre-spend/page.tsx`)**: Added summary KPI cards (`Pending Review`, `Approved & Ready`, `Converted to Claims`), status filter buttons (`ALL`, `PENDING`, `APPROVED`, `CONVERTED`, `REJECTED`), and a `View Report` link for converted requests.
+  - **Policy Rules Engine v2 UI (`apps/web/src/modules/settings/components/org/policy-guardrails-card.tsx`)**: Added UI controls for `autoApproveBelow`, `multiLevelAbove` (Owner sign-off threshold), and per-category caps (`RECEIPT`, `TRAVEL`, `FOOD`) wired to `settings.updatePolicies`.
+  - **Developer Settings UX (`apps/web/src/app/settings/org/developers/page.tsx`)**: Added Active/Paused status badge and live `Switch` toggle (`developer.toggleWebhook`) per webhook endpoint plus a 1-click Copy cURL quick-start block for `GET /api/v1/reports`.
+- **Verification**:
+  - `bun run check`: 9/9 packages passed (`1136 keys across 7 locales`).
+  - `bun run typecheck`: Passed.
+  - `bun run test`: Passed.
+  - `bunx turbo run build --filter=@reimbursex/web...`: Passed cleanly.

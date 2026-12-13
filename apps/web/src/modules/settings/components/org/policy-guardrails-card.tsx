@@ -10,6 +10,11 @@ export function OrgPolicyGuardrailsCard() {
 	const utils = api.useUtils();
 	const policiesQuery = api.settings.getPolicies.useQuery();
 	const [receiptRequiredAbove, setReceiptRequiredAbove] = useState<string>("");
+	const [autoApproveBelow, setAutoApproveBelow] = useState<string>("");
+	const [multiLevelAbove, setMultiLevelAbove] = useState<string>("");
+	const [receiptCap, setReceiptCap] = useState<string>("");
+	const [travelCap, setTravelCap] = useState<string>("");
+	const [foodCap, setFoodCap] = useState<string>("");
 	const [enforceBudgetCap, setEnforceBudgetCap] = useState(false);
 	const [preventSelfApproval, setPreventSelfApproval] = useState(true);
 
@@ -20,6 +25,20 @@ export function OrgPolicyGuardrailsCard() {
 				? String(policiesQuery.data.receiptRequiredAbove)
 				: "",
 		);
+		setAutoApproveBelow(
+			policiesQuery.data.autoApproveBelow != null
+				? String(policiesQuery.data.autoApproveBelow)
+				: "",
+		);
+		setMultiLevelAbove(
+			policiesQuery.data.multiLevelAbove != null
+				? String(policiesQuery.data.multiLevelAbove)
+				: "",
+		);
+		const caps = policiesQuery.data.categoryCaps;
+		setReceiptCap(caps?.RECEIPT != null ? String(caps.RECEIPT) : "");
+		setTravelCap(caps?.TRAVEL != null ? String(caps.TRAVEL) : "");
+		setFoodCap(caps?.FOOD != null ? String(caps.FOOD) : "");
 		setEnforceBudgetCap(policiesQuery.data.enforceBudgetCap);
 		setPreventSelfApproval(policiesQuery.data.preventSelfApproval);
 	}, [policiesQuery.data]);
@@ -32,20 +51,44 @@ export function OrgPolicyGuardrailsCard() {
 		onError: (err) => toast.error(err.message),
 	});
 
+	function parseOptionalNum(raw: string): number | null {
+		const trimmed = raw.trim();
+		if (trimmed === "") return null;
+		const num = Number(trimmed);
+		return Number.isNaN(num) || num < 0 ? Number.NaN : num;
+	}
+
 	function handleSave(e: React.FormEvent) {
 		e.preventDefault();
-		const parsedThreshold = receiptRequiredAbove.trim();
-		const numericThreshold =
-			parsedThreshold === "" ? null : Number(parsedThreshold);
+		const numericThreshold = parseOptionalNum(receiptRequiredAbove);
+		const numericAutoApprove = parseOptionalNum(autoApproveBelow);
+		const numericMultiLevel = parseOptionalNum(multiLevelAbove);
+		const numericReceiptCap = parseOptionalNum(receiptCap);
+		const numericTravelCap = parseOptionalNum(travelCap);
+		const numericFoodCap = parseOptionalNum(foodCap);
+
 		if (
-			numericThreshold !== null &&
-			(Number.isNaN(numericThreshold) || numericThreshold < 0)
+			[
+				numericThreshold,
+				numericAutoApprove,
+				numericMultiLevel,
+				numericReceiptCap,
+				numericTravelCap,
+				numericFoodCap,
+			].some((v) => v !== null && Number.isNaN(v))
 		) {
-			toast.error("Receipt threshold must be a valid non-negative INR amount");
+			toast.error("All policy thresholds must be valid non-negative numbers");
 			return;
 		}
 		updateMutation.mutate({
 			receiptRequiredAbove: numericThreshold,
+			autoApproveBelow: numericAutoApprove,
+			multiLevelAbove: numericMultiLevel,
+			categoryCaps: {
+				RECEIPT: numericReceiptCap,
+				TRAVEL: numericTravelCap,
+				FOOD: numericFoodCap,
+			},
 			enforceBudgetCap,
 			preventSelfApproval,
 		});
@@ -92,6 +135,81 @@ export function OrgPolicyGuardrailsCard() {
 						placeholder="e.g. 500"
 						value={receiptRequiredAbove}
 					/>
+				</div>
+
+				<div className="space-y-1.5 rounded-lg border p-4">
+					<label className="font-medium text-sm" htmlFor="auto-approve-input">
+						Auto-approve claims below (base currency)
+					</label>
+					<p className="text-muted-foreground text-xs">
+						Claims at or below this total pass straight to Accepted if policy checks
+						pass.
+					</p>
+					<Input
+						id="auto-approve-input"
+						inputMode="decimal"
+						onChange={(e) => setAutoApproveBelow(e.target.value)}
+						placeholder="e.g. 250"
+						value={autoApproveBelow}
+					/>
+				</div>
+
+				<div className="space-y-1.5 rounded-lg border p-4">
+					<label className="font-medium text-sm" htmlFor="multi-level-input">
+						Require Owner sign-off above (Multi-Level)
+					</label>
+					<p className="text-muted-foreground text-xs">
+						Claims at or above this amount require final Owner approval.
+					</p>
+					<Input
+						id="multi-level-input"
+						inputMode="decimal"
+						onChange={(e) => setMultiLevelAbove(e.target.value)}
+						placeholder="e.g. 25000"
+						value={multiLevelAbove}
+					/>
+				</div>
+
+				<div className="space-y-3 rounded-lg border p-4">
+					<p className="font-medium text-sm">Per-Category Expense Caps</p>
+					<div className="grid grid-cols-3 gap-2">
+						<div>
+							<label className="text-muted-foreground text-xs" htmlFor="cap-receipt">
+								Receipt
+							</label>
+							<Input
+								id="cap-receipt"
+								inputMode="decimal"
+								onChange={(e) => setReceiptCap(e.target.value)}
+								placeholder="None"
+								value={receiptCap}
+							/>
+						</div>
+						<div>
+							<label className="text-muted-foreground text-xs" htmlFor="cap-travel">
+								Travel
+							</label>
+							<Input
+								id="cap-travel"
+								inputMode="decimal"
+								onChange={(e) => setTravelCap(e.target.value)}
+								placeholder="None"
+								value={travelCap}
+							/>
+						</div>
+						<div>
+							<label className="text-muted-foreground text-xs" htmlFor="cap-food">
+								Food
+							</label>
+							<Input
+								id="cap-food"
+								inputMode="decimal"
+								onChange={(e) => setFoodCap(e.target.value)}
+								placeholder="None"
+								value={foodCap}
+							/>
+						</div>
+					</div>
 				</div>
 
 				<div className="space-y-4 rounded-lg border p-4">

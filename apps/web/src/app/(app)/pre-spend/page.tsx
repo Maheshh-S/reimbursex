@@ -19,6 +19,16 @@ export default function PreSpendPage() {
 	const [estimatedAmount, setEstimatedAmount] = useState("");
 	const [currency, setCurrency] = useState("INR");
 	const [costCenterId, setCostCenterId] = useState("");
+	const [statusFilter, setStatusFilter] = useState<string>("ALL");
+
+	const filteredRequests =
+		statusFilter === "ALL"
+			? requests
+			: requests.filter((r) => r.status === statusFilter);
+
+	const pendingCount = requests.filter((r) => r.status === "PENDING").length;
+	const approvedCount = requests.filter((r) => r.status === "APPROVED").length;
+	const convertedCount = requests.filter((r) => r.status === "CONVERTED").length;
 
 	const createMutation = api.preSpend.create.useMutation({
 		onSuccess: () => {
@@ -164,16 +174,48 @@ export default function PreSpendPage() {
 				</div>
 			</form>
 
+			<div className="grid gap-3 sm:grid-cols-3">
+				<div className="rounded-xl border bg-card p-4">
+					<p className="text-muted-foreground text-xs">Pending Review</p>
+					<p className="mt-1 font-bold text-2xl">{pendingCount}</p>
+				</div>
+				<div className="rounded-xl border bg-card p-4">
+					<p className="text-muted-foreground text-xs">Approved &amp; Ready</p>
+					<p className="mt-1 font-bold text-2xl">{approvedCount}</p>
+				</div>
+				<div className="rounded-xl border bg-card p-4">
+					<p className="text-muted-foreground text-xs">Converted to Claims</p>
+					<p className="mt-1 font-bold text-2xl">{convertedCount}</p>
+				</div>
+			</div>
+
 			<div className="space-y-3">
-				<h2 className="font-semibold text-base">Requests</h2>
+				<div className="flex flex-wrap items-center justify-between gap-2">
+					<h2 className="font-semibold text-base">Requests</h2>
+					<div className="flex flex-wrap gap-1.5">
+						{(["ALL", "PENDING", "APPROVED", "CONVERTED", "REJECTED"] as const).map(
+							(st) => (
+								<Button
+									key={st}
+									onClick={() => setStatusFilter(st)}
+									size="sm"
+									type="button"
+									variant={statusFilter === st ? "default" : "outline"}
+								>
+									{st}
+								</Button>
+							),
+						)}
+					</div>
+				</div>
 				{isLoading ? (
 					<p className="text-muted-foreground text-sm">Loading requests…</p>
-				) : requests.length === 0 ? (
+				) : filteredRequests.length === 0 ? (
 					<p className="rounded-xl border border-dashed p-6 text-center text-muted-foreground text-sm">
-						No pre-spend requests yet.
+						No pre-spend requests in this filter.
 					</p>
 				) : (
-					requests.map((req) => (
+					filteredRequests.map((req) => (
 						<div
 							className="flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-card p-4"
 							key={req.id}
@@ -234,6 +276,16 @@ export default function PreSpendPage() {
 										size="sm"
 									>
 										Convert to Report
+										<ArrowRightIcon className="size-4" />
+									</Button>
+								) : null}
+								{req.status === "CONVERTED" && req.convertedReportId ? (
+									<Button
+										onClick={() => router.push(`/reports/${req.convertedReportId}`)}
+										size="sm"
+										variant="outline"
+									>
+										View Report
 										<ArrowRightIcon className="size-4" />
 									</Button>
 								) : null}

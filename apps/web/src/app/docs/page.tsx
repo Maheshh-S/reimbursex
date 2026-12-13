@@ -5,7 +5,7 @@ import { MarketingNavbar } from "@/components/marketing-landing";
 export const metadata: Metadata = {
 	title: "ReimburseX API & MCP Server Documentation",
 	description:
-		"Official developer documentation for the ReimburseX Streamable HTTP MCP server (/api/mcp), bearer authentication, and all 11 expense & finance audit tools.",
+		"Official developer documentation for the ReimburseX Streamable HTTP MCP server (/api/mcp), OAuth 2.1 browser authorization, REST API v1, and all 13 expense, pre-spend & finance audit tools.",
 	alternates: { canonical: "/docs" },
 };
 
@@ -62,6 +62,16 @@ const MCP_TOOLS = [
 		desc:
 			"Aggregate workspace spend by status, expense category, and Cost Center.",
 	},
+	{
+		name: "request_pre_spend",
+		desc:
+			"Submit a pre-spend or travel budget approval request before incurring an expense.",
+	},
+	{
+		name: "review_pre_spend",
+		desc:
+			"Admin-only tool to approve or reject PENDING pre-spend budget requests.",
+	},
 ];
 
 export default function DocsPage() {
@@ -95,6 +105,19 @@ export default function DocsPage() {
 							</a>
 						</li>
 						<li>
+							<strong className="text-foreground">OAuth 2.1 Discovery:</strong>{" "}
+							<a className="underline" href="/.well-known/oauth-protected-resource">
+								/.well-known/oauth-protected-resource
+							</a>{" "}
+							(opens <code className="font-mono text-xs">/mcp/authorize</code> in
+							browser)
+						</li>
+						<li>
+							<strong className="text-foreground">Public REST API v1:</strong>{" "}
+							<code className="font-mono text-xs">GET /api/v1/reports</code> (Bearer{" "}
+							<code className="font-mono text-xs">rx_live_...</code>)
+						</li>
+						<li>
 							<strong className="text-foreground">Header:</strong>{" "}
 							<code className="font-mono text-xs">
 								Authorization: Bearer &lt;your_mcp_token&gt;
@@ -110,7 +133,7 @@ export default function DocsPage() {
 				</section>
 
 				<section className="space-y-4">
-					<h2 className="font-semibold text-xl">Available MCP Tools (11)</h2>
+					<h2 className="font-semibold text-xl">Available MCP Tools (13)</h2>
 					<div className="grid gap-3 sm:grid-cols-2">
 						{MCP_TOOLS.map((tool) => (
 							<div className="rounded-xl border bg-card p-4" key={tool.name}>

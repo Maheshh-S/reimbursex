@@ -95,12 +95,24 @@ export function MarketingNavbar() {
 					</span>
 					<span>ReimburseX</span>
 				</Link>
-				<nav className="flex items-center gap-6 text-sm">
+				<nav className="flex items-center gap-4 text-sm sm:gap-6">
 					<Link
-						className="text-muted-foreground transition-colors hover:text-foreground"
+						className="hidden text-muted-foreground transition-colors hover:text-foreground sm:inline"
 						href="/welcome#how-it-works"
 					>
 						How it works
+					</Link>
+					<Link
+						className="text-muted-foreground transition-colors hover:text-foreground"
+						href="/docs"
+					>
+						Docs
+					</Link>
+					<Link
+						className="hidden text-muted-foreground transition-colors hover:text-foreground md:inline"
+						href="/tools/gstin-validator"
+					>
+						Free Tools
 					</Link>
 					<Link
 						className="text-muted-foreground transition-colors hover:text-foreground"
@@ -457,6 +469,30 @@ export function MarketingLanding() {
 					</Link>
 					<Link className="underline hover:text-foreground" href="/pricing">
 						Pricing
+					</Link>
+					<Link
+						className="underline hover:text-foreground"
+						href="/tools/gstin-validator"
+					>
+						GSTIN Validator
+					</Link>
+					<Link
+						className="underline hover:text-foreground"
+						href="/tools/fx-expense-calculator"
+					>
+						FX Calculator
+					</Link>
+					<Link
+						className="underline hover:text-foreground"
+						href="/compare/reimbursex-vs-expensify"
+					>
+						vs Expensify
+					</Link>
+					<Link
+						className="underline hover:text-foreground"
+						href="/solutions/startups"
+					>
+						For Startups
 					</Link>
 					<Link className="underline hover:text-foreground" href="/contact">
 						Contact
