@@ -74,4 +74,59 @@ export const settingsRouter = createTRPCRouter({
 			});
 			return { ok };
 		}),
+
+	getPolicies: orgProcedure.query(async ({ ctx }) => {
+		const row = await ctx.db.settings.findUnique({
+			where: { organizationId: ctx.organizationId },
+			select: {
+				receiptRequiredAbove: true,
+				enforceBudgetCap: true,
+				preventSelfApproval: true,
+			},
+		});
+		return {
+			receiptRequiredAbove:
+				row?.receiptRequiredAbove != null ? Number(row.receiptRequiredAbove) : null,
+			enforceBudgetCap: row?.enforceBudgetCap ?? false,
+			preventSelfApproval: row?.preventSelfApproval ?? true,
+		};
+	}),
+
+	updatePolicies: orgAdminProcedure
+		.input(
+			z.object({
+				receiptRequiredAbove: z.number().min(0).max(1_000_000).nullable(),
+				enforceBudgetCap: z.boolean(),
+				preventSelfApproval: z.boolean(),
+			}),
+		)
+		.mutation(async ({ ctx, input }) => {
+			const updated = await ctx.db.settings.upsert({
+				where: { organizationId: ctx.organizationId },
+				update: {
+					receiptRequiredAbove: input.receiptRequiredAbove,
+					enforceBudgetCap: input.enforceBudgetCap,
+					preventSelfApproval: input.preventSelfApproval,
+				},
+				create: {
+					organizationId: ctx.organizationId,
+					receiptRequiredAbove: input.receiptRequiredAbove,
+					enforceBudgetCap: input.enforceBudgetCap,
+					preventSelfApproval: input.preventSelfApproval,
+				},
+				select: {
+					receiptRequiredAbove: true,
+					enforceBudgetCap: true,
+					preventSelfApproval: true,
+				},
+			});
+			return {
+				receiptRequiredAbove:
+					updated.receiptRequiredAbove != null
+						? Number(updated.receiptRequiredAbove)
+						: null,
+				enforceBudgetCap: updated.enforceBudgetCap,
+				preventSelfApproval: updated.preventSelfApproval,
+			};
+		}),
 });

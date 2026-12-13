@@ -4,6 +4,11 @@ import { decryptBankingDetails } from "@reimbursex/encryption";
 import { z } from "zod";
 import { env } from "@/env";
 import { db } from "@/server/db";
+import {
+	extractGstinsFromTexts,
+	findPotentialDuplicateReports,
+	getCostUnitBudgetStatus,
+} from "@/server/modules/report/report-guards";
 import type { McpAuthContext } from "./auth";
 
 function formatInr(amount: number): string {
@@ -893,6 +898,158 @@ export function createReimburseXMcpServer(auth: McpAuthContext): McpServer {
 									amountInr: amount,
 									formatted: formatInr(amount),
 								})),
+							},
+							null,
+							2,
+						),
+					},
+				],
+			};
+		},
+	);
+
+	// ── 10. check_budget_status ─────────────────────────────────────────
+	server.registerTool(
+		"check_budget_status",
+		{
+			title: "Check Cost Center Budget & Org Policy",
+			description:
+				"Checks live Cost Center spend, remaining budget, and organization policy guardrails (receipt threshold, budget cap enforcement) before submitting an expense.",
+			inputSchema: {
+				costCenterId: z.string().optional(),
+			},
+		},
+		async ({ costCenterId }) => {
+			const settings = await db.settings.findUnique({
+				where: { organizationId: auth.organizationId },
+				select: {
+					receiptRequiredAbove: true,
+					enforceBudgetCap: true,
+					preventSelfApproval: true,
+				},
+			});
+			const costUnits = await db.costUnit.findMany({
+				where: {
+					organizationId: auth.organizationId,
+					...(costCenterId ? { id: costCenterId } : {}),
+				},
+				select: { id: true, tag: true, title: true },
+				orderBy: { tag: "asc" },
+			});
+			const statuses = await Promise.all(
+				costUnits.map((cu) =>
+					getCostUnitBudgetStatus(db, {
+						costUnitId: cu.id,
+						organizationId: auth.organizationId,
+					}),
+				),
+			);
+
+			return {
+				content: [
+					{
+						type: "text",
+						text: JSON.stringify(
+							{
+								organization: auth.organizationName,
+								policies: {
+									receiptRequiredAboveInr:
+										settings?.receiptRequiredAbove != null
+											? Number(settings.receiptRequiredAbove)
+											: null,
+									enforceBudgetCap: settings?.enforceBudgetCap ?? false,
+									preventSelfApproval: settings?.preventSelfApproval ?? true,
+								},
+								costCenters: statuses.filter(Boolean),
+							},
+							null,
+							2,
+						),
+					},
+				],
+			};
+		},
+	);
+
+	// ── 11. audit_pending_claims ────────────────────────────────────────
+	server.registerTool(
+		"audit_pending_claims",
+		{
+			title: "Audit Pending Expense Claims",
+			description:
+				"Scans all PENDING_APPROVAL claims in the workspace for duplicate amounts/files, missing receipt attachments above policy threshold, and 15-character Indian GSTIN checksum validity.",
+			inputSchema: {},
+		},
+		async () => {
+			const settings = await db.settings.findUnique({
+				where: { organizationId: auth.organizationId },
+				select: { receiptRequiredAbove: true },
+			});
+			const receiptThreshold =
+				settings?.receiptRequiredAbove != null
+					? Number(settings.receiptRequiredAbove)
+					: null;
+
+			const pending = await db.report.findMany({
+				where: {
+					organizationId: auth.organizationId,
+					status: "PENDING_APPROVAL",
+				},
+				include: {
+					owner: { select: { name: true, email: true } },
+					costUnit: { select: { tag: true, title: true } },
+					expenses: { include: { attachments: true } },
+				},
+				orderBy: { createdAt: "desc" },
+				take: 25,
+			});
+
+			const findings = await Promise.all(
+				pending.map(async (report) => {
+					const total = report.expenses.reduce((s, e) => s + Number(e.amount), 0);
+					const duplicates = await findPotentialDuplicateReports(db, {
+						organizationId: auth.organizationId,
+						reportId: report.id,
+						expenses: report.expenses,
+					});
+					const gstins = extractGstinsFromTexts([
+						report.title,
+						report.description,
+						...report.expenses.map((e) => e.description),
+					]);
+					const missingReceipts =
+						receiptThreshold != null
+							? report.expenses.filter(
+									(e) =>
+										e.type === "RECEIPT" &&
+										Number(e.amount) >= receiptThreshold &&
+										e.attachments.length === 0,
+								).length
+							: 0;
+
+					return {
+						reportId: report.id,
+						tag: report.tag,
+						title: report.title,
+						owner: report.owner.name,
+						costCenter: `${report.costUnit.tag} · ${report.costUnit.title}`,
+						totalFormatted: formatInr(total),
+						duplicateMatches: duplicates,
+						gstins,
+						missingReceiptsCount: missingReceipts,
+					};
+				}),
+			);
+
+			return {
+				content: [
+					{
+						type: "text",
+						text: JSON.stringify(
+							{
+								organization: auth.organizationName,
+								pendingCount: findings.length,
+								findings,
 							},
 							null,
 							2,

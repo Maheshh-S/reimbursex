@@ -2475,7 +2475,10 @@ export const SettingsScalarFieldEnum = {
   dailyFoodAllowance: 'dailyFoodAllowance',
   breakfastDeduction: 'breakfastDeduction',
   lunchDeduction: 'lunchDeduction',
-  dinnerDeduction: 'dinnerDeduction'
+  dinnerDeduction: 'dinnerDeduction',
+  receiptRequiredAbove: 'receiptRequiredAbove',
+  enforceBudgetCap: 'enforceBudgetCap',
+  preventSelfApproval: 'preventSelfApproval'
 } as const
 
 export type SettingsScalarFieldEnum = (typeof SettingsScalarFieldEnum)[keyof typeof SettingsScalarFieldEnum]

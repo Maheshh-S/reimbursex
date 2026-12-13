@@ -103,6 +103,6 @@ describe("createEmailer", () => {
 			title: "Dienstreise Berlin",
 		});
 
-		expect(sentPayload().html).toContain("support@maheshs.site");
+		expect(sentPayload().html).toContain("contact@maheshs.site");
 	});
 });

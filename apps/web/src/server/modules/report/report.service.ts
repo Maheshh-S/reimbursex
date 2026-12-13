@@ -6,6 +6,7 @@ import { env } from "@/env";
 import { isOrganizationAdminRole } from "@/lib/organization";
 import type { createReportSchema } from "@/lib/validators";
 import { type AuditRepository, auditRepository } from "@/server/modules/audit";
+import { getCostUnitBudgetStatus } from "@/server/modules/report/report-guards";
 import {
 	isTransientContentionError,
 	mapPrismaError,
@@ -353,6 +354,59 @@ export function createReportService(deps: {
 				});
 			}
 
+			const policySettings = await ctx.db.settings.findUnique({
+				where: { organizationId: ctx.organizationId },
+				select: { receiptRequiredAbove: true, enforceBudgetCap: true },
+			});
+			if (
+				policySettings?.receiptRequiredAbove != null ||
+				policySettings?.enforceBudgetCap
+			) {
+				const reportExpenses = await ctx.db.expense.findMany({
+					where: { reportId: report.id },
+					select: {
+						type: true,
+						amount: true,
+						_count: { select: { attachments: true } },
+					},
+				});
+
+				if (policySettings.receiptRequiredAbove != null) {
+					const threshold = Number(policySettings.receiptRequiredAbove);
+					const missingReceipt = reportExpenses.find(
+						(exp) =>
+							exp.type === "RECEIPT" &&
+							Number(exp.amount) >= threshold &&
+							exp._count.attachments === 0,
+					);
+					if (missingReceipt) {
+						throw new TRPCError({
+							code: "BAD_REQUEST",
+							message: `Receipt attachment is required for expenses of ₹${threshold.toLocaleString("en-IN")} or more.`,
+						});
+					}
+				}
+
+				if (policySettings.enforceBudgetCap) {
+					const budgetStatus = await getCostUnitBudgetStatus(ctx.db, {
+						costUnitId: report.costUnitId,
+						organizationId: ctx.organizationId,
+					});
+					if (budgetStatus?.budgetLimit != null) {
+						const reportTotal = reportExpenses.reduce(
+							(sum, exp) => sum + Number(exp.amount),
+							0,
+						);
+						if (budgetStatus.currentSpend + reportTotal > budgetStatus.budgetLimit) {
+							throw new TRPCError({
+								code: "BAD_REQUEST",
+								message: `Submitting this report (₹${reportTotal.toLocaleString("en-IN")}) exceeds the Cost Center "${budgetStatus.title}" budget cap of ₹${budgetStatus.budgetLimit.toLocaleString("en-IN")}.`,
+							});
+						}
+					}
+				}
+			}
+
 			await transact(ctx.db, async (db) => {
 				const snapshotted = await repo.snapshotBankingDetails(db, {
 					reportId: report.id,
@@ -420,6 +474,33 @@ export function createReportService(deps: {
 				});
 			if (requiresSnapshot && !report.bankingDetailsId) {
 				throw missingBankingDetailsError();
+			}
+
+			if (
+				report.ownerId === ctx.userId &&
+				(input.status === ReportStatus.ACCEPTED ||
+					input.status === ReportStatus.PAID)
+			) {
+				const policy = await ctx.db.settings.findUnique({
+					where: { organizationId: ctx.organizationId },
+					select: { preventSelfApproval: true },
+				});
+				if (policy?.preventSelfApproval) {
+					const otherAdmins = await ctx.db.member.count({
+						where: {
+							organizationId: ctx.organizationId,
+							userId: { not: ctx.userId },
+							role: { in: ["owner", "admin"] },
+						},
+					});
+					if (otherAdmins > 0) {
+						throw new TRPCError({
+							code: "FORBIDDEN",
+							message:
+								"Self-approval is disabled for this workspace. Another admin must approve or mark this report paid.",
+						});
+					}
+				}
 			}
 
 			const updated = await transact(ctx.db, async (db) => {

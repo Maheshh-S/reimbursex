@@ -27,7 +27,7 @@ export const ROUTES = {
 
 	USER_REPORTS_LIST: () => "/reports",
 	USER_REPORT_DETAILS: (reportId: string) => `/reports/${reportId}`,
-	USER_DASHBOARD: () => "/",
+	USER_DASHBOARD: () => "/dashboard",
 	MCP: () => "/mcp",
 
 	AUTH: () => "/auth",

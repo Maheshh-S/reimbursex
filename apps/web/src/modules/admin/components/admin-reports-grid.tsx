@@ -27,10 +27,18 @@ import {
 	getCoreRowModel,
 	useReactTable,
 } from "@tanstack/react-table";
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import {
+	CheckCheckIcon,
+	ChevronLeftIcon,
+	ChevronRightIcon,
+	DownloadIcon,
+	IndianRupeeIcon,
+	XIcon,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
 import type React from "react";
 import { useMemo, useState } from "react";
+import { toast } from "sonner";
 import { COST_UNIT_COLORS } from "@/lib/colors/cost-units";
 import { cn } from "@/lib/utils";
 import { api } from "@/trpc/react";
@@ -147,10 +155,106 @@ function AdminReportsGrid({
 	});
 
 	const visibleColumnCount = grid.getVisibleFlatColumns().length;
+	const selectedRows = grid.getSelectedRowModel().rows;
+	const selectedIds = selectedRows.map((row) => row.original.id);
+	const utils = api.useUtils();
+	const bulkMutation = api.report.bulkTransition.useMutation({
+		onSuccess: (res) => {
+			setRowSelection({});
+			void utils.report.list.invalidate();
+			if (res.updatedCount > 0) {
+				toast.success(
+					`Updated ${res.updatedCount} report${res.updatedCount === 1 ? "" : "s"}${res.skippedCount > 0 ? ` (${res.skippedCount} skipped)` : ""}.`,
+				);
+			} else if (res.errors.length > 0) {
+				toast.error(res.errors[0]);
+			}
+		},
+		onError: (err) => toast.error(err.message),
+	});
+
+	function exportSelectedCsv() {
+		const header = [
+			"Tag",
+			"Title",
+			"Status",
+			"Owner",
+			"Cost Center",
+			"Amount (INR)",
+		];
+		const lines = selectedRows.map((row) => {
+			const r = row.original;
+			return [
+				`#${r.tag}`,
+				`"${r.title.replaceAll('"', '""')}"`,
+				r.status,
+				`"${r.owner.name.replaceAll('"', '""')}"`,
+				`"${r.costUnit.tag} ${r.costUnit.title.replaceAll('"', '""')}"`,
+				r.sum,
+			].join(",");
+		});
+		const csv = [header.join(","), ...lines].join("\n");
+		const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+		const url = URL.createObjectURL(blob);
+		const link = document.createElement("a");
+		link.href = url;
+		link.download = `reimbursex-selected-reports.csv`;
+		link.click();
+		URL.revokeObjectURL(url);
+	}
 
 	return (
 		<div className={className} data-slot="admin-reports-grid" {...props}>
 			<AdminReportsGridToolbar className="container" table={grid} />
+			{selectedIds.length > 0 ? (
+				<div className="container mb-3">
+					<div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-muted/40 px-4 py-2.5 text-sm">
+						<span className="font-medium">
+							{selectedIds.length} report{selectedIds.length === 1 ? "" : "s"} selected
+						</span>
+						<div className="flex flex-wrap items-center gap-2">
+							<Button
+								disabled={bulkMutation.isPending}
+								onClick={() =>
+									bulkMutation.mutate({ ids: selectedIds, status: "ACCEPTED" })
+								}
+								size="sm"
+								variant="outline"
+							>
+								<CheckCheckIcon className="size-3.5" />
+								Approve Selected
+							</Button>
+							<Button
+								disabled={bulkMutation.isPending}
+								onClick={() => {
+									const ref = window.prompt(
+										"Optional batch UTR / payout reference for all selected reports:",
+										"",
+									);
+									if (ref === null) return;
+									bulkMutation.mutate({
+										ids: selectedIds,
+										status: "PAID",
+										payoutReference: ref.trim() || undefined,
+									});
+								}}
+								size="sm"
+							>
+								<IndianRupeeIcon className="size-3.5" />
+								Mark Selected Paid
+							</Button>
+							<Button onClick={exportSelectedCsv} size="sm" variant="outline">
+								<DownloadIcon className="size-3.5" />
+								Export CSV
+							</Button>
+							<Button onClick={() => setRowSelection({})} size="sm" variant="ghost">
+								<XIcon className="size-3.5" />
+								Clear
+							</Button>
+						</div>
+					</div>
+				</div>
+			) : null}
 			<Grid
 				className={cn("border-t data-[loading=true]:opacity-50")}
 				data-loading={reportsQuery.isFetching}

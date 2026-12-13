@@ -7,6 +7,7 @@ import { NuqsAdapter } from "nuqs/adapters/next/app";
 
 import type * as React from "react";
 import { useCallback } from "react";
+import { NavigationProgress } from "./navigation-progress";
 
 export function Providers({
 	children,
@@ -21,6 +22,7 @@ export function Providers({
 				forcedTheme="light"
 				{...props}
 			>
+				<NavigationProgress />
 				{/* One provider for every tooltip: they open without delay, and once
 				    one is open its neighbours open instantly too. */}
 				<TooltipProvider>

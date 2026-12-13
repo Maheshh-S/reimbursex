@@ -12,12 +12,32 @@ import { PublicEnvScript } from "@/lib/runtime-env/public-env-script";
 import { TRPCReactProvider } from "@/trpc/react";
 
 export const metadata: Metadata = {
-	metadataBase: new URL(process.env.BETTER_AUTH_URL ?? "http://localhost:3000"),
+	metadataBase: new URL(
+		process.env.BETTER_AUTH_URL ?? "https://reimbursex.maheshs.tech",
+	),
 	title: {
-		default: "ReimburseX",
+		default: "ReimburseX — Indian INR Expense & Reimbursement SaaS on Claude MCP",
 		template: "%s | ReimburseX",
 	},
-	description: "Expense reports for student initiatives",
+	description:
+		"Multi-tenant Indian INR expense & reimbursement SaaS powered by Streamable HTTP MCP. Submit GST bills via Claude or Cursor, verify receipts, enforce Cost Center budgets, and settle in one scan via UPI QR.",
+	keywords: [
+		"ReimburseX",
+		"Indian expense management",
+		"INR reimbursement SaaS",
+		"MCP expense server",
+		"Claude MCP finance",
+		"UPI QR reimbursement",
+		"GSTIN validation",
+		"college club reimbursement",
+	],
+	alternates: {
+		canonical: "/",
+	},
+	robots: {
+		index: true,
+		follow: true,
+	},
 	icons: {
 		icon: [
 			{
@@ -34,10 +54,19 @@ export const metadata: Metadata = {
 		apple: "/icons/ReimburseX-icon-light-filled.svg",
 	},
 	openGraph: {
-		title: "ReimburseX",
-		description: "Expense reports for student initiatives",
+		title: "ReimburseX — Indian INR Expense & Reimbursement SaaS on Claude MCP",
+		description:
+			"Submit GST bills via Claude or Cursor, verify receipts, enforce Cost Center budgets, and settle in one scan via UPI QR.",
 		images: ["/assets/reimbursex-logo-woodmark.png"],
 		type: "website",
+		siteName: "ReimburseX",
+	},
+	twitter: {
+		card: "summary_large_image",
+		title: "ReimburseX — Indian INR Expense & Reimbursement SaaS on Claude MCP",
+		description:
+			"Submit GST bills via Claude or Cursor, verify receipts, enforce Cost Center budgets, and settle in one scan via UPI QR.",
+		images: ["/assets/reimbursex-logo-woodmark.png"],
 	},
 };
 

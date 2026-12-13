@@ -10,10 +10,13 @@ import {
 	Separator,
 } from "@reimbursex/ui";
 import { format } from "date-fns";
-import { CalendarIcon } from "lucide-react";
+import { CalendarIcon, DownloadIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type * as React from "react";
+import { useState } from "react";
+import { toast } from "sonner";
 import { cn } from "@/lib/utils";
+import { api } from "@/trpc/react";
 import { useReportingStore } from "../state/reporting.store";
 
 function ReportingHeader({
@@ -21,6 +24,76 @@ function ReportingHeader({
 	...props
 }: React.ComponentProps<"section">) {
 	const t = useTranslations("modules.reporting.header");
+	const dates = useReportingStore((state) => state.dates);
+	const [isExporting, setIsExporting] = useState(false);
+	const utils = api.useUtils();
+
+	async function handleExportCsv() {
+		setIsExporting(true);
+		try {
+			const rows = await utils.reporting.export.fetch({
+				filters:
+					dates?.start && dates?.end
+						? {
+								logic: "and",
+								rules: [
+									{
+										field: "createdAt",
+										op: "between",
+										value: {
+											start: dates.start,
+											end: dates.end,
+										},
+									},
+								],
+							}
+						: undefined,
+			});
+			if (!rows.length) {
+				toast.info("No expense rows found for the selected date range.");
+				return;
+			}
+			const headers = [
+				"Report Tag",
+				"Report Title",
+				"Status",
+				"Owner",
+				"Cost Center",
+				"Expense Type",
+				"Description",
+				"Start Date",
+				"End Date",
+				"Amount (INR)",
+			];
+			const csvLines = rows.map((row) =>
+				[
+					`#${row.reportTag}`,
+					`"${row.reportTitle.replaceAll('"', '""')}"`,
+					row.reportStatus,
+					`"${row.ownerName.replaceAll('"', '""')}"`,
+					`"${row.costUnitTitle.replaceAll('"', '""')}"`,
+					row.expenseType,
+					`"${(row.expenseDescription ?? "").replaceAll('"', '""')}"`,
+					new Date(row.expenseStartDate).toISOString().slice(0, 10),
+					new Date(row.expenseEndDate).toISOString().slice(0, 10),
+					row.expenseAmount,
+				].join(","),
+			);
+			const csv = [headers.join(","), ...csvLines].join("\n");
+			const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+			const url = URL.createObjectURL(blob);
+			const link = document.createElement("a");
+			link.href = url;
+			link.download = `reimbursex-accounting-export.csv`;
+			link.click();
+			URL.revokeObjectURL(url);
+			toast.success(`Exported ${rows.length} accounting rows`);
+		} catch {
+			toast.error("Failed to export accounting CSV");
+		} finally {
+			setIsExporting(false);
+		}
+	}
 
 	return (
 		<section
@@ -32,7 +105,10 @@ function ReportingHeader({
 				<h1 className="font-semibold text-2xl text-slate-800">{t("title")}</h1>
 				<div className="flex items-center justify-center gap-4">
 					<DatePickerWithRange />
-					<Button disabled>{t("exportButton")}</Button>
+					<Button disabled={isExporting} onClick={handleExportCsv} variant="outline">
+						<DownloadIcon className="size-4" />
+						{isExporting ? "Exporting…" : t("exportButton")}
+					</Button>
 				</div>
 			</div>
 

@@ -202,4 +202,64 @@ export const reportRouter = createTRPCRouter({
 	exportToPdf: reportProcedure("read").mutation(({ ctx }) =>
 		reportService.exportToPdf(toReportServiceContext(ctx), ctx.report),
 	),
+
+	bulkTransition: orgAdminProcedure
+		.input(
+			z.object({
+				ids: z.array(z.string().min(1)).min(1).max(50),
+				status: z.enum(["ACCEPTED", "PAID"]),
+				payoutReference: z.string().trim().max(120).optional(),
+			}),
+		)
+		.mutation(async ({ ctx, input }) => {
+			let updatedCount = 0;
+			let skippedCount = 0;
+			const errors: string[] = [];
+
+			for (const id of input.ids) {
+				const report = await ctx.db.report.findFirst({
+					where: { id, organizationId: ctx.organizationId },
+					include: {
+						owner: {
+							select: {
+								id: true,
+								name: true,
+								email: true,
+								image: true,
+								preferences: { select: { notifications: true } },
+							},
+						},
+						costUnit: { select: { id: true, tag: true, title: true } },
+						bankingDetails: true,
+						bankingSnapshot: true,
+					},
+				});
+
+				if (!report) {
+					skippedCount++;
+					continue;
+				}
+
+				try {
+					await reportService.transition(toReportServiceContext(ctx), report, {
+						status: input.status,
+						notify: true,
+					});
+					if (input.status === "PAID" && input.payoutReference) {
+						await ctx.db.report.update({
+							where: { id: report.id },
+							data: { payoutReference: input.payoutReference },
+						});
+					}
+					updatedCount++;
+				} catch (err) {
+					skippedCount++;
+					errors.push(
+						`#${report.tag}: ${err instanceof Error ? err.message : "Failed"}`,
+					);
+				}
+			}
+
+			return { updatedCount, skippedCount, errors };
+		}),
 });

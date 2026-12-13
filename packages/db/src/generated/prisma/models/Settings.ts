@@ -32,6 +32,7 @@ export type SettingsAvgAggregateOutputType = {
   breakfastDeduction: runtime.Decimal | null
   lunchDeduction: runtime.Decimal | null
   dinnerDeduction: runtime.Decimal | null
+  receiptRequiredAbove: runtime.Decimal | null
 }
 
 export type SettingsSumAggregateOutputType = {
@@ -40,6 +41,7 @@ export type SettingsSumAggregateOutputType = {
   breakfastDeduction: runtime.Decimal | null
   lunchDeduction: runtime.Decimal | null
   dinnerDeduction: runtime.Decimal | null
+  receiptRequiredAbove: runtime.Decimal | null
 }
 
 export type SettingsMinAggregateOutputType = {
@@ -55,6 +57,9 @@ export type SettingsMinAggregateOutputType = {
   breakfastDeduction: runtime.Decimal | null
   lunchDeduction: runtime.Decimal | null
   dinnerDeduction: runtime.Decimal | null
+  receiptRequiredAbove: runtime.Decimal | null
+  enforceBudgetCap: boolean | null
+  preventSelfApproval: boolean | null
 }
 
 export type SettingsMaxAggregateOutputType = {
@@ -70,6 +75,9 @@ export type SettingsMaxAggregateOutputType = {
   breakfastDeduction: runtime.Decimal | null
   lunchDeduction: runtime.Decimal | null
   dinnerDeduction: runtime.Decimal | null
+  receiptRequiredAbove: runtime.Decimal | null
+  enforceBudgetCap: boolean | null
+  preventSelfApproval: boolean | null
 }
 
 export type SettingsCountAggregateOutputType = {
@@ -85,6 +93,9 @@ export type SettingsCountAggregateOutputType = {
   breakfastDeduction: number
   lunchDeduction: number
   dinnerDeduction: number
+  receiptRequiredAbove: number
+  enforceBudgetCap: number
+  preventSelfApproval: number
   _all: number
 }
 
@@ -95,6 +106,7 @@ export type SettingsAvgAggregateInputType = {
   breakfastDeduction?: true
   lunchDeduction?: true
   dinnerDeduction?: true
+  receiptRequiredAbove?: true
 }
 
 export type SettingsSumAggregateInputType = {
@@ -103,6 +115,7 @@ export type SettingsSumAggregateInputType = {
   breakfastDeduction?: true
   lunchDeduction?: true
   dinnerDeduction?: true
+  receiptRequiredAbove?: true
 }
 
 export type SettingsMinAggregateInputType = {
@@ -118,6 +131,9 @@ export type SettingsMinAggregateInputType = {
   breakfastDeduction?: true
   lunchDeduction?: true
   dinnerDeduction?: true
+  receiptRequiredAbove?: true
+  enforceBudgetCap?: true
+  preventSelfApproval?: true
 }
 
 export type SettingsMaxAggregateInputType = {
@@ -133,6 +149,9 @@ export type SettingsMaxAggregateInputType = {
   breakfastDeduction?: true
   lunchDeduction?: true
   dinnerDeduction?: true
+  receiptRequiredAbove?: true
+  enforceBudgetCap?: true
+  preventSelfApproval?: true
 }
 
 export type SettingsCountAggregateInputType = {
@@ -148,6 +167,9 @@ export type SettingsCountAggregateInputType = {
   breakfastDeduction?: true
   lunchDeduction?: true
   dinnerDeduction?: true
+  receiptRequiredAbove?: true
+  enforceBudgetCap?: true
+  preventSelfApproval?: true
   _all?: true
 }
 
@@ -250,6 +272,9 @@ export type SettingsGroupByOutputType = {
   breakfastDeduction: runtime.Decimal
   lunchDeduction: runtime.Decimal
   dinnerDeduction: runtime.Decimal
+  receiptRequiredAbove: runtime.Decimal | null
+  enforceBudgetCap: boolean
+  preventSelfApproval: boolean
   _count: SettingsCountAggregateOutputType | null
   _avg: SettingsAvgAggregateOutputType | null
   _sum: SettingsSumAggregateOutputType | null
@@ -288,6 +313,9 @@ export type SettingsWhereInput = {
   breakfastDeduction?: Prisma.DecimalFilter<"Settings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   lunchDeduction?: Prisma.DecimalFilter<"Settings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   dinnerDeduction?: Prisma.DecimalFilter<"Settings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receiptRequiredAbove?: Prisma.DecimalNullableFilter<"Settings"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  enforceBudgetCap?: Prisma.BoolFilter<"Settings"> | boolean
+  preventSelfApproval?: Prisma.BoolFilter<"Settings"> | boolean
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
 }
 
@@ -304,6 +332,9 @@ export type SettingsOrderByWithRelationInput = {
   breakfastDeduction?: Prisma.SortOrder
   lunchDeduction?: Prisma.SortOrder
   dinnerDeduction?: Prisma.SortOrder
+  receiptRequiredAbove?: Prisma.SortOrderInput | Prisma.SortOrder
+  enforceBudgetCap?: Prisma.SortOrder
+  preventSelfApproval?: Prisma.SortOrder
   organization?: Prisma.OrganizationOrderByWithRelationInput
 }
 
@@ -323,6 +354,9 @@ export type SettingsWhereUniqueInput = Prisma.AtLeast<{
   breakfastDeduction?: Prisma.DecimalFilter<"Settings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   lunchDeduction?: Prisma.DecimalFilter<"Settings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   dinnerDeduction?: Prisma.DecimalFilter<"Settings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receiptRequiredAbove?: Prisma.DecimalNullableFilter<"Settings"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  enforceBudgetCap?: Prisma.BoolFilter<"Settings"> | boolean
+  preventSelfApproval?: Prisma.BoolFilter<"Settings"> | boolean
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
 }, "id" | "organizationId">
 
@@ -339,6 +373,9 @@ export type SettingsOrderByWithAggregationInput = {
   breakfastDeduction?: Prisma.SortOrder
   lunchDeduction?: Prisma.SortOrder
   dinnerDeduction?: Prisma.SortOrder
+  receiptRequiredAbove?: Prisma.SortOrderInput | Prisma.SortOrder
+  enforceBudgetCap?: Prisma.SortOrder
+  preventSelfApproval?: Prisma.SortOrder
   _count?: Prisma.SettingsCountOrderByAggregateInput
   _avg?: Prisma.SettingsAvgOrderByAggregateInput
   _max?: Prisma.SettingsMaxOrderByAggregateInput
@@ -362,6 +399,9 @@ export type SettingsScalarWhereWithAggregatesInput = {
   breakfastDeduction?: Prisma.DecimalWithAggregatesFilter<"Settings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   lunchDeduction?: Prisma.DecimalWithAggregatesFilter<"Settings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   dinnerDeduction?: Prisma.DecimalWithAggregatesFilter<"Settings"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receiptRequiredAbove?: Prisma.DecimalNullableWithAggregatesFilter<"Settings"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  enforceBudgetCap?: Prisma.BoolWithAggregatesFilter<"Settings"> | boolean
+  preventSelfApproval?: Prisma.BoolWithAggregatesFilter<"Settings"> | boolean
 }
 
 export type SettingsCreateInput = {
@@ -376,6 +416,9 @@ export type SettingsCreateInput = {
   breakfastDeduction?: runtime.Decimal | runtime.DecimalJsLike | number | string
   lunchDeduction?: runtime.Decimal | runtime.DecimalJsLike | number | string
   dinnerDeduction?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receiptRequiredAbove?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  enforceBudgetCap?: boolean
+  preventSelfApproval?: boolean
   organization: Prisma.OrganizationCreateNestedOneWithoutSettingsInput
 }
 
@@ -392,6 +435,9 @@ export type SettingsUncheckedCreateInput = {
   breakfastDeduction?: runtime.Decimal | runtime.DecimalJsLike | number | string
   lunchDeduction?: runtime.Decimal | runtime.DecimalJsLike | number | string
   dinnerDeduction?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receiptRequiredAbove?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  enforceBudgetCap?: boolean
+  preventSelfApproval?: boolean
 }
 
 export type SettingsUpdateInput = {
@@ -406,6 +452,9 @@ export type SettingsUpdateInput = {
   breakfastDeduction?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   lunchDeduction?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   dinnerDeduction?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receiptRequiredAbove?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  enforceBudgetCap?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  preventSelfApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutSettingsNestedInput
 }
 
@@ -422,6 +471,9 @@ export type SettingsUncheckedUpdateInput = {
   breakfastDeduction?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   lunchDeduction?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   dinnerDeduction?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receiptRequiredAbove?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  enforceBudgetCap?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  preventSelfApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type SettingsCreateManyInput = {
@@ -437,6 +489,9 @@ export type SettingsCreateManyInput = {
   breakfastDeduction?: runtime.Decimal | runtime.DecimalJsLike | number | string
   lunchDeduction?: runtime.Decimal | runtime.DecimalJsLike | number | string
   dinnerDeduction?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receiptRequiredAbove?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  enforceBudgetCap?: boolean
+  preventSelfApproval?: boolean
 }
 
 export type SettingsUpdateManyMutationInput = {
@@ -451,6 +506,9 @@ export type SettingsUpdateManyMutationInput = {
   breakfastDeduction?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   lunchDeduction?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   dinnerDeduction?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receiptRequiredAbove?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  enforceBudgetCap?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  preventSelfApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type SettingsUncheckedUpdateManyInput = {
@@ -466,6 +524,9 @@ export type SettingsUncheckedUpdateManyInput = {
   breakfastDeduction?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   lunchDeduction?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   dinnerDeduction?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receiptRequiredAbove?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  enforceBudgetCap?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  preventSelfApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type SettingsNullableScalarRelationFilter = {
@@ -486,6 +547,9 @@ export type SettingsCountOrderByAggregateInput = {
   breakfastDeduction?: Prisma.SortOrder
   lunchDeduction?: Prisma.SortOrder
   dinnerDeduction?: Prisma.SortOrder
+  receiptRequiredAbove?: Prisma.SortOrder
+  enforceBudgetCap?: Prisma.SortOrder
+  preventSelfApproval?: Prisma.SortOrder
 }
 
 export type SettingsAvgOrderByAggregateInput = {
@@ -494,6 +558,7 @@ export type SettingsAvgOrderByAggregateInput = {
   breakfastDeduction?: Prisma.SortOrder
   lunchDeduction?: Prisma.SortOrder
   dinnerDeduction?: Prisma.SortOrder
+  receiptRequiredAbove?: Prisma.SortOrder
 }
 
 export type SettingsMaxOrderByAggregateInput = {
@@ -509,6 +574,9 @@ export type SettingsMaxOrderByAggregateInput = {
   breakfastDeduction?: Prisma.SortOrder
   lunchDeduction?: Prisma.SortOrder
   dinnerDeduction?: Prisma.SortOrder
+  receiptRequiredAbove?: Prisma.SortOrder
+  enforceBudgetCap?: Prisma.SortOrder
+  preventSelfApproval?: Prisma.SortOrder
 }
 
 export type SettingsMinOrderByAggregateInput = {
@@ -524,6 +592,9 @@ export type SettingsMinOrderByAggregateInput = {
   breakfastDeduction?: Prisma.SortOrder
   lunchDeduction?: Prisma.SortOrder
   dinnerDeduction?: Prisma.SortOrder
+  receiptRequiredAbove?: Prisma.SortOrder
+  enforceBudgetCap?: Prisma.SortOrder
+  preventSelfApproval?: Prisma.SortOrder
 }
 
 export type SettingsSumOrderByAggregateInput = {
@@ -532,6 +603,7 @@ export type SettingsSumOrderByAggregateInput = {
   breakfastDeduction?: Prisma.SortOrder
   lunchDeduction?: Prisma.SortOrder
   dinnerDeduction?: Prisma.SortOrder
+  receiptRequiredAbove?: Prisma.SortOrder
 }
 
 export type SettingsCreateNestedOneWithoutOrganizationInput = {
@@ -578,6 +650,9 @@ export type SettingsCreateWithoutOrganizationInput = {
   breakfastDeduction?: runtime.Decimal | runtime.DecimalJsLike | number | string
   lunchDeduction?: runtime.Decimal | runtime.DecimalJsLike | number | string
   dinnerDeduction?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receiptRequiredAbove?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  enforceBudgetCap?: boolean
+  preventSelfApproval?: boolean
 }
 
 export type SettingsUncheckedCreateWithoutOrganizationInput = {
@@ -592,6 +667,9 @@ export type SettingsUncheckedCreateWithoutOrganizationInput = {
   breakfastDeduction?: runtime.Decimal | runtime.DecimalJsLike | number | string
   lunchDeduction?: runtime.Decimal | runtime.DecimalJsLike | number | string
   dinnerDeduction?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  receiptRequiredAbove?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  enforceBudgetCap?: boolean
+  preventSelfApproval?: boolean
 }
 
 export type SettingsCreateOrConnectWithoutOrganizationInput = {
@@ -622,6 +700,9 @@ export type SettingsUpdateWithoutOrganizationInput = {
   breakfastDeduction?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   lunchDeduction?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   dinnerDeduction?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receiptRequiredAbove?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  enforceBudgetCap?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  preventSelfApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type SettingsUncheckedUpdateWithoutOrganizationInput = {
@@ -636,6 +717,9 @@ export type SettingsUncheckedUpdateWithoutOrganizationInput = {
   breakfastDeduction?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   lunchDeduction?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   dinnerDeduction?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  receiptRequiredAbove?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  enforceBudgetCap?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  preventSelfApproval?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -653,6 +737,9 @@ export type SettingsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   breakfastDeduction?: boolean
   lunchDeduction?: boolean
   dinnerDeduction?: boolean
+  receiptRequiredAbove?: boolean
+  enforceBudgetCap?: boolean
+  preventSelfApproval?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["settings"]>
 
@@ -669,6 +756,9 @@ export type SettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   breakfastDeduction?: boolean
   lunchDeduction?: boolean
   dinnerDeduction?: boolean
+  receiptRequiredAbove?: boolean
+  enforceBudgetCap?: boolean
+  preventSelfApproval?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["settings"]>
 
@@ -685,6 +775,9 @@ export type SettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   breakfastDeduction?: boolean
   lunchDeduction?: boolean
   dinnerDeduction?: boolean
+  receiptRequiredAbove?: boolean
+  enforceBudgetCap?: boolean
+  preventSelfApproval?: boolean
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["settings"]>
 
@@ -701,9 +794,12 @@ export type SettingsSelectScalar = {
   breakfastDeduction?: boolean
   lunchDeduction?: boolean
   dinnerDeduction?: boolean
+  receiptRequiredAbove?: boolean
+  enforceBudgetCap?: boolean
+  preventSelfApproval?: boolean
 }
 
-export type SettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "kilometerRate" | "reviewerEmail" | "webhookUrl" | "costUnitInfoUrl" | "createdAt" | "updatedAt" | "dailyFoodAllowance" | "breakfastDeduction" | "lunchDeduction" | "dinnerDeduction", ExtArgs["result"]["settings"]>
+export type SettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "organizationId" | "kilometerRate" | "reviewerEmail" | "webhookUrl" | "costUnitInfoUrl" | "createdAt" | "updatedAt" | "dailyFoodAllowance" | "breakfastDeduction" | "lunchDeduction" | "dinnerDeduction" | "receiptRequiredAbove" | "enforceBudgetCap" | "preventSelfApproval", ExtArgs["result"]["settings"]>
 export type SettingsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }
@@ -732,6 +828,9 @@ export type $SettingsPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     breakfastDeduction: runtime.Decimal
     lunchDeduction: runtime.Decimal
     dinnerDeduction: runtime.Decimal
+    receiptRequiredAbove: runtime.Decimal | null
+    enforceBudgetCap: boolean
+    preventSelfApproval: boolean
   }, ExtArgs["result"]["settings"]>
   composites: {}
 }
@@ -1168,6 +1267,9 @@ export interface SettingsFieldRefs {
   readonly breakfastDeduction: Prisma.FieldRef<"Settings", 'Decimal'>
   readonly lunchDeduction: Prisma.FieldRef<"Settings", 'Decimal'>
   readonly dinnerDeduction: Prisma.FieldRef<"Settings", 'Decimal'>
+  readonly receiptRequiredAbove: Prisma.FieldRef<"Settings", 'Decimal'>
+  readonly enforceBudgetCap: Prisma.FieldRef<"Settings", 'Boolean'>
+  readonly preventSelfApproval: Prisma.FieldRef<"Settings", 'Boolean'>
 }
     
 

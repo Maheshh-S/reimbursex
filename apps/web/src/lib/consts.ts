@@ -1,7 +1,7 @@
 import type { CostUnitStatus } from "@reimbursex/db";
 
 export const ROUTES = {
-	USER_DASHBOARD: "/",
+	USER_DASHBOARD: "/dashboard",
 	AUTH: "/auth",
 	ACCEPT_INVITATION: (id: string) => `/accept-invitation/${id}`,
 	REPORT_DETAIL: (id: string) => `/reports/${id}`,

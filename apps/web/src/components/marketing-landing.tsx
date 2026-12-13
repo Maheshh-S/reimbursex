@@ -188,6 +188,62 @@ export function PricingSection() {
 	);
 }
 
+const STRUCTURED_DATA = {
+	"@context": "https://schema.org",
+	"@graph": [
+		{
+			"@type": "SoftwareApplication",
+			name: "ReimburseX",
+			applicationCategory: "BusinessApplication",
+			operatingSystem: "Web",
+			url: "https://reimbursex.maheshs.tech",
+			description:
+				"Multi-tenant Indian INR expense & reimbursement SaaS powered by Streamable HTTP MCP. Submit GST bills via Claude or Cursor, verify receipts, enforce Cost Center budgets, and settle via UPI QR.",
+			keywords:
+				"Indian expense management, INR reimbursement SaaS, Claude MCP server, UPI QR payout, GSTIN verification",
+			offers: [
+				{
+					"@type": "Offer",
+					name: "Campus / Beta",
+					price: "0",
+					priceCurrency: "INR",
+				},
+				{
+					"@type": "Offer",
+					name: "Starter Team",
+					price: "2999",
+					priceCurrency: "INR",
+				},
+				{
+					"@type": "Offer",
+					name: "Growth / Enterprise",
+					price: "9999",
+					priceCurrency: "INR",
+				},
+			],
+		},
+		{
+			"@type": "Organization",
+			name: "ReimburseX",
+			url: "https://reimbursex.maheshs.tech",
+			email: "maheshdotwork@gmail.com",
+			sameAs: ["https://github.com/Maheshh-S/reimbursex"],
+			contactPoint: {
+				"@type": "ContactPoint",
+				contactType: "customer support",
+				email: "maheshdotwork@gmail.com",
+				availableLanguage: ["English", "Hindi"],
+			},
+			address: {
+				"@type": "PostalAddress",
+				addressLocality: "Mysuru",
+				addressRegion: "Karnataka",
+				addressCountry: "IN",
+			},
+		},
+	],
+};
+
 export function MarketingLanding() {
 	const [demoMode, setDemoMode] = useState(false);
 
@@ -197,6 +253,11 @@ export function MarketingLanding() {
 
 	return (
 		<div className="min-h-screen bg-background text-foreground">
+			<script
+				// biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD schema
+				dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
+				type="application/ld+json"
+			/>
 			<MarketingNavbar />
 
 			{/* Hero */}
@@ -306,16 +367,44 @@ export function MarketingLanding() {
 			<PricingSection />
 
 			<footer className="border-t py-8 text-center text-muted-foreground text-xs">
-				<p>
-					ReimburseX • Built for Indian Teams &amp; Campus Organizations •{" "}
-					<Link className="underline" href="/legal/privacy-policy">
+				<div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-6">
+					<span>ReimburseX • Built for Indian Teams &amp; Campus Organizations</span>
+					<Link className="underline hover:text-foreground" href="/about">
+						About
+					</Link>
+					<Link className="underline hover:text-foreground" href="/docs">
+						API &amp; MCP Docs
+					</Link>
+					<Link className="underline hover:text-foreground" href="/pricing">
+						Pricing
+					</Link>
+					<Link className="underline hover:text-foreground" href="/contact">
+						Contact
+					</Link>
+					<a className="underline hover:text-foreground" href="/llms.txt">
+						llms.txt
+					</a>
+					<a
+						className="underline hover:text-foreground"
+						href="https://github.com/Maheshh-S/reimbursex"
+						rel="noopener noreferrer"
+						target="_blank"
+					>
+						GitHub
+					</a>
+					<Link
+						className="underline hover:text-foreground"
+						href="/legal/privacy-policy"
+					>
 						Privacy
-					</Link>{" "}
-					•{" "}
-					<Link className="underline" href="/legal/terms-of-use">
+					</Link>
+					<Link
+						className="underline hover:text-foreground"
+						href="/legal/terms-of-use"
+					>
 						Terms
 					</Link>
-				</p>
+				</div>
 			</footer>
 		</div>
 	);
