@@ -190,9 +190,37 @@ export function PricingSection() {
 	);
 }
 
+const FAQ_ITEMS = [
+	{
+		question: "What is ReimburseX?",
+		answer:
+			"ReimburseX is a multi-tenant, multi-currency expense and reimbursement SaaS that connects directly to Claude, Cursor, and ChatGPT via Streamable HTTP MCP with zero server-side AI inference cost.",
+	},
+	{
+		question: "How does multi-currency conversion work?",
+		answer:
+			"Employees can submit claims in 30+ foreign currencies (USD, EUR, GBP, AED, SGD, JPY, AUD, CAD, and more). ReimburseX fetches live ECB/FX rates cached in Upstash Redis and locks the converted ledger amount in your workspace base currency.",
+	},
+	{
+		question: "Which languages and regions are supported?",
+		answer:
+			"ReimburseX ships full 1,136-key localization across 7 languages — English, Hindi, German, Spanish, French, Japanese, and Arabic (with full RTL layout) — plus native Indian GSTIN Mod-36 validation and instant UPI QR payouts.",
+	},
+	{
+		question: "How are bank accounts and receipts secured?",
+		answer:
+			"UPI IDs and bank/IFSC details are encrypted at rest with AES-256-GCM, locked via immutable submission-time banking snapshots, and receipts are served through an authenticated S3 proxy. Auditors can review claims via HMAC-signed shareable links (/r/[token]).",
+	},
+];
+
 const STRUCTURED_DATA = {
 	"@context": "https://schema.org",
 	"@graph": [
+		{
+			"@type": "WebSite",
+			name: "ReimburseX",
+			url: "https://reimbursex.maheshs.tech",
+		},
 		{
 			"@type": "SoftwareApplication",
 			name: "ReimburseX",
@@ -200,9 +228,17 @@ const STRUCTURED_DATA = {
 			operatingSystem: "Web",
 			url: "https://reimbursex.maheshs.tech",
 			description:
-				"Multi-tenant Indian INR expense & reimbursement SaaS powered by Streamable HTTP MCP. Submit GST bills via Claude or Cursor, verify receipts, enforce Cost Center budgets, and settle via UPI QR.",
+				"Multi-tenant, multi-currency expense & reimbursement SaaS powered by Streamable HTTP MCP. Submit receipts via Claude or Cursor in 7 languages, convert 30+ FX currencies, enforce Cost Center budgets, and settle globally or via UPI QR.",
 			keywords:
-				"Indian expense management, INR reimbursement SaaS, Claude MCP server, UPI QR payout, GSTIN verification",
+				"expense management SaaS, multi-currency reimbursement, Claude MCP server, UPI QR payout, GSTIN verification",
+			featureList: [
+				"11-tool Streamable HTTP MCP Server (/api/mcp)",
+				"30+ Currency Live FX Conversion (ECB + Upstash Redis)",
+				"7-Language Localization including Arabic RTL",
+				"Cost Center Budgets & Duplicate / GSTIN Checksum Guardrails",
+				"AES-256-GCM Encrypted Payouts & UPI QR Settlement",
+				"HMAC-Signed Shareable Audit Links (/r/[token])",
+			],
 			offers: [
 				{
 					"@type": "Offer",
@@ -212,14 +248,20 @@ const STRUCTURED_DATA = {
 				},
 				{
 					"@type": "Offer",
-					name: "Starter Team",
-					price: "2999",
+					name: "Starter",
+					price: "999",
 					priceCurrency: "INR",
 				},
 				{
 					"@type": "Offer",
-					name: "Growth / Enterprise",
-					price: "9999",
+					name: "Growth",
+					price: "2499",
+					priceCurrency: "INR",
+				},
+				{
+					"@type": "Offer",
+					name: "Scale",
+					price: "6999",
 					priceCurrency: "INR",
 				},
 			],
@@ -234,7 +276,15 @@ const STRUCTURED_DATA = {
 				"@type": "ContactPoint",
 				contactType: "customer support",
 				email: "maheshdotwork@gmail.com",
-				availableLanguage: ["English", "Hindi"],
+				availableLanguage: [
+					"English",
+					"Hindi",
+					"German",
+					"Spanish",
+					"French",
+					"Japanese",
+					"Arabic",
+				],
 			},
 			address: {
 				"@type": "PostalAddress",
@@ -242,6 +292,17 @@ const STRUCTURED_DATA = {
 				addressRegion: "Karnataka",
 				addressCountry: "IN",
 			},
+		},
+		{
+			"@type": "FAQPage",
+			mainEntity: FAQ_ITEMS.map((item) => ({
+				"@type": "Question",
+				name: item.question,
+				acceptedAnswer: {
+					"@type": "Answer",
+					text: item.answer,
+				},
+			})),
 		},
 	],
 };
@@ -266,15 +327,15 @@ export function MarketingLanding() {
 			<section className="mx-auto max-w-5xl px-6 pt-20 pb-16 text-center">
 				<Badge className="gap-1.5" variant="outline">
 					<span className="size-2 rounded-full bg-emerald-500" />
-					MCP-Native • INR (₹) • UPI QR &amp; GST Ready
+					MCP-Native • 30+ FX Currencies • 7 Languages • UPI QR &amp; GST Ready
 				</Badge>
 				<h1 className="mx-auto mt-5 max-w-3xl font-bold text-4xl tracking-tight sm:text-5xl">
-					Indian expense reimbursements that run on Claude, with zero AI inside.
+					Global expense reimbursements that run on Claude, with zero AI inside.
 				</h1>
 				<p className="mx-auto mt-5 max-w-2xl text-base text-muted-foreground leading-relaxed sm:text-lg">
-					Stop chasing crumpled GST bills and spreadsheets. Students and employees
-					prompt Claude or Cursor to file claims; finance teams verify receipts,
-					enforce budgets, and settle in one scan via UPI QR.
+					Built for startups, companies, universities, and global teams. Prompt
+					Claude or Cursor to file multi-currency claims; finance teams verify
+					receipts, enforce Cost Center budgets, and settle globally or via UPI QR.
 				</p>
 				<div className="mt-8 flex flex-wrap items-center justify-center gap-3">
 					<Link className={buttonVariants({ size: "lg" })} href="/auth">
@@ -368,9 +429,26 @@ export function MarketingLanding() {
 
 			<PricingSection />
 
+			{/* FAQ for Users & AI Answer Engines */}
+			<section className="mx-auto max-w-4xl px-6 py-16" id="faq">
+				<h2 className="text-center font-bold text-2xl tracking-tight sm:text-3xl">
+					Frequently Asked Questions
+				</h2>
+				<div className="mt-8 grid gap-4 sm:grid-cols-2">
+					{FAQ_ITEMS.map((item) => (
+						<div className="rounded-xl border bg-card p-5" key={item.question}>
+							<h3 className="font-semibold text-sm">{item.question}</h3>
+							<p className="mt-2 text-muted-foreground text-xs leading-relaxed">
+								{item.answer}
+							</p>
+						</div>
+					))}
+				</div>
+			</section>
+
 			<footer className="border-t py-8 text-center text-muted-foreground text-xs">
 				<div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-2 px-6">
-					<span>ReimburseX • Built for Indian Teams &amp; Campus Organizations</span>
+					<span>ReimburseX • Built for Global Teams, Startups &amp; Campuses</span>
 					<Link className="underline hover:text-foreground" href="/about">
 						About
 					</Link>

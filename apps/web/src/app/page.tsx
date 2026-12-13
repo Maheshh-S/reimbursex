@@ -5,9 +5,10 @@ import { ROUTES } from "@/lib/routes";
 import { getCurrentSession } from "@/server/better-auth/session";
 
 export const metadata: Metadata = {
-	title: "ReimburseX — Indian INR Expense & Reimbursement SaaS on Claude MCP",
+	title:
+		"ReimburseX — Global Multi-Currency Expense & Reimbursement SaaS on Claude MCP",
 	description:
-		"Multi-tenant Indian INR expense & reimbursement SaaS powered by Streamable HTTP MCP. Submit GST bills via Claude or Cursor, verify receipts, enforce Cost Center budgets, and settle in one scan via UPI QR.",
+		"Multi-tenant, multi-currency expense & reimbursement SaaS powered by Streamable HTTP MCP. Submit receipts via Claude or Cursor in 7 languages, convert 30+ FX currencies, enforce Cost Center budgets, and settle globally or via UPI QR.",
 	alternates: {
 		canonical: "/",
 	},
