@@ -5,15 +5,11 @@ import { CopyIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import React from "react";
 import { toast } from "sonner";
+import { useCurrency } from "@/components/currency-provider";
 import { cn } from "@/lib/utils";
 import type { ReviewLoadState, ReviewReadModel } from "./review-types";
 
 type ReviewDetailsSummary = ReviewReadModel["bankingSummary"];
-
-const EUR_FORMATTER = new Intl.NumberFormat("en-IN", {
-	currency: "INR",
-	style: "currency",
-});
 
 function ReviewDetails({
 	bankingSummary,
@@ -27,6 +23,7 @@ function ReviewDetails({
 	totalAmount?: number;
 } & ReviewLoadState) {
 	const t = useTranslations("modules.review.details");
+	const { formatConverted } = useCurrency();
 
 	if (loading) {
 		return (
@@ -66,7 +63,7 @@ function ReviewDetails({
 		>
 			<DetailCard
 				title={t("totalCostLabel")}
-				value={EUR_FORMATTER.format(totalAmount)}
+				value={formatConverted(totalAmount)}
 			/>
 			<DetailCard title={t("ibanLabel")} value={bankingSummary.iban} />
 			<DetailCard title={t("accountNameLabel")} value={bankingSummary.ownerName} />

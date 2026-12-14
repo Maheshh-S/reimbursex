@@ -86,7 +86,10 @@ export default function OrgDevelopersPage() {
 			</div>
 
 			{/* API Keys */}
-			<section className="space-y-4 rounded-xl border bg-card p-5">
+			<section
+				className="space-y-4 rounded-xl border bg-card p-5"
+				data-tour="org-dev-apikeys"
+			>
 				<div className="flex items-center gap-2 font-semibold text-base">
 					<KeyIcon className="size-4" />
 					Organization API Keys

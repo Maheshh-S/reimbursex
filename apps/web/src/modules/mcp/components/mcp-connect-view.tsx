@@ -363,7 +363,10 @@ export function McpConnectView({
 								stored in ReimburseX.
 							</p>
 						</div>
-						<div className="flex shrink-0 flex-col items-start gap-2 md:items-end">
+						<div
+							className="flex shrink-0 flex-col items-start gap-2 md:items-end"
+							data-tour="mcp-connect-actions"
+						>
 							<div className="flex flex-wrap gap-2">
 								<a
 									className="inline-flex h-8 items-center gap-1.5 rounded-md border bg-background px-3 font-medium text-xs hover:bg-muted"

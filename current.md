@@ -196,3 +196,25 @@
   - `bun run typecheck`: Passed.
   - `bun run test`: Passed.
   - `bunx turbo run build --filter=@reimbursex/web...`: Passed cleanly.
+
+---
+
+## Entry 11 — 4-Quadrant Spotlight Highlighting, Full 7-Language Translation & Live FX Currency Conversion
+
+- **Why**:
+  1. Fix missing target selectors and dim-overlay overlap in `ProductTour` so every route step visibly spotlights the exact element being explained.
+  2. Replace English placeholder strings in `hi.json`, `de.json`, `es.json`, `fr.json`, `ja.json`, and `ar.json` so switching language translates every UI string cleanly.
+  3. Convert every displayed monetary figure dynamically into the user's selected `preferredCurrency` using live ECB/FX rates.
+- **How Implemented**:
+  - **4-Quadrant Spotlight Cutout & Route Anchors (`apps/web/src/components/product-tour.tsx`, `pre-spend/page.tsx`, `mcp-connect-view.tsx`, `policy-guardrails-card.tsx`, `developers/page.tsx`)**: Added explicit `data-tour` / `data-slot` selectors for every route step (`/reports`, `/pre-spend`, `/mcp`, `/admin/reports`, `/admin/reporting`, `/settings/*`) and replaced the single `box-shadow` with 4 explicit backdrop scrim panels framing the highlighted target plus a pulsing primary ring.
+  - **Complete 7-Language Translation (`packages/i18n/scripts/translate-locales.ts`, `packages/i18n/messages/*.json`)**: Added missing keys for `preSpend`, `connectAi`, and `productTour` in `en.json`, translated all 730 unique strings (1,144 keys) across `hi`, `de`, `es`, `fr`, `ja`, and `ar` while preserving `{icu}` placeholders, and wired `next-intl` translators into `app-sidebar.tsx` and `product-tour.tsx`.
+  - **Live Global FX Conversion (`apps/web/src/server/api/routers/fx.ts`, `apps/web/src/components/currency-provider.tsx`, `apps/web/src/components/currency-amount.tsx`, `apps/web/src/app/layout.tsx`)**:
+    - Added `fx.rates` (`publicProcedure`) backed by `getExchangeRate()` (Upstash Redis -> Frankfurter/ECB -> Open ER API).
+    - Mounted `CurrencyProvider` (`useCurrency()`) in `layout.tsx` reading `preferences.getDisplay` and `fx.rates`.
+    - Updated `CurrencyAmount`, `dashboard-report-list.tsx`, `dashboard-stats.tsx`, `report-expenses.tsx`, `review-details.tsx`, `review-expenses.tsx`, `review-insights.tsx`, and `pre-spend/page.tsx` to convert and format amounts live in the user's `preferredCurrency`.
+- **Verification**:
+  - `bun run check`: 9/9 packages passed (`1144 keys across 7 locales`).
+  - `bun run typecheck`: 15/15 tasks passed.
+  - `bun run test`: Passed.
+  - `bunx turbo run build --filter=@reimbursex/web...`: Passed cleanly.
+  - Committed locally (not pushed, per user instruction).

@@ -2,1647 +2,1657 @@
 	"common": {
 		"appName": "ReimburseX",
 		"saveBar": {
-			"message": "You have unsaved changes",
-			"save": "Save",
-			"saving": "Saving…",
-			"discard": "Discard",
-			"saved": "Saved",
-			"savedMessage": "All changes saved"
+			"message": "आपके पास सहेजे नहीं गए परिवर्तन हैं",
+			"save": "बचाना",
+			"saving": "सहेजा जा रहा है...",
+			"discard": "खारिज करना",
+			"saved": "सहेजा गया",
+			"savedMessage": "सभी परिवर्तन सहेजे गए"
 		}
 	},
 	"enums": {
 		"reportStatus": {
-			"draft": "Draft",
-			"pendingApproval": "Pending Approval",
-			"needsRevision": "Needs Revision",
-			"accepted": "Accepted",
-			"rejected": "Rejected",
-			"paid": "Paid"
+			"draft": "मसौदा",
+			"pendingApproval": "लंबित अनुमोदन",
+			"needsRevision": "संशोधन की आवश्यकता है",
+			"accepted": "स्वीकृत",
+			"rejected": "अस्वीकार कर दिया",
+			"paid": "चुकाया गया"
 		},
 		"expenseType": {
-			"receipt": "Receipt",
-			"travel": "Travel",
-			"food": "Meal Allowance"
+			"receipt": "रसीद",
+			"travel": "यात्रा",
+			"food": "भोजन भत्ता"
 		}
 	},
 	"modules": {
 		"admin": {
 			"navbar": {
-				"breadcrumb": "Admin",
-				"breadcrumbReports": "Reports",
-				"newReport": "New Report"
+				"breadcrumb": "व्यवस्थापक",
+				"breadcrumbReports": "रिपोर्टों",
+				"newReport": "नई रिपोर्ट"
 			},
 			"toolbar": {
-				"all": "All",
-				"pending": "Pending",
-				"processed": "Processed"
+				"all": "सभी",
+				"pending": "लंबित",
+				"processed": "प्रसंस्कृत"
 			},
 			"columns": {
 				"tag": {
-					"label": "Report ID",
-					"placeholder": "Report ID"
+					"label": "रिपोर्ट आईडी",
+					"placeholder": "रिपोर्ट आईडी"
 				},
 				"title": {
-					"label": "Title",
-					"placeholder": "Title"
+					"label": "शीर्षक",
+					"placeholder": "शीर्षक"
 				},
 				"costUnit": {
-					"label": "Cost Center",
-					"placeholder": "Cost Center"
+					"label": "लागत केंद्र",
+					"placeholder": "लागत केंद्र"
 				},
 				"status": {
-					"label": "Status",
-					"placeholder": "Status"
+					"label": "स्थिति",
+					"placeholder": "स्थिति"
 				},
 				"owner": {
-					"label": "Creator",
-					"placeholder": "Creator"
+					"label": "निर्माता",
+					"placeholder": "निर्माता"
 				},
 				"createdAt": {
-					"label": "Created on",
-					"placeholder": "Created on"
+					"label": "पर बनाया",
+					"placeholder": "पर बनाया"
 				},
 				"lastUpdatedAt": {
-					"label": "Last updated",
-					"placeholder": "Last updated"
+					"label": "आखरी अपडेट",
+					"placeholder": "आखरी अपडेट"
 				},
-				"dateTime": "{date} at {time}"
+				"dateTime": "{date} पर {time}"
 			},
 			"grid": {
-				"noResults": "No results.",
-				"reportsCount": "{count} reports",
-				"pageIndicator": "Page {current} / {total}"
+				"noResults": "कोई परिणाम नहीं.",
+				"reportsCount": "{count} रिपोर्ट",
+				"pageIndicator": "पृष्ठ {current} / {total}"
 			},
 			"sidebar": {
-				"back": "Back",
-				"organizations": "Organizations"
+				"back": "पीछे",
+				"organizations": "संगठनों"
 			},
 			"orgsContent": {
-				"title": "Organizations",
-				"description": "Manage organizations and their tenant mapping.",
-				"createCardTitle": "New Organization",
-				"createCardDescription": "Create a new organization to collaborate",
-				"listTitle": "Organizations",
-				"createSuccess": "Organization created successfully.",
-				"createButton": "Create organization",
-				"createDialogTitle": "Create new organization",
-				"nameLabel": "Name",
-				"namePlaceholder": "My Organization",
-				"microsoftTenantIdLabel": "Microsoft Tenant ID",
-				"microsoftTenantIdPlaceholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-				"microsoftTenantIdDescription": "The tenant ID from Microsoft Entra ID. All users from this tenant will automatically be assigned to this organization.",
-				"cancelButton": "Cancel",
-				"createSubmitPending": "Creating…",
-				"createSubmitAction": "Create"
+				"title": "संगठनों",
+				"description": "संगठनों और उनके किरायेदार मानचित्रण का प्रबंधन करें।",
+				"createCardTitle": "नया संगठन",
+				"createCardDescription": "सहयोग करने के लिए एक नया संगठन बनाएं",
+				"listTitle": "संगठनों",
+				"createSuccess": "संगठन सफलतापूर्वक बनाया गया.",
+				"createButton": "संगठन बनाएं",
+				"createDialogTitle": "नया संगठन बनाएं",
+				"nameLabel": "नाम",
+				"namePlaceholder": "मेरा संगठन",
+				"microsoftTenantIdLabel": "माइक्रोसॉफ्ट टेनेंट आईडी",
+				"microsoftTenantIdPlaceholder": "xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+				"microsoftTenantIdDescription": "माइक्रोसॉफ्ट एंट्रा आईडी से किरायेदार आईडी। इस किरायेदार के सभी उपयोगकर्ताओं को स्वचालित रूप से इस संगठन को सौंपा जाएगा।",
+				"cancelButton": "रद्द करना",
+				"createSubmitPending": "बनाया जा रहा है...",
+				"createSubmitAction": "बनाएं"
 			},
 			"orgDetails": {
-				"backAction": "Back",
-				"headerDescription": "Manage organizations and their tenant mapping.",
+				"backAction": "पीछे",
+				"headerDescription": "संगठनों और उनके किरायेदार मानचित्रण का प्रबंधन करें।",
 				"metrics": {
-					"members": "Members",
-					"reports": "Reports",
-					"admins": "Admins",
-					"invitations": "Invitations"
+					"members": "सदस्यों",
+					"reports": "रिपोर्टों",
+					"admins": "व्यवस्थापक",
+					"invitations": "आमंत्रण"
 				},
-				"adminsHeading": "Admins",
-				"emptyAdminsTitle": "No admins",
-				"emptyAdminsDescription": "No administrators found in this organization",
+				"adminsHeading": "व्यवस्थापक",
+				"emptyAdminsTitle": "कोई व्यवस्थापक नहीं",
+				"emptyAdminsDescription": "इस संगठन में कोई व्यवस्थापक नहीं मिला",
 				"generalForm": {
-					"sectionTitle": "General",
-					"nameLabel": "Name",
-					"nameDescription": "Displayed to users in app and emails",
-					"namePlaceholder": "My Organization",
-					"slugLabel": "Slug",
-					"slugDescription": "For unique and user-friendly identification",
-					"slugPlaceholder": "my-org",
-					"microsoftTenantIdLabel": "Microsoft Tenant ID",
-					"microsoftTenantIdDescription": "Users whose Entra ID tenant matches this UUID can automatically join this organization.",
-					"microsoftTenantIdPlaceholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-					"logoUrlLabel": "Logo URL",
-					"logoUrlDescription": "URL to organization logo",
+					"sectionTitle": "सामान्य",
+					"nameLabel": "नाम",
+					"nameDescription": "ऐप और ईमेल में उपयोगकर्ताओं को प्रदर्शित किया गया",
+					"namePlaceholder": "मेरा संगठन",
+					"slugLabel": "काउंटर",
+					"slugDescription": "अद्वितीय और उपयोगकर्ता के अनुकूल पहचान के लिए",
+					"slugPlaceholder": "मेरा संगठन",
+					"microsoftTenantIdLabel": "माइक्रोसॉफ्ट टेनेंट आईडी",
+					"microsoftTenantIdDescription": "जिन उपयोगकर्ताओं का एंट्रा आईडी टेनेंट इस यूयूआईडी से मेल खाता है, वे स्वचालित रूप से इस संगठन में शामिल हो सकते हैं।",
+					"microsoftTenantIdPlaceholder": "xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+					"logoUrlLabel": "लोगो यूआरएल",
+					"logoUrlDescription": "संगठन के लोगो का URL",
 					"logoUrlPlaceholder": "https://example.com/logo.png",
-					"saveButton": "Save",
-					"saveSuccess": "Organization settings saved."
+					"saveButton": "बचाना",
+					"saveSuccess": "संगठन सेटिंग सहेजी गईं."
 				}
 			}
 		},
 		"dashboard": {
 			"header": {
-				"title": "Dashboard",
-				"newReport": "New Report"
+				"title": "डैशबोर्ड",
+				"newReport": "नई रिपोर्ट"
 			},
 			"stats": {
-				"selectorPlaceholder": "Select a statistic",
-				"submitted": "Spent",
-				"reimbursed": "Reimbursed",
-				"amount": "Amount",
-				"error": "Error",
-				"createdReportsLabel": "Reports submitted",
-				"acceptedReportsLabel": "Reports accepted",
-				"last365Days": "In the last 365 days"
+				"selectorPlaceholder": "एक आँकड़ा चुनें",
+				"submitted": "खर्च किया",
+				"reimbursed": "प्रतिपूर्ति",
+				"amount": "मात्रा",
+				"error": "गलती",
+				"createdReportsLabel": "रिपोर्टें प्रस्तुत की गईं",
+				"acceptedReportsLabel": "रिपोर्टें स्वीकार कर ली गईं",
+				"last365Days": "पिछले 365 दिनों में"
 			},
 			"reportList": {
-				"loadErrorTitle": "Error loading attachments",
-				"loadErrorFallback": "An unknown error occurred",
-				"emptyTitle": "No reports found",
-				"emptyDescription": "It looks like you haven't submitted any reports yet.",
+				"loadErrorTitle": "अनुलग्नक लोड करने में त्रुटि",
+				"loadErrorFallback": "एक अज्ञात त्रुटि हुई",
+				"emptyTitle": "कोई रिपोर्ट नहीं मिली",
+				"emptyDescription": "ऐसा लगता है कि आपने अभी तक कोई रिपोर्ट सबमिट नहीं की है.",
 				"header": {
-					"title": "Your Reports",
-					"viewAll": "All Reports"
+					"title": "आपकी रिपोर्ट",
+					"viewAll": "सभी रिपोर्ट"
 				},
 				"table": {
-					"title": "Report",
-					"date": "Date",
-					"expenses": "Expenses",
-					"status": "Status"
+					"title": "प्रतिवेदन",
+					"date": "तारीख",
+					"expenses": "खर्च",
+					"status": "स्थिति"
 				}
 			}
 		},
 		"review": {
 			"header": {
-				"payAction": "Pay out",
-				"loadErrorTitle": "Report could not be loaded",
-				"createdAgo": "{distance} ago",
-				"createdAt": "Created on {date}",
-				"noDescription": "The user provided no description for this report.",
-				"editAction": "Edit",
-				"changeStatusLabel": "Change status",
-				"acceptAction": "Accept",
-				"rejectAction": "Reject",
-				"needsRevisionAction": "Needs Revision",
-				"pendingApprovalAction": "Pending Approval",
-				"deleteReportAction": "Delete Report",
-				"exportAction": "Export",
-				"exportPdfAction": "Export PDF",
-				"exportCsvAction": "Export CSV",
-				"statusUpdating": "Updating status",
-				"statusUpdated": "Status updated successfully",
-				"statusUpdateError": "Error updating report",
-				"pdfGeneratingTitle": "Generating PDF",
-				"pdfGeneratingDescription": "This may take a few seconds",
-				"pdfGeneratedTitle": "PDF summary generated",
-				"pdfGeneratedDescription": "File is downloading",
-				"pdfGenerationErrorTitle": "Error generating PDF summary",
-				"unexpectedError": "An unexpected error occurred",
-				"payDialogTitle": "Pay out report",
-				"payDialogDescription": "Pay out the submitted reimbursement amount.",
-				"giroCodeLabel": "UPI QR Code",
-				"giroCodeHint": "Scan this QR code with your UPI app for a pre-filled UPI payment.",
-				"markAcceptedAction": "Mark as accepted",
-				"markPaidAction": "Mark as paid",
-				"markPaidWarning": "Once a report is marked as paid, this action cannot be undone.",
-				"epcCodeErrorTitle": "QR code could not be generated",
-				"epcCodeErrorDescription": "This usually means the provided Account / UPI is invalid or validation failed."
+				"payAction": "भुगतान करें",
+				"loadErrorTitle": "रिपोर्ट लोड नहीं की जा सकी",
+				"createdAgo": "{distance} पहले",
+				"createdAt": "{date} को बनाया गया",
+				"noDescription": "उपयोगकर्ता ने इस रिपोर्ट के लिए कोई विवरण नहीं दिया.",
+				"editAction": "संपादन करना",
+				"changeStatusLabel": "स्थिति बदलें",
+				"acceptAction": "स्वीकार करना",
+				"rejectAction": "अस्वीकार करना",
+				"needsRevisionAction": "संशोधन की आवश्यकता है",
+				"pendingApprovalAction": "लंबित अनुमोदन",
+				"deleteReportAction": "रिपोर्ट हटाएँ",
+				"exportAction": "निर्यात",
+				"exportPdfAction": "पीडीएफ निर्यात करें",
+				"exportCsvAction": "सीएसवी निर्यात करें",
+				"statusUpdating": "अद्यतन स्थिति",
+				"statusUpdated": "स्थिति सफलतापूर्वक अपडेट की गई",
+				"statusUpdateError": "रिपोर्ट अद्यतन करने में त्रुटि",
+				"pdfGeneratingTitle": "पीडीएफ जनरेट कर रहा हूं",
+				"pdfGeneratingDescription": "इसमें कुछ सेकेंड लग सकते हैं",
+				"pdfGeneratedTitle": "पीडीएफ सारांश तैयार किया गया",
+				"pdfGeneratedDescription": "फ़ाइल डाउनलोड हो रही है",
+				"pdfGenerationErrorTitle": "पीडीएफ सारांश तैयार करने में त्रुटि",
+				"unexpectedError": "एक अप्रत्याशित त्रुटि हुई",
+				"payDialogTitle": "भुगतान रिपोर्ट",
+				"payDialogDescription": "जमा की गई प्रतिपूर्ति राशि का भुगतान करें.",
+				"giroCodeLabel": "यूपीआई क्यूआर कोड",
+				"giroCodeHint": "पहले से भरे हुए UPI भुगतान के लिए इस QR कोड को अपने UPI ऐप से स्कैन करें।",
+				"markAcceptedAction": "स्वीकृत के रूप में चिह्नित करें",
+				"markPaidAction": "भुगतान के रूप में चिह्नित करें",
+				"markPaidWarning": "एक बार जब किसी रिपोर्ट को भुगतान के रूप में चिह्नित किया जाता है, तो इस कार्रवाई को पूर्ववत नहीं किया जा सकता है।",
+				"epcCodeErrorTitle": "QR कोड जनरेट नहीं किया जा सका",
+				"epcCodeErrorDescription": "इसका आम तौर पर मतलब है कि प्रदान किया गया खाता/यूपीआई अमान्य है या सत्यापन विफल हो गया है।"
 			},
 			"navbar": {
-				"breadcrumb": "Admin",
-				"breadcrumbReports": "Reports",
-				"copyIdAction": "Copy ID",
-				"copyTitleAction": "Copy Title",
-				"copyAmountAction": "Copy Total",
-				"copyIbanAction": "Copy Account / UPI",
-				"copyAccountNameAction": "Copy account name",
-				"copiedToClipboard": "{title} — copied to the clipboard",
-				"copyFailed": "Could not copy to the clipboard."
+				"breadcrumb": "व्यवस्थापक",
+				"breadcrumbReports": "रिपोर्टों",
+				"copyIdAction": "आईडी कॉपी करें",
+				"copyTitleAction": "शीर्षक कॉपी करें",
+				"copyAmountAction": "कुल कॉपी करें",
+				"copyIbanAction": "अकाउंट/यूपीआई कॉपी करें",
+				"copyAccountNameAction": "खाता नाम कॉपी करें",
+				"copiedToClipboard": "{title} - क्लिपबोर्ड पर कॉपी किया गया",
+				"copyFailed": "क्लिपबोर्ड पर कॉपी नहीं किया जा सका."
 			},
 			"sidebar": {
-				"propertiesLabel": "Properties",
-				"statusLabel": "Status",
-				"ownerLabel": "Applicant",
-				"costUnitLabel": "Cost Center",
-				"createdLabel": "Created",
-				"lastUpdatedLabel": "Last updated",
-				"transferLabel": "Bank Transfer",
-				"ibanLabel": "Account / UPI",
-				"accountNameLabel": "Account Name",
-				"amountLabel": "Amount"
+				"propertiesLabel": "गुण",
+				"statusLabel": "स्थिति",
+				"ownerLabel": "आवेदक",
+				"costUnitLabel": "लागत केंद्र",
+				"createdLabel": "बनाया था",
+				"lastUpdatedLabel": "आखरी अपडेट",
+				"transferLabel": "बैंक ट्रांसफर",
+				"ibanLabel": "खाता/यूपीआई",
+				"accountNameLabel": "खाता नाम",
+				"amountLabel": "मात्रा"
 			},
 			"expenses": {
-				"title": "Cost Breakdown",
-				"exportAction": "Export",
-				"loadErrorTitle": "Error loading expenses",
-				"unknownError": "An unknown error occurred",
-				"emptyTitle": "No expenses found.",
-				"emptyDescription": "No expenses have been entered for this report yet",
+				"title": "लागत विकार",
+				"exportAction": "निर्यात",
+				"loadErrorTitle": "व्यय लोड करने में त्रुटि",
+				"unknownError": "एक अज्ञात त्रुटि हुई",
+				"emptyTitle": "कोई खर्च नहीं मिला.",
+				"emptyDescription": "इस रिपोर्ट के लिए अभी तक कोई खर्च दर्ज नहीं किया गया है",
 				"table": {
-					"title": "Title",
-					"date": "Date",
-					"amount": "Amount",
-					"actions": "Actions",
-					"total": "Total"
+					"title": "शीर्षक",
+					"date": "तारीख",
+					"amount": "मात्रा",
+					"actions": "कार्रवाई",
+					"total": "कुल"
 				},
 				"csv": {
-					"title": "Title",
-					"startDate": "Start Date",
-					"endDate": "End Date",
-					"amount": "Amount",
-					"description": "Description",
-					"meta": "Metadata",
-					"travelDetails": "{from} → {to} ({distance} km)",
+					"title": "शीर्षक",
+					"startDate": "आरंभ करने की तिथि",
+					"endDate": "अंतिम तिथि",
+					"amount": "मात्रा",
+					"description": "विवरण",
+					"meta": "मेटाडाटा",
+					"travelDetails": "{from} → {to} ({distance} किमी)",
 					"foodDetails": "{days, plural, one {# day} other {# days}}"
 				}
 			},
 			"attachments": {
-				"title": "Attachments",
-				"downloadAllAction": "Download all",
-				"loadErrorTitle": "Error loading attachments",
-				"unknownError": "An unknown error occurred",
-				"emptyTitle": "No uploads found",
-				"emptyDescription": "The user has not uploaded any documents.",
-				"downloadAllLoading": "Preparing downloads…",
-				"downloadAllSuccess": "Downloads started",
-				"downloadAllError": "Downloads failed",
-				"downloadAction": "Download",
-				"downloadLoading": "Preparing download…",
-				"downloadSuccess": "Download started",
-				"downloadError": "Download failed"
+				"title": "संलग्नक",
+				"downloadAllAction": "सभी डाउनलोड करें",
+				"loadErrorTitle": "अनुलग्नक लोड करने में त्रुटि",
+				"unknownError": "एक अज्ञात त्रुटि हुई",
+				"emptyTitle": "कोई अपलोड नहीं मिला",
+				"emptyDescription": "उपयोगकर्ता ने कोई दस्तावेज़ अपलोड नहीं किया है.",
+				"downloadAllLoading": "डाउनलोड तैयार किया जा रहा है...",
+				"downloadAllSuccess": "डाउनलोड प्रारंभ हो गए",
+				"downloadAllError": "डाउनलोड विफल",
+				"downloadAction": "डाउनलोड करना",
+				"downloadLoading": "डाउनलोड की तैयारी की जा रही है...",
+				"downloadSuccess": "डाउनलोड प्रारंभ हुआ",
+				"downloadError": "डाउनलोड विफल रहा"
 			},
 			"details": {
-				"loadErrorTitle": "Details could not be loaded",
-				"unknownError": "An unknown error occurred",
-				"totalCostLabel": "Total Costs",
-				"ibanLabel": "Account / UPI",
-				"accountNameLabel": "Account Name",
-				"copiedToClipboard": "{title} copied to clipboard"
+				"loadErrorTitle": "विवरण लोड नहीं किया जा सका",
+				"unknownError": "एक अज्ञात त्रुटि हुई",
+				"totalCostLabel": "कुल लागत",
+				"ibanLabel": "खाता/यूपीआई",
+				"accountNameLabel": "खाता नाम",
+				"copiedToClipboard": "{title} क्लिपबोर्ड पर कॉपी किया गया"
 			},
 			"paidNotice": {
-				"title": "Report has been paid",
-				"description": "This report was paid on {date} and can no longer be edited. You can still view and export it."
+				"title": "रिपोर्ट का भुगतान कर दिया गया है",
+				"description": "इस रिपोर्ट का भुगतान {date} को किया गया था और अब इसे संपादित नहीं किया जा सकता है। आप इसे अब भी देख और निर्यात कर सकते हैं."
 			},
 			"reasoning": {
-				"title": "Reason",
-				"loadErrorTitle": "Error loading report",
-				"unknownError": "An unknown error occurred",
-				"emptyTitle": "No reason provided",
-				"emptyDescription": "The user provided no explanation for this report.",
-				"byLabel": "From"
+				"title": "कारण",
+				"loadErrorTitle": "रिपोर्ट लोड करने में त्रुटि",
+				"unknownError": "एक अज्ञात त्रुटि हुई",
+				"emptyTitle": "कोई कारण नहीं बताया गया",
+				"emptyDescription": "उपयोगकर्ता ने इस रिपोर्ट के लिए कोई स्पष्टीकरण नहीं दिया।",
+				"byLabel": "से"
 			}
 		},
 		"reports": {
 			"columns": {
 				"actions": {
-					"label": "Actions",
-					"placeholder": "Action"
+					"label": "कार्रवाई",
+					"placeholder": "कार्रवाई"
 				},
 				"status": {
-					"label": "Status",
-					"placeholder": "Status"
+					"label": "स्थिति",
+					"placeholder": "स्थिति"
 				},
 				"reportId": {
-					"label": "Report ID",
-					"placeholder": "Report ID"
+					"label": "रिपोर्ट आईडी",
+					"placeholder": "रिपोर्ट आईडी"
 				},
 				"title": {
-					"label": "Title",
-					"placeholder": "Title"
+					"label": "शीर्षक",
+					"placeholder": "शीर्षक"
 				},
 				"owner": {
-					"label": "Creator",
-					"placeholder": "Creator"
+					"label": "निर्माता",
+					"placeholder": "निर्माता"
 				},
 				"lastUpdatedAt": {
-					"label": "Last updated",
-					"placeholder": "Last updated"
+					"label": "आखरी अपडेट",
+					"placeholder": "आखरी अपडेट"
 				},
 				"costUnit": {
-					"label": "Cost Center",
-					"placeholder": "Cost Center"
+					"label": "लागत केंद्र",
+					"placeholder": "लागत केंद्र"
 				},
 				"createdAt": {
-					"label": "Created on",
-					"placeholder": "Created on",
-					"tooltip": "Created on {date} at {time}"
+					"label": "पर बनाया",
+					"placeholder": "पर बनाया",
+					"tooltip": "{date} पर {time} पर बनाया गया"
 				}
 			},
 			"empty": {
-				"title": "No reports created yet",
-				"description": "You haven't created any reports yet. Create one to get started.",
-				"createButton": "New Report"
+				"title": "अभी तक कोई रिपोर्ट नहीं बनाई गई",
+				"description": "आपने अभी तक कोई रिपोर्ट नहीं बनाई है. आरंभ करने के लिए एक बनाएं.",
+				"createButton": "नई रिपोर्ट"
 			},
 			"noResults": {
-				"title": "No reports found",
-				"description": "No reports found matching your current filters. Try adjusting your filters.",
-				"clearFilters": "Reset filters"
+				"title": "कोई रिपोर्ट नहीं मिली",
+				"description": "आपके वर्तमान फ़िल्टर से मेल खाती कोई रिपोर्ट नहीं मिली। अपने फ़िल्टर समायोजित करने का प्रयास करें.",
+				"clearFilters": "फ़िल्टर रीसेट करें"
 			},
 			"quickActions": {
-				"all": "All",
-				"draft": "Draft",
-				"completed": "Completed"
+				"all": "सभी",
+				"draft": "मसौदा",
+				"completed": "पुरा होना।"
 			},
 			"pagination": {
-				"indicator": "Page {page} of {pageCount}"
+				"indicator": "{pageCount} का पृष्ठ {page}"
 			}
 		},
 		"report": {
 			"common": {
 				"fields": {
-					"description": "Description",
-					"descriptionPlaceholder": "Catering team event",
-					"descriptionHelper": "Expense description or comment",
-					"startDate": "Start Date",
-					"endDate": "End Date",
+					"description": "विवरण",
+					"descriptionPlaceholder": "कैटरिंग टीम इवेंट",
+					"descriptionHelper": "व्यय विवरण या टिप्पणी",
+					"startDate": "आरंभ करने की तिथि",
+					"endDate": "अंतिम तिथि",
 					"datePlaceholder": "01/01/2026",
-					"amount": "Amount",
-					"attachments": "Attachments"
+					"amount": "मात्रा",
+					"attachments": "संलग्नक"
 				},
 				"actions": {
-					"cancel": "Cancel",
-					"delete": "Delete",
-					"save": "Save",
-					"create": "Create"
+					"cancel": "रद्द करना",
+					"delete": "मिटाना",
+					"save": "बचाना",
+					"create": "बनाएं"
 				},
 				"toasts": {
-					"unexpectedError": "An unexpected error occurred",
-					"uploadFailedTitle": "Upload failed",
-					"uploadCleanupFailedDescription": "Partially uploaded files could not be cleaned up",
-					"uploadPartialFailureDescription": "Not all files could be uploaded",
-					"downloadPreparing": "Preparing download…",
-					"downloadStarted": "Download started"
+					"unexpectedError": "एक अप्रत्याशित त्रुटि हुई",
+					"uploadFailedTitle": "अपलोड विफल रहा",
+					"uploadCleanupFailedDescription": "आंशिक रूप से अपलोड की गई फ़ाइलें साफ़ नहीं की जा सकीं",
+					"uploadPartialFailureDescription": "सभी फ़ाइलें अपलोड नहीं की जा सकीं",
+					"downloadPreparing": "डाउनलोड की तैयारी की जा रही है...",
+					"downloadStarted": "डाउनलोड प्रारंभ हुआ"
 				}
 			},
 			"createExpense": {
 				"menu": {
-					"receipts": "Receipts & Invoices",
-					"travelAllowance": "Travel Allowance",
-					"mealAllowance": "Meal Allowance"
+					"receipts": "रसीदें एवं चालान",
+					"travelAllowance": "यात्रा भत्ता",
+					"mealAllowance": "भोजन भत्ता"
 				},
 				"receiptSheet": {
-					"title": "Add receipts and invoices",
-					"submit": "Add",
+					"title": "रसीदें और चालान जोड़ें",
+					"submit": "जोड़ना",
 					"toasts": {
-						"createSuccess": "Expense created successfully",
-						"createErrorTitle": "Error creating expense"
+						"createSuccess": "व्यय सफलतापूर्वक बनाया गया",
+						"createErrorTitle": "व्यय बनाने में त्रुटि"
 					},
-					"descriptionHelper": "Optional. Add a brief description to this expense."
+					"descriptionHelper": "वैकल्पिक। इस व्यय का संक्षिप्त विवरण जोड़ें."
 				}
 			},
 			"createReport": {
-				"sheetTitle": "New Report",
-				"submit": "Create report",
-				"cancel": "Cancel",
+				"sheetTitle": "नई रिपोर्ट",
+				"submit": "रिपोर्ट बनाएं",
+				"cancel": "रद्द करना",
 				"errors": {
-					"costUnitsTitle": "Error loading cost centers.",
-					"costUnitsDescription": "Cost centers could not be loaded. Code: {code}",
-					"bankingDetailsTitle": "Error loading bank accounts.",
-					"bankingDetailsDescription": "Bank accounts could not be loaded. Code: {code}"
+					"costUnitsTitle": "लागत केंद्र लोड करने में त्रुटि.",
+					"costUnitsDescription": "लागत केंद्र लोड नहीं किए जा सके. कोड: {code}",
+					"bankingDetailsTitle": "बैंक खाते लोड करने में त्रुटि.",
+					"bankingDetailsDescription": "बैंक खाते लोड नहीं किये जा सके. कोड: {code}"
 				},
 				"noBankingDetails": {
-					"title": "No bank account available",
-					"textPrefix": "To create a report, you must first add a",
-					"linkText": "bank account"
+					"title": "कोई बैंक खाता उपलब्ध नहीं है",
+					"textPrefix": "रिपोर्ट बनाने के लिए, आपको सबसे पहले एक जोड़ना होगा",
+					"linkText": "बैंक खाता"
 				},
 				"fields": {
-					"title": "Title",
-					"titlePlaceholder": "Catering team event",
-					"description": "Description",
-					"descriptionPlaceholder": "Beschreibung des Reports",
-					"descriptionHelper": "Optional. Added as the first note on your report.",
-					"bankingDetails": "Bank Account",
-					"bankingDetailsPlaceholder": "Select bank account",
-					"bankingDetailsHelperPrefix": "To receive reimbursements, you must provide a bank account. You can set this up in",
-					"bankingDetailsHelperLink": "Settings",
-					"bankingDetailsHelperSuffix": "manage.",
-					"costUnit": "Cost Center",
-					"costUnitPlaceholder": "Select cost center",
-					"costUnitExamplesTitle": "The selected cost center applies to the following items:"
+					"title": "शीर्षक",
+					"titlePlaceholder": "कैटरिंग टीम इवेंट",
+					"description": "विवरण",
+					"descriptionPlaceholder": "बॅश्रेइबंग डेस रिपोर्ट",
+					"descriptionHelper": "वैकल्पिक। आपकी रिपोर्ट में प्रथम नोट के रूप में जोड़ा गया।",
+					"bankingDetails": "बैंक खाता",
+					"bankingDetailsPlaceholder": "बैंक खाता चुनें",
+					"bankingDetailsHelperPrefix": "प्रतिपूर्ति प्राप्त करने के लिए, आपको एक बैंक खाता प्रदान करना होगा। आप इसे इसमें सेट कर सकते हैं",
+					"bankingDetailsHelperLink": "सेटिंग्स",
+					"bankingDetailsHelperSuffix": "प्रबंधित करना।",
+					"costUnit": "लागत केंद्र",
+					"costUnitPlaceholder": "लागत केंद्र चुनें",
+					"costUnitExamplesTitle": "चयनित लागत केंद्र निम्नलिखित मदों पर लागू होता है:"
 				},
 				"toasts": {
-					"createSuccess": "Report created successfully",
-					"createErrorTitle": "Error creating report"
+					"createSuccess": "रिपोर्ट सफलतापूर्वक बनाई गई",
+					"createErrorTitle": "रिपोर्ट बनाने में त्रुटि"
 				}
 			},
 			"foodExpenseForm": {
-				"days": "Duration",
-				"daysUnit": "Days",
-				"breakfastDeduction": "Breakfast Deduction",
-				"breakfastDeductionHelper": "Automatically calculated: - ₹{amount} per day",
-				"lunchDeduction": "Lunch Deduction",
-				"lunchDeductionHelper": "Automatically calculated: - ₹{amount} per day",
-				"dinnerDeduction": "Dinner Deduction",
-				"dinnerDeductionHelper": "Automatically calculated: - ₹{amount} per day",
-				"amountHelper": "Automatically calculated: ₹{amount} per day - deductions",
-				"submit": "Create",
+				"days": "अवधि",
+				"daysUnit": "दिन",
+				"breakfastDeduction": "नाश्ते में कटौती",
+				"breakfastDeductionHelper": "स्वचालित रूप से गणना: - ₹{amount} प्रति दिन",
+				"lunchDeduction": "दोपहर के भोजन में कटौती",
+				"lunchDeductionHelper": "स्वचालित रूप से गणना: - ₹{amount} प्रति दिन",
+				"dinnerDeduction": "रात के खाने में कटौती",
+				"dinnerDeductionHelper": "स्वचालित रूप से गणना: - ₹{amount} प्रति दिन",
+				"amountHelper": "स्वचालित रूप से गणना: ₹{amount} प्रति दिन - कटौती",
+				"submit": "बनाएं",
 				"toasts": {
-					"createSuccess": "Expense created successfully",
-					"createErrorTitle": "Error creating expense"
+					"createSuccess": "व्यय सफलतापूर्वक बनाया गया",
+					"createErrorTitle": "व्यय बनाने में त्रुटि"
 				}
 			},
 			"receiptExpenseForm": {
-				"submit": "Create",
+				"submit": "बनाएं",
 				"toasts": {
-					"createSuccess": "Receipt expense created successfully",
-					"createErrorTitle": "Error creating receipt expense"
+					"createSuccess": "रसीद व्यय सफलतापूर्वक बनाया गया",
+					"createErrorTitle": "रसीद व्यय बनाने में त्रुटि"
 				}
 			},
 			"travelExpenseForm": {
-				"from": "Starting Point",
-				"fromPlaceholder": "Bengaluru",
-				"to": "Endpoint",
-				"toPlaceholder": "Bengaluru",
-				"distance": "Distance",
-				"distanceUnit": "km",
-				"distanceHelper": "Distance traveled in km",
-				"amountHelper": "Automatically calculated: ₹{rate} per kilometer",
-				"submit": "Create",
+				"from": "प्रस्थान बिंदू",
+				"fromPlaceholder": "बेंगलुरु",
+				"to": "endpoint",
+				"toPlaceholder": "बेंगलुरु",
+				"distance": "दूरी",
+				"distanceUnit": "किमी",
+				"distanceHelper": "तय की गई दूरी किमी में",
+				"amountHelper": "स्वचालित रूप से गणना: ₹{rate} प्रति किलोमीटर",
+				"submit": "बनाएं",
 				"toasts": {
-					"createSuccess": "Expense created successfully",
-					"createErrorTitle": "Error creating expense"
+					"createSuccess": "व्यय सफलतापूर्वक बनाया गया",
+					"createErrorTitle": "व्यय बनाने में त्रुटि"
 				}
 			},
 			"activity": {
-				"header": "Activity",
-				"commentPlaceholder": "Write a comment",
-				"commentErrorTitle": "Error sending message",
-				"commentErrorDescription": "An unknown error occurred",
-				"loadError": "Error: {message}",
+				"header": "गतिविधि",
+				"commentPlaceholder": "एक टिप्पणी लिखें",
+				"commentErrorTitle": "संदेश भेजने में त्रुटि",
+				"commentErrorDescription": "एक अज्ञात त्रुटि हुई",
+				"loadError": "त्रुटि: {message}",
 				"fieldLabels": {
-					"title": "\"Title\"",
-					"description": "\"Description\""
+					"title": "\"शीर्षक\"",
+					"description": "\"विवरण\""
 				},
 				"events": {
-					"created": "created this report",
-					"updated": "edited <bold>{labels}</bold>",
-					"deleted": "deleted this report",
-					"submittedPrefix": "has the report",
-					"resubmittedWord": "again",
-					"submittedSuffix": "submitted",
-					"revisionRequestedPrefix": "Revision requested by",
-					"acceptedPrefix": "Report was marked as accepted by",
+					"created": "यह रिपोर्ट बनाई",
+					"updated": "संपादित <bold>{labels}</bold>",
+					"deleted": "यह रिपोर्ट हटा दी गई",
+					"submittedPrefix": "रिपोर्ट है",
+					"resubmittedWord": "दोबारा",
+					"submittedSuffix": "प्रस्तुत किया गया",
+					"revisionRequestedPrefix": "द्वारा संशोधन का अनुरोध किया गया",
+					"acceptedPrefix": "रिपोर्ट को स्वीकृत के रूप में चिह्नित किया गया था",
 					"acceptedSuffix": "",
-					"paidPrefix": "Report was marked as paid by",
+					"paidPrefix": "रिपोर्ट को भुगतानकर्ता के रूप में चिह्नित किया गया था",
 					"paidSuffix": "",
-					"rejectedPrefix": "Report was rejected by",
+					"rejectedPrefix": "द्वारा रिपोर्ट खारिज कर दी गई",
 					"rejectedSuffix": "",
-					"commented": "commented",
-					"expenseAddedPrefix": "added an expense of type",
-					"expenseAddedSuffix": "added",
-					"expenseUpdated": "updated an expense",
-					"expenseDeleted": "removed an expense",
-					"attachmentAdded": "added a file:",
-					"attachmentDeleted": "removed a file:"
+					"commented": "टिप्पणी की",
+					"expenseAddedPrefix": "प्रकार का व्यय जोड़ा गया",
+					"expenseAddedSuffix": "जोड़ा",
+					"expenseUpdated": "एक व्यय अद्यतन किया गया",
+					"expenseDeleted": "एक खर्च हटा दिया",
+					"attachmentAdded": "एक फ़ाइल जोड़ी गई:",
+					"attachmentDeleted": "एक फ़ाइल हटा दी गई:"
 				}
 			},
 			"attachments": {
-				"header": "Attachments",
-				"loadError": "Error",
-				"emptyTitle": "No attachments found",
-				"emptyDescription": "Create a new expense and upload an attachment to see it here.",
-				"downloadAriaLabel": "Download attachment",
+				"header": "संलग्नक",
+				"loadError": "गलती",
+				"emptyTitle": "कोई अनुलग्नक नहीं मिला",
+				"emptyDescription": "एक नया व्यय बनाएं और उसे यहां देखने के लिए एक अनुलग्नक अपलोड करें।",
+				"downloadAriaLabel": "अनुलग्नक डाउनलोड करें",
 				"toasts": {
-					"deleteSuccess": "Attachment deleted successfully.",
-					"deleteErrorTitle": "Error deleting attachment",
-					"deleteErrorDescription": "An unexpected error occurred.",
-					"downloadErrorTitle": "Error downloading attachment",
-					"downloadErrorDescription": "An unknown error occurred"
+					"deleteSuccess": "अनुलग्नक सफलतापूर्वक हटा दिया गया.",
+					"deleteErrorTitle": "अनुलग्नक हटाने में त्रुटि",
+					"deleteErrorDescription": "एक अप्रत्याशित त्रुटि हुई।",
+					"downloadErrorTitle": "अनुलग्नक डाउनलोड करने में त्रुटि",
+					"downloadErrorDescription": "एक अज्ञात त्रुटि हुई"
 				}
 			},
 			"details": {
-				"title": "Details",
-				"loadError": "Report details could not be loaded",
-				"sum": "Total",
+				"title": "विवरण",
+				"loadError": "रिपोर्ट विवरण लोड नहीं किया जा सका",
+				"sum": "कुल",
 				"amountValue": "₹{amount}",
-				"iban": "Account / UPI",
-				"accountName": "Account Name",
-				"submitter": "Applicant",
-				"costUnit": "Cost Center",
+				"iban": "खाता/यूपीआई",
+				"accountName": "खाता नाम",
+				"submitter": "आवेदक",
+				"costUnit": "लागत केंद्र",
 				"costUnitValue": "{tag} · {title}",
-				"created": "Created",
-				"lastUpdated": "Last updated"
+				"created": "बनाया था",
+				"lastUpdated": "आखरी अपडेट"
 			},
 			"expenses": {
-				"header": "Expenses",
-				"add": "Add",
+				"header": "खर्च",
+				"add": "जोड़ना",
 				"table": {
-					"type": "Type",
-					"description": "Description",
-					"date": "Date",
-					"amount": "Amount",
-					"sum": "Total"
+					"type": "प्रकार",
+					"description": "विवरण",
+					"date": "तारीख",
+					"amount": "मात्रा",
+					"sum": "कुल"
 				},
-				"emptyTitle": "You haven't added any expenses yet.",
-				"emptyDescription": "Add a new expense to get reimbursed.",
+				"emptyTitle": "आपने अभी तक कोई खर्च नहीं जोड़ा है.",
+				"emptyDescription": "प्रतिपूर्ति पाने के लिए एक नया व्यय जोड़ें।",
 				"menu": {
-					"edit": "Edit",
-					"delete": "Delete"
+					"edit": "संपादन करना",
+					"delete": "मिटाना"
 				},
 				"deleteDialog": {
-					"title": "Are you sure you want to delete this expense?",
-					"description": "This action cannot be undone.",
-					"confirm": "Delete"
+					"title": "क्या आप वाकई यह व्यय हटाना चाहते हैं?",
+					"description": "इस एक्शन को वापस नहीं किया जा सकता।",
+					"confirm": "मिटाना"
 				},
 				"toasts": {
-					"deleteErrorTitle": "Error deleting expense"
+					"deleteErrorTitle": "व्यय हटाने में त्रुटि"
 				}
 			},
 			"header": {
-				"breadcrumb": "Reports",
-				"submittedBy": "Report submitted by <bold>{ownerName}</bold>",
-				"createdAgo": "Created {timeAgo}",
+				"breadcrumb": "रिपोर्टों",
+				"submittedBy": "<bold>{ownerName}</bold> द्वारा रिपोर्ट सबमिट की गई",
+				"createdAgo": "बनाया गया {timeAgo}",
 				"actions": {
-					"copy": "Copy",
-					"edit": "Edit",
-					"submit": "Submit"
+					"copy": "प्रतिलिपि",
+					"edit": "संपादन करना",
+					"submit": "जमा करना"
 				},
 				"copyAction": {
-					"id": "ID",
-					"iban": "Account / UPI",
-					"accountName": "Account Name",
-					"sum": "Total",
-					"title": "Title",
-					"copyLabel": "Copy {title}",
-					"copiedToast": "{title} copied to clipboard"
+					"id": "पहचान",
+					"iban": "खाता/यूपीआई",
+					"accountName": "खाता नाम",
+					"sum": "कुल",
+					"title": "शीर्षक",
+					"copyLabel": "प्रतिलिपि {title}",
+					"copiedToast": "{title} क्लिपबोर्ड पर कॉपी किया गया"
 				},
 				"editMenu": {
-					"editTitle": "Edit title",
-					"delete": "Delete"
+					"editTitle": "शीर्षक संपादित करें",
+					"delete": "मिटाना"
 				},
 				"editTitleDialog": {
-					"title": "Edit title",
-					"description": "Edit the public title of your report.",
-					"fieldLabel": "Description",
-					"fieldPlaceholder": "Shopping for holiday party",
-					"fieldHelper": "The title is visible to you and administrators.",
-					"cancel": "Cancel",
-					"save": "Save"
+					"title": "शीर्षक संपादित करें",
+					"description": "अपनी रिपोर्ट का सार्वजनिक शीर्षक संपादित करें.",
+					"fieldLabel": "विवरण",
+					"fieldPlaceholder": "छुट्टियों की पार्टी के लिए खरीदारी",
+					"fieldHelper": "शीर्षक आपके और प्रशासकों के लिए दृश्यमान है.",
+					"cancel": "रद्द करना",
+					"save": "बचाना"
 				},
 				"deleteDialog": {
-					"title": "Are you sure you want to delete your report?",
-					"description": "This action cannot be undone.",
-					"cancel": "Cancel",
-					"confirm": "Delete"
+					"title": "क्या आप वाकई अपनी रिपोर्ट हटाना चाहते हैं?",
+					"description": "इस एक्शन को वापस नहीं किया जा सकता।",
+					"cancel": "रद्द करना",
+					"confirm": "मिटाना"
 				},
 				"submitDialog": {
-					"title": "Are you sure you want to submit your report?",
-					"description": "You cannot edit this report once submitted.",
-					"cancel": "Cancel",
-					"confirm": "Submit"
+					"title": "क्या आप वाकई अपनी रिपोर्ट सबमिट करना चाहते हैं?",
+					"description": "एक बार सबमिट करने के बाद आप इस रिपोर्ट को संपादित नहीं कर सकते।",
+					"cancel": "रद्द करना",
+					"confirm": "जमा करना"
 				},
 				"toasts": {
-					"titleUpdated": "Title updated successfully.",
-					"deleteSuccess": "Report deleted successfully",
-					"deleteErrorTitle": "Report could not be deleted",
-					"deleteErrorDescription": "An unknown error occurred",
-					"submitSuccess": "Report submitted successfully",
-					"submitErrorTitle": "Report could not be submitted",
-					"submitErrorDescription": "An unknown error occurred"
+					"titleUpdated": "शीर्षक सफलतापूर्वक अपडेट किया गया.",
+					"deleteSuccess": "रिपोर्ट सफलतापूर्वक हटा दी गई",
+					"deleteErrorTitle": "रिपोर्ट हटाई नहीं जा सकी",
+					"deleteErrorDescription": "एक अज्ञात त्रुटि हुई",
+					"submitSuccess": "रिपोर्ट सफलतापूर्वक प्रस्तुत की गई",
+					"submitErrorTitle": "प्रतिवेदन प्रस्तुत नहीं किया जा सका",
+					"submitErrorDescription": "एक अज्ञात त्रुटि हुई"
 				}
 			},
 			"paidNotice": {
-				"title": "Report has been paid",
+				"title": "रिपोर्ट का भुगतान कर दिया गया है",
 				"description": "Your report was accepted and paid {hasDate, select, yes {on {date} } other {}}. Contact your organization admin if you have questions."
 			},
 			"updateExpense": {
-				"sheetTitle": "Expense",
-				"loadError": "Error loading expense.",
-				"saving": "Saving…",
-				"save": "Save",
+				"sheetTitle": "व्यय",
+				"loadError": "व्यय लोड करने में त्रुटि.",
+				"saving": "सहेजा जा रहा है...",
+				"save": "बचाना",
 				"toasts": {
-					"updateSuccess": "Expense updated successfully",
-					"updateErrorTitle": "Error updating expense"
+					"updateSuccess": "व्यय सफलतापूर्वक अद्यतन किया गया",
+					"updateErrorTitle": "व्यय अद्यतन करने में त्रुटि"
 				},
 				"attachments": {
-					"header": "Attachments",
-					"loadError": "Error loading attachments",
-					"empty": "No attachments available",
-					"addHeader": "Add attachment",
+					"header": "संलग्नक",
+					"loadError": "अनुलग्नक लोड करने में त्रुटि",
+					"empty": "कोई अनुलग्नक उपलब्ध नहीं है",
+					"addHeader": "अय्टाचमेंट जोडे",
 					"toasts": {
-						"addSuccess": "Attachments successfully added",
-						"addErrorTitle": "Error adding attachments",
-						"deleteSuccess": "Attachment deleted successfully",
-						"deleteErrorTitle": "Error deleting attachment",
-						"downloadFailed": "Download failed"
+						"addSuccess": "अनुलग्नक सफलतापूर्वक जोड़े गए",
+						"addErrorTitle": "अनुलग्नक जोड़ने में त्रुटि",
+						"deleteSuccess": "अनुलग्नक सफलतापूर्वक हटा दिया गया",
+						"deleteErrorTitle": "अनुलग्नक हटाने में त्रुटि",
+						"downloadFailed": "डाउनलोड विफल रहा"
 					}
 				}
 			}
 		},
 		"reporting": {
 			"banner": {
-				"title": "Reporting is an experimental feature",
-				"description": "Reporting is an experimental feature in active development. You can explore it now, but please expect occasional issues."
+				"title": "रिपोर्टिंग एक प्रायोगिक विशेषता है",
+				"description": "सक्रिय विकास में रिपोर्टिंग एक प्रायोगिक विशेषता है। आप इसे अभी एक्सप्लोर कर सकते हैं, लेकिन कृपया कभी-कभी मुद्दों की अपेक्षा करें।"
 			},
 			"header": {
-				"title": "Reporting",
-				"exportButton": "Export",
+				"title": "रिपोर्टिंग",
+				"exportButton": "निर्यात",
 				"datePicker": {
-					"placeholder": "Select date"
+					"placeholder": "तारीख़ चुनें"
 				}
 			},
 			"card": {
-				"emptyTitle": "No data",
-				"emptyDescription": "No data available for the specified period."
+				"emptyTitle": "कोई डेटा नहीं",
+				"emptyDescription": "निर्दिष्ट अवधि के लिए कोई डेटा उपलब्ध नहीं है."
 			},
 			"common": {
-				"lastUpdated": "Last updated {time}",
-				"loadError": "Error loading data"
+				"lastUpdated": "अंतिम अद्यतन {time}",
+				"loadError": "डेटा लोड करने में त्रुटि"
 			},
 			"overview": {
-				"title": "Report Overview"
+				"title": "रिपोर्ट अवलोकन"
 			},
 			"byCostUnit": {
-				"loadingTitle": "Top Spenders",
-				"description": "By cost centers",
-				"tooltip": "In the {count} most popular cost centers, <highlight>{amount}</highlight> was spent."
+				"loadingTitle": "शीर्ष खर्च करने वाले",
+				"description": "लागत केन्द्रों द्वारा",
+				"tooltip": "{count} सबसे लोकप्रिय लागत केंद्रों में, <हाइलाइट>{amount}</हाइलाइट> खर्च किया गया था।"
 			},
 			"byMember": {
-				"loadingTitle": "Top Spenders",
-				"description": "By members",
-				"tooltip": "In the selected period, the <highlight>{count} top spenders</highlight> spent a combined total of <highlight>{amount}</highlight>."
+				"loadingTitle": "शीर्ष खर्च करने वाले",
+				"description": "सदस्यों द्वारा",
+				"tooltip": "चयनित अवधि में, <हाइलाइट>{count} शीर्ष खर्च करने वालों</हाइलाइट> ने कुल मिलाकर कुल <हाइलाइट>{amount}</हाइलाइट> खर्च किया।"
 			},
 			"timeline": {
-				"description": "Reimbursement History",
+				"description": "प्रतिपूर्ति इतिहास",
 				"chart": {
-					"amountLabel": "Total"
+					"amountLabel": "कुल"
 				},
 				"metrics": {
-					"reimbursed": "Reimbursed",
-					"submitted": "Submitted"
+					"reimbursed": "प्रतिपूर्ति",
+					"submitted": "प्रस्तुत किया गया"
 				}
 			}
 		},
 		"settings": {
 			"actions": {
-				"save": "Save",
-				"saving": "Saving…",
-				"cancel": "Cancel",
-				"delete": "Delete",
-				"create": "Create",
-				"creating": "Creating…",
-				"update": "Update",
-				"updating": "Updating…",
-				"back": "Back",
-				"edit": "Edit",
-				"tryAgain": "Try again"
+				"save": "बचाना",
+				"saving": "सहेजा जा रहा है...",
+				"cancel": "रद्द करना",
+				"delete": "मिटाना",
+				"create": "बनाएं",
+				"creating": "बनाया जा रहा है...",
+				"update": "अद्यतन",
+				"updating": "अपडेट हो रहा है...",
+				"back": "पीछे",
+				"edit": "संपादन करना",
+				"tryAgain": "पुनः प्रयास करें"
 			},
 			"nav": {
 				"groups": {
-					"personal": "Personal Preferences",
-					"organisation": "Organization",
-					"platform": "Platform",
-					"developer": "Developer"
+					"personal": "व्यक्तिगत प्राथमिकताएँ",
+					"organisation": "संगठन",
+					"platform": "प्लैटफ़ॉर्म",
+					"developer": "डेवलपर"
 				},
 				"items": {
 					"general": {
-						"label": "General",
-						"description": "Change your personal preferences"
+						"label": "सामान्य",
+						"description": "अपनी व्यक्तिगत प्राथमिकताएँ बदलें"
 					},
 					"notifications": {
-						"label": "Notifications",
-						"description": "Customize the emails, SMS, and push notifications you receive"
+						"label": "सूचनाएं",
+						"description": "आपको प्राप्त होने वाले ईमेल, एसएमएस और पुश नोटिफिकेशन को कस्टमाइज़ करें"
 					},
 					"bankDetails": {
-						"label": "Bank Accounts",
-						"description": "Update your bank account to receive payments"
+						"label": "बैंक खाते",
+						"description": "भुगतान प्राप्त करने के लिए अपना बैंक खाता अपडेट करें"
 					},
 					"orgGeneral": {
-						"label": "Organization",
-						"description": "Manage your organization settings"
+						"label": "संगठन",
+						"description": "अपनी संगठन सेटिंग प्रबंधित करें"
 					},
 					"orgMembers": {
-						"label": "Members",
-						"description": "Manage your organization members"
+						"label": "सदस्यों",
+						"description": "अपने संगठन के सदस्यों को प्रबंधित करें"
 					},
 					"orgAllowances": {
-						"label": "Allowances",
-						"description": "Manage allowances and deductions for expense reports"
+						"label": "भत्ता",
+						"description": "व्यय रिपोर्ट के लिए भत्ते और कटौतियाँ प्रबंधित करें"
 					},
 					"orgCostUnits": {
-						"label": "Cost Centers",
-						"description": "Cost centers are used to easily categorize expenses"
+						"label": "लागत केंद्र",
+						"description": "लागत केंद्रों का उपयोग खर्चों को आसानी से वर्गीकृत करने के लिए किया जाता है"
 					},
 					"adminOrgs": {
-						"label": "Organizations",
-						"description": "Manage all organizations on this platform"
+						"label": "संगठनों",
+						"description": "इस प्लेटफ़ॉर्म पर सभी संगठनों को प्रबंधित करें"
 					},
 					"orgBilling": {
-						"label": "Billing",
-						"description": "Manage your organization's subscription"
+						"label": "बिलिंग",
+						"description": "अपने संगठन की सदस्यता प्रबंधित करें"
 					},
 					"projectMap": {
-						"label": "Project Map",
-						"description": "Architecture and engineering decisions for this project; available only in local development."
+						"label": "प्रोजेक्ट मानचित्र",
+						"description": "इस परियोजना के लिए वास्तुकला और इंजीनियरिंग निर्णय; केवल स्थानीय विकास में उपलब्ध है।"
 					}
 				},
-				"sidebarOrgHeading": "Organization",
-				"sidebarAdminHeading": "Admin",
-				"noSession": "No active session found"
+				"sidebarOrgHeading": "संगठन",
+				"sidebarAdminHeading": "व्यवस्थापक",
+				"noSession": "कोई सक्रिय सत्र नहीं मिला"
 			},
 			"overview": {
-				"contactText": "Having trouble or need support? <link>Contact us here</link>."
+				"contactText": "परेशानी हो रही है या सहायता की आवश्यकता है? <लिंक>यहां हमसे संपर्क करें</लिंक>।"
 			},
 			"shared": {
-				"loadFormErrorTitle": "The form could not be loaded",
-				"unknownError": "An unknown error occurred."
+				"loadFormErrorTitle": "फॉर्म लोड नहीं किया जा सका",
+				"unknownError": "एक अज्ञात त्रुटि हुई।"
 			},
 			"general": {
-				"title": "Organization",
-				"description": "Manage your organization settings.",
-				"editButton": "Edit",
+				"title": "संगठन",
+				"description": "अपनी संगठन सेटिंग प्रबंधित करें.",
+				"editButton": "संपादन करना",
 				"rows": {
-					"logo": "Logo",
-					"name": "Name",
-					"id": "ID",
-					"tenantId": "Microsoft-Mandats-ID",
-					"slug": "Slug",
-					"createdAt": "Created on",
-					"reviewer": "Reviewer",
-					"reviewerEmpty": "Not provided"
+					"logo": "प्रतीक चिन्ह",
+					"name": "नाम",
+					"id": "पहचान",
+					"tenantId": "माइक्रोसॉफ्ट-मैनडेट्स-आईडी",
+					"slug": "काउंटर",
+					"createdAt": "पर बनाया",
+					"reviewer": "आलोचक",
+					"reviewerEmpty": "उपलब्ध नहीं कराया"
 				},
 				"sections": {
-					"general": "General",
-					"reviewer": "Reviewer"
+					"general": "सामान्य",
+					"reviewer": "आलोचक"
 				},
 				"updateDialog": {
-					"title": "Organisation aktualisieren",
-					"logoLabel": "Logo",
-					"logoDescription": "Provide a URL to a logo.",
+					"title": "संगठन अद्यतन",
+					"logoLabel": "प्रतीक चिन्ह",
+					"logoDescription": "लोगो को एक यूआरएल प्रदान करें.",
 					"logoPlaceholder": "https://example.com/logo.svg",
-					"nameLabel": "Name",
-					"nameDescription": "This name is visible to all members of your organization.",
-					"namePlaceholder": "Your Organization"
+					"nameLabel": "नाम",
+					"nameDescription": "यह नाम आपके संगठन के सभी सदस्यों को दिखाई देता है.",
+					"namePlaceholder": "आपकी संगठन"
 				},
 				"reviewerDialog": {
-					"title": "Reviewer aktualisieren",
-					"fieldLabel": "Reviewer",
-					"fieldDescription": "Notifications about new reports will be sent to this email address.",
+					"title": "समीक्षक वास्तविक",
+					"fieldLabel": "आलोचक",
+					"fieldDescription": "नई रिपोर्ट के बारे में सूचनाएं इस ईमेल पते पर भेजी जाएंगी।",
 					"placeholder": "you@example.com"
 				},
-				"savedToast": "Settings saved successfully",
-				"saveErrorTitle": "Settings could not be saved",
-				"saveErrorFallback": "An unknown error occurred",
-				"reviewerSavedToast": "Reviewer saved successfully",
-				"reviewerSaveErrorTitle": "Reviewer could not be saved"
+				"savedToast": "सेटिंग्स सफलतापूर्वक सहेजी गईं",
+				"saveErrorTitle": "सेटिंग्स सहेजी नहीं जा सकीं",
+				"saveErrorFallback": "एक अज्ञात त्रुटि हुई",
+				"reviewerSavedToast": "समीक्षक सफलतापूर्वक सहेजा गया",
+				"reviewerSaveErrorTitle": "समीक्षक को बचाया नहीं जा सका"
 			},
 			"generalLegacy": {
-				"title": "Organization",
-				"description": "Manage your organization settings",
+				"title": "संगठन",
+				"description": "अपनी संगठन सेटिंग प्रबंधित करें",
 				"sections": {
-					"general": "General",
-					"reviewer": "Reviewer"
+					"general": "सामान्य",
+					"reviewer": "आलोचक"
 				},
 				"orgName": {
-					"label": "Organization Name",
-					"ariaLabel": "Organization Name",
-					"description": "The name of your organization as displayed in the application.",
-					"savedToast": "Organization name saved"
+					"label": "संगठन का नाम",
+					"ariaLabel": "संगठन का नाम",
+					"description": "आपके संगठन का नाम जैसा कि एप्लिकेशन में प्रदर्शित है।",
+					"savedToast": "संगठन का नाम सहेजा गया"
 				},
 				"slug": {
-					"label": "Slug",
-					"description": "For unique and user-friendly identification"
+					"label": "काउंटर",
+					"description": "अद्वितीय और उपयोगकर्ता के अनुकूल पहचान के लिए"
 				},
 				"tenantId": {
-					"label": "Microsoft Tenant ID",
-					"description": "Users whose Entra ID tenant matches this UUID will automatically join this organization."
+					"label": "माइक्रोसॉफ्ट टेनेंट आईडी",
+					"description": "जिन उपयोगकर्ताओं का एंट्रा आईडी किरायेदार इस यूयूआईडी से मेल खाता है वे स्वचालित रूप से इस संगठन में शामिल हो जाएंगे।"
 				},
 				"reviewerEmail": {
-					"label": "Reviewer Email",
-					"ariaLabel": "Reviewer Email",
-					"description": "Expense reports will be forwarded to this email address once submitted.",
-					"placeholder": "reviewer@example.com",
-					"savedToast": "Reviewer email saved",
-					"invalid": "Invalid email address"
+					"label": "समीक्षक ईमेल",
+					"ariaLabel": "समीक्षक ईमेल",
+					"description": "व्यय रिपोर्ट सबमिट करने के बाद इस ईमेल पते पर भेज दी जाएगी।",
+					"placeholder": "समीक्षक@example.com",
+					"savedToast": "समीक्षक का ईमेल सहेजा गया",
+					"invalid": "अमान्य ईमेल पता"
 				},
-				"saveErrorTitle": "Error saving",
-				"saveErrorFallback": "An unexpected error occurred"
+				"saveErrorTitle": "सहेजने में त्रुटि",
+				"saveErrorFallback": "एक अप्रत्याशित त्रुटि हुई"
 			},
 			"allowances": {
-				"title": "Allowances & Deductions",
-				"description": "Manage allowances and deductions for expense reports.",
+				"title": "भत्ते एवं कटौतियाँ",
+				"description": "व्यय रिपोर्ट के लिए भत्ते और कटौतियाँ प्रबंधित करें।",
 				"sections": {
-					"travel": "Travel Allowance",
-					"food": "Meal Allowance"
+					"travel": "यात्रा भत्ता",
+					"food": "भोजन भत्ता"
 				},
 				"kilometerRate": {
-					"label": "Mileage Allowance",
-					"description": "This amount is calculated per kilometer for travel expenses."
+					"label": "माइलेज भत्ता",
+					"description": "यह राशि यात्रा व्यय के लिए प्रति किलोमीटर गणना की जाती है।"
 				},
 				"dailyFoodAllowance": {
-					"label": "Daily Meal Allowance",
-					"description": "This amount is charged per day for meals."
+					"label": "दैनिक भोजन भत्ता",
+					"description": "यह राशि प्रतिदिन भोजन के लिए ली जाती है।"
 				},
 				"breakfastDeduction": {
-					"label": "Breakfast Deduction"
+					"label": "नाश्ते में कटौती"
 				},
 				"lunchDeduction": {
-					"label": "Lunch Deduction"
+					"label": "दोपहर के भोजन में कटौती"
 				},
 				"dinnerDeduction": {
-					"label": "Dinner Deduction"
+					"label": "रात के खाने में कटौती"
 				},
-				"savedToast": "Settings saved successfully",
-				"saveErrorTitle": "Settings could not be saved",
-				"saveErrorFallback": "An unknown error occurred"
+				"savedToast": "सेटिंग्स सफलतापूर्वक सहेजी गईं",
+				"saveErrorTitle": "सेटिंग्स सहेजी नहीं जा सकीं",
+				"saveErrorFallback": "एक अज्ञात त्रुटि हुई"
 			},
 			"allowancesLegacy": {
-				"title": "Allowances & Deductions",
-				"description": "Manage allowances and deductions for expense reports.",
+				"title": "भत्ते एवं कटौतियाँ",
+				"description": "व्यय रिपोर्ट के लिए भत्ते और कटौतियाँ प्रबंधित करें।",
 				"sections": {
-					"travel": "Travel Allowance",
-					"meal": "Meal Allowance"
+					"travel": "यात्रा भत्ता",
+					"meal": "भोजन भत्ता"
 				},
 				"mealToggle": {
-					"title": "Meal allowances enabled",
-					"description": "Determines if users can submit meal allowances"
+					"title": "भोजन भत्ते सक्षम",
+					"description": "निर्धारित करता है कि क्या उपयोगकर्ता भोजन भत्ते जमा कर सकते हैं"
 				},
 				"mealSettings": {
-					"title": "Settings",
-					"description": "Set rates for meal allowance"
+					"title": "सेटिंग्स",
+					"description": "भोजन भत्ते के लिए दरें निर्धारित करें"
 				},
 				"kilometerRate": {
-					"label": "Mileage Allowance",
-					"description": "This amount is calculated per kilometer for travel expenses."
+					"label": "माइलेज भत्ता",
+					"description": "यह राशि यात्रा व्यय के लिए प्रति किलोमीटर गणना की जाती है।"
 				},
 				"dailyFoodAllowance": {
-					"label": "Daily Meal Allowance",
-					"description": "This amount is charged per day for meals."
+					"label": "दैनिक भोजन भत्ता",
+					"description": "यह राशि प्रतिदिन भोजन के लिए ली जाती है।"
 				},
 				"breakfastDeduction": {
-					"label": "Breakfast Deduction"
+					"label": "नाश्ते में कटौती"
 				},
 				"lunchDeduction": {
-					"label": "Lunch Deduction"
+					"label": "दोपहर के भोजन में कटौती"
 				},
 				"dinnerDeduction": {
-					"label": "Dinner Deduction"
+					"label": "रात के खाने में कटौती"
 				},
-				"savedToast": "Allowances updated successfully",
-				"saveErrorTitle": "Error updating allowances",
-				"saveErrorFallback": "An unexpected error occurred"
+				"savedToast": "भत्ते सफलतापूर्वक अपडेट किए गए",
+				"saveErrorTitle": "भत्ते अद्यतन करने में त्रुटि",
+				"saveErrorFallback": "एक अप्रत्याशित त्रुटि हुई"
 			},
 			"members": {
-				"title": "Members",
-				"description": "The following users are members of your organization.",
+				"title": "सदस्यों",
+				"description": "निम्नलिखित उपयोगकर्ता आपके संगठन के सदस्य हैं.",
 				"table": {
-					"name": "Name",
-					"email": "Email",
-					"role": "Role",
-					"createdAt": "Joined",
-					"noResults": "No results.",
-					"unitsCount": "{count} units",
-					"pageIndicator": "Page {current} / {total}"
+					"name": "नाम",
+					"email": "ईमेल",
+					"role": "भूमिका",
+					"createdAt": "सम्मिलित हुए",
+					"noResults": "कोई परिणाम नहीं.",
+					"unitsCount": "{count} इकाइयाँ",
+					"pageIndicator": "पृष्ठ {current} / {total}"
 				},
 				"roles": {
-					"owner": "Owner",
-					"admin": "Admin",
-					"member": "Member"
+					"owner": "मालिक",
+					"admin": "व्यवस्थापक",
+					"member": "सदस्य"
 				},
 				"updateSheet": {
-					"title": "Edit member",
-					"nameLabel": "Name",
-					"emailLabel": "Email",
-					"createdAtLabel": "Joined",
-					"roleLabel": "Role",
-					"rolePlaceholder": "Select a role",
-					"savedToast": "Role updated successfully",
-					"saveErrorTitle": "Error updating role",
-					"saveErrorFallback": "An unknown error occurred",
+					"title": "सदस्य संपादित करें",
+					"nameLabel": "नाम",
+					"emailLabel": "ईमेल",
+					"createdAtLabel": "सम्मिलित हुए",
+					"roleLabel": "भूमिका",
+					"rolePlaceholder": "एक भूमिका चुनें",
+					"savedToast": "भूमिका सफलतापूर्वक अपडेट की गई",
+					"saveErrorTitle": "भूमिका अद्यतन करने में त्रुटि",
+					"saveErrorFallback": "एक अज्ञात त्रुटि हुई",
 					"roleOptions": {
-						"member": "Member",
-						"admin": "Administrator"
+						"member": "सदस्य",
+						"admin": "प्रशासक"
 					}
 				}
 			},
 			"costUnits": {
-				"title": "Cost Centers",
-				"description": "Cost centers are used to easily categorize expenses",
-				"newGroupButton": "New Group",
-				"newCostUnitButton": "New Cost Center",
+				"title": "लागत केंद्र",
+				"description": "लागत केंद्रों का उपयोग खर्चों को आसानी से वर्गीकृत करने के लिए किया जाता है",
+				"newGroupButton": "नया समूह",
+				"newCostUnitButton": "नया लागत केंद्र",
 				"table": {
-					"tag": "Tag",
-					"title": "Title",
-					"examplesCount": "{count} examples",
-					"createdAt": "Created",
-					"group": "Group",
-					"noGroup": "No group",
-					"examples": "Examples",
-					"status": "Status",
-					"statusActive": "Active",
-					"statusArchived": "Archived",
-					"noResults": "No results.",
-					"unitsCount": "{count} units",
-					"pageIndicator": "Page {current} / {total}",
-					"loading": "Loading…",
-					"loadError": "Cost centers could not be loaded.",
-					"searchLabel": "Search cost centers",
-					"searchPlaceholder": "Search by tag or title",
-					"retry": "Try again",
-					"filterUnsupported": "An active filter is not supported and was ignored."
+					"tag": "टैग",
+					"title": "शीर्षक",
+					"examplesCount": "{count} उदाहरण",
+					"createdAt": "बनाया था",
+					"group": "समूह",
+					"noGroup": "कोई समूह नहीं",
+					"examples": "उदाहरण",
+					"status": "स्थिति",
+					"statusActive": "सक्रिय",
+					"statusArchived": "संग्रहीत",
+					"noResults": "कोई परिणाम नहीं.",
+					"unitsCount": "{count} इकाइयाँ",
+					"pageIndicator": "पृष्ठ {current} / {total}",
+					"loading": "लोड हो रहा है...",
+					"loadError": "लागत केंद्र लोड नहीं किए जा सके.",
+					"searchLabel": "लागत केंद्र खोजें",
+					"searchPlaceholder": "टैग या शीर्षक से खोजें",
+					"retry": "पुनः प्रयास करें",
+					"filterUnsupported": "एक सक्रिय फ़िल्टर समर्थित नहीं है और उसे अनदेखा कर दिया गया है।"
 				},
 				"createSheet": {
-					"title": "New Cost Center",
-					"tagLabel": "Tag",
-					"tagTooltip": "Each cost center consists of a unique tag and a title",
+					"title": "नया लागत केंद्र",
+					"tagLabel": "टैग",
+					"tagTooltip": "प्रत्येक लागत केंद्र में एक अद्वितीय टैग और एक शीर्षक होता है",
 					"tagPlaceholder": "ENG-01",
-					"titleLabel": "Title",
-					"titlePlaceholder": "Summer Event",
-					"tagTitleDescription": "Used for unique identification of the cost center.",
-					"groupLabel": "Group",
-					"noGroupOption": "No group",
-					"groupOptGroupLabel": "Groups",
-					"groupDescription": "Help users find the right cost center faster by grouping them.",
-					"createGroupButton": "Create new group",
-					"examplesLabel": "Examples",
-					"examplesPlaceholder": "e.g. Drinks ",
-					"examplesDescription": "Examples help users understand if they've selected the right cost center for their report.",
-					"savedToast": "Cost center created successfully",
-					"saveErrorTitle": "Error creating cost center",
-					"saveErrorFallback": "An unknown error occurred",
-					"colorLabel": "Color",
-					"colorDescription": "Optionally select a color to easily identify cost centers visually."
+					"titleLabel": "शीर्षक",
+					"titlePlaceholder": "ग्रीष्मकालीन कार्यक्रम",
+					"tagTitleDescription": "लागत केंद्र की विशिष्ट पहचान के लिए उपयोग किया जाता है।",
+					"groupLabel": "समूह",
+					"noGroupOption": "कोई समूह नहीं",
+					"groupOptGroupLabel": "समूह",
+					"groupDescription": "उपयोगकर्ताओं को समूहीकृत करके सही लागत केंद्र तेजी से ढूंढने में सहायता करें।",
+					"createGroupButton": "नया समूह बनाएं",
+					"examplesLabel": "उदाहरण",
+					"examplesPlaceholder": "जैसे पेय",
+					"examplesDescription": "उदाहरण उपयोगकर्ताओं को यह समझने में मदद करते हैं कि क्या उन्होंने अपनी रिपोर्ट के लिए सही लागत केंद्र चुना है।",
+					"savedToast": "लागत केंद्र सफलतापूर्वक बनाया गया",
+					"saveErrorTitle": "लागत केंद्र बनाने में त्रुटि",
+					"saveErrorFallback": "एक अज्ञात त्रुटि हुई",
+					"colorLabel": "रंग",
+					"colorDescription": "लागत केंद्रों को आसानी से पहचानने के लिए वैकल्पिक रूप से एक रंग का चयन करें।"
 				},
 				"createGroupSheet": {
-					"title": "New Cost Center Group",
-					"nameLabel": "Group Name",
-					"namePlaceholder": "Projekte, Werbung, Sonstiges...",
-					"description": "Help users find the right cost center faster by grouping them. The title is publicly visible.",
-					"savedToast": "Cost center group created successfully",
-					"saveErrorTitle": "Error creating cost center group",
-					"saveErrorFallback": "An unknown error occurred"
+					"title": "नया लागत केंद्र समूह",
+					"nameLabel": "समूह नाम",
+					"namePlaceholder": "प्रोजेक्ट, वेरबंग, सोनस्टिजेस...",
+					"description": "उपयोगकर्ताओं को समूहीकृत करके सही लागत केंद्र तेजी से ढूंढने में सहायता करें। शीर्षक सार्वजनिक रूप से दृश्यमान है.",
+					"savedToast": "लागत केंद्र समूह सफलतापूर्वक बनाया गया",
+					"saveErrorTitle": "लागत केंद्र समूह बनाने में त्रुटि",
+					"saveErrorFallback": "एक अज्ञात त्रुटि हुई"
 				},
 				"updateSheet": {
-					"title": "Edit cost center",
-					"tagLabel": "Tag",
-					"tagTooltip": "Each cost center consists of a unique tag and a title",
+					"title": "लागत केंद्र संपादित करें",
+					"tagLabel": "टैग",
+					"tagTooltip": "प्रत्येक लागत केंद्र में एक अद्वितीय टैग और एक शीर्षक होता है",
 					"tagPlaceholder": "ENG-01",
-					"titleLabel": "Title",
-					"titlePlaceholder": "Summer Event",
-					"tagTitleDescription": "Used for unique identification of the cost center.",
-					"colorLabel": "Color",
-					"colorDescription": "Optionally select a color to easily identify cost centers visually.",
-					"statusLabel": "Status",
-					"statusPlaceholder": "Select a role",
-					"statusActive": "Active",
-					"statusArchived": "Archived",
-					"statusDescription": "When a cost center is archived, it cannot be selected for new reports.",
-					"groupLabel": "Group",
-					"noGroupOption": "No group",
-					"groupOptGroupLabel": "Groups",
-					"groupDescription": "Help users find the right cost center faster by grouping them.",
-					"examplesLabel": "Examples",
-					"examplesPlaceholder": "e.g. Drinks ",
-					"examplesDescription": "Examples help users understand if they've selected the right cost center for their report.",
-					"deleteSectionLabel": "Delete cost center",
-					"deleteSectionDescriptionAllowed": "This action cannot be undone. Cost centers can only be deleted if no reports are using them.",
-					"deleteSectionDescriptionBlocked": "You cannot delete this cost center because reports are already using it. Archive it instead.",
-					"deleteDialogTitle": "Delete cost center",
-					"deleteDialogDescription": "Are you sure you want to delete this cost center? This action cannot be undone.",
-					"savedToast": "Cost center updated successfully",
-					"saveErrorTitle": "Error updating cost center",
-					"saveErrorFallback": "An unknown error occurred",
-					"deletedToast": "Cost center deleted successfully",
-					"deleteErrorTitle": "Error deleting cost center",
-					"deleteErrorFallback": "An unknown error occurred"
+					"titleLabel": "शीर्षक",
+					"titlePlaceholder": "ग्रीष्मकालीन कार्यक्रम",
+					"tagTitleDescription": "लागत केंद्र की विशिष्ट पहचान के लिए उपयोग किया जाता है।",
+					"colorLabel": "रंग",
+					"colorDescription": "लागत केंद्रों को आसानी से पहचानने के लिए वैकल्पिक रूप से एक रंग का चयन करें।",
+					"statusLabel": "स्थिति",
+					"statusPlaceholder": "एक भूमिका चुनें",
+					"statusActive": "सक्रिय",
+					"statusArchived": "संग्रहीत",
+					"statusDescription": "जब कोई लागत केंद्र संग्रहीत किया जाता है, तो उसे नई रिपोर्ट के लिए नहीं चुना जा सकता है।",
+					"groupLabel": "समूह",
+					"noGroupOption": "कोई समूह नहीं",
+					"groupOptGroupLabel": "समूह",
+					"groupDescription": "उपयोगकर्ताओं को समूहीकृत करके सही लागत केंद्र तेजी से ढूंढने में सहायता करें।",
+					"examplesLabel": "उदाहरण",
+					"examplesPlaceholder": "जैसे पेय",
+					"examplesDescription": "उदाहरण उपयोगकर्ताओं को यह समझने में मदद करते हैं कि क्या उन्होंने अपनी रिपोर्ट के लिए सही लागत केंद्र चुना है।",
+					"deleteSectionLabel": "लागत केंद्र हटाएँ",
+					"deleteSectionDescriptionAllowed": "इस एक्शन को वापस नहीं किया जा सकता। लागत केंद्र केवल तभी हटाए जा सकते हैं जब कोई रिपोर्ट उनका उपयोग नहीं कर रही हो।",
+					"deleteSectionDescriptionBlocked": "आप इस लागत केंद्र को हटा नहीं सकते क्योंकि रिपोर्टें पहले से ही इसका उपयोग कर रही हैं। इसके बजाय इसे संग्रहीत करें.",
+					"deleteDialogTitle": "लागत केंद्र हटाएँ",
+					"deleteDialogDescription": "क्या आप वाकई इस लागत केंद्र को हटाना चाहते हैं? इस एक्शन को वापस नहीं किया जा सकता।",
+					"savedToast": "लागत केंद्र सफलतापूर्वक अपडेट किया गया",
+					"saveErrorTitle": "लागत केंद्र अद्यतन करने में त्रुटि",
+					"saveErrorFallback": "एक अज्ञात त्रुटि हुई",
+					"deletedToast": "लागत केंद्र सफलतापूर्वक हटा दिया गया",
+					"deleteErrorTitle": "लागत केंद्र हटाने में त्रुटि",
+					"deleteErrorFallback": "एक अज्ञात त्रुटि हुई"
 				}
 			},
 			"banking": {
-				"title": "Bank Accounts",
-				"description": "To receive reimbursements, you must set up at least one bank account.",
-				"listHeading": "Your Bank Details",
-				"createButton": "Create",
-				"emptyTitle": "No bank account added yet",
-				"emptyDescription": "Add a bank account to receive payments",
-				"loadErrorFallback": "No details found - error",
-				"createdOn": "Created on {date} at {time}",
+				"title": "बैंक खाते",
+				"description": "प्रतिपूर्ति प्राप्त करने के लिए, आपको कम से कम एक बैंक खाता स्थापित करना होगा।",
+				"listHeading": "आपका बैंक विवरण",
+				"createButton": "बनाएं",
+				"emptyTitle": "अभी तक कोई बैंक खाता नहीं जोड़ा गया",
+				"emptyDescription": "भुगतान प्राप्त करने के लिए एक बैंक खाता जोड़ें",
+				"loadErrorFallback": "कोई विवरण नहीं मिला - त्रुटि",
+				"createdOn": "{date} पर {time} पर बनाया गया",
 				"createDialog": {
-					"title": "New Bank Account",
-					"description": "Add a new bank account to receive payments.",
-					"titleLabel": "Title",
-					"titleDescription": "Use this title to easily recognize this bank account later.",
-					"ibanLabel": "Account / UPI",
-					"nameLabel": "Name",
-					"nameDescription": "Make sure the name matches the account holder name registered with your bank.",
-					"submitCreating": "Creating…",
-					"submitIdle": "Create",
-					"savedToast": "Bank account created successfully",
-					"saveErrorTitle": "Error creating bank account",
-					"saveErrorFallback": "An unexpected error occurred"
+					"title": "नया बैंक खाता",
+					"description": "भुगतान प्राप्त करने के लिए एक नया बैंक खाता जोड़ें।",
+					"titleLabel": "शीर्षक",
+					"titleDescription": "बाद में इस बैंक खाते को आसानी से पहचानने के लिए इस शीर्षक का उपयोग करें।",
+					"ibanLabel": "खाता/यूपीआई",
+					"nameLabel": "नाम",
+					"nameDescription": "सुनिश्चित करें कि नाम आपके बैंक में पंजीकृत खाताधारक के नाम से मेल खाता हो।",
+					"submitCreating": "बनाया जा रहा है...",
+					"submitIdle": "बनाएं",
+					"savedToast": "बैंक खाता सफलतापूर्वक बनाया गया",
+					"saveErrorTitle": "बैंक खाता बनाने में त्रुटि",
+					"saveErrorFallback": "एक अप्रत्याशित त्रुटि हुई"
 				}
 			},
 			"preferences": {
 				"general": {
-					"title": "General",
-					"description": "Manage your personal information",
-					"sectionProfile": "Profile",
-					"nameLabel": "Name",
-					"nameAriaLabel": "Name",
-					"nameDescription": "Your full name as displayed in the application.",
-					"emailLabel": "Email",
-					"emailAriaLabel": "Email",
-					"emailDescription": "Your email address is managed by your provider and cannot be changed here.",
-					"avatarLabel": "Avatar",
-					"avatarAriaLabel": "Avatar",
-					"avatarDescription": "Your avatar is managed by your provider and cannot be changed here.",
-					"savedToast": "Name saved",
-					"saveErrorTitle": "Error saving",
-					"saveErrorFallback": "An unexpected error occurred"
+					"title": "सामान्य",
+					"description": "अपनी व्यक्तिगत जानकारी प्रबंधित करें",
+					"sectionProfile": "प्रोफ़ाइल",
+					"nameLabel": "नाम",
+					"nameAriaLabel": "नाम",
+					"nameDescription": "आपका पूरा नाम जैसा कि आवेदन में प्रदर्शित है।",
+					"emailLabel": "ईमेल",
+					"emailAriaLabel": "ईमेल",
+					"emailDescription": "आपका ईमेल पता आपके प्रदाता द्वारा प्रबंधित किया जाता है और इसे यहां नहीं बदला जा सकता है।",
+					"avatarLabel": "अवतार",
+					"avatarAriaLabel": "अवतार",
+					"avatarDescription": "आपका अवतार आपके प्रदाता द्वारा प्रबंधित किया जाता है और इसे यहां नहीं बदला जा सकता है।",
+					"savedToast": "नाम सहेजा गया",
+					"saveErrorTitle": "सहेजने में त्रुटि",
+					"saveErrorFallback": "एक अप्रत्याशित त्रुटि हुई"
 				},
 				"notifications": {
-					"title": "Notifications",
-					"description": "Choose which notifications you want to receive",
-					"sectionNotifications": "Notifications",
-					"fieldLabel": "Notifications",
-					"fieldDescription": "Choose which notifications you want to receive",
-					"allTitle": "All notifications",
-					"allDescription": "You receive notifications for all changes to your reports.",
-					"statusTitle": "Status changes",
-					"statusDescription": "You receive notifications when the status of your reports changes.",
-					"noneTitle": "No notifications",
-					"noneDescription": "You receive no notifications.",
-					"savedToast": "Settings saved successfully",
-					"saveErrorTitle": "Error saving settings",
-					"saveErrorFallback": "An unexpected error occurred"
+					"title": "सूचनाएं",
+					"description": "चुनें कि आप कौन सी सूचनाएं प्राप्त करना चाहते हैं",
+					"sectionNotifications": "सूचनाएं",
+					"fieldLabel": "सूचनाएं",
+					"fieldDescription": "चुनें कि आप कौन सी सूचनाएं प्राप्त करना चाहते हैं",
+					"allTitle": "सभी सूचनाएं",
+					"allDescription": "आपको अपनी रिपोर्ट में सभी परिवर्तनों के लिए सूचनाएं प्राप्त होती हैं।",
+					"statusTitle": "स्थिति बदल जाती है",
+					"statusDescription": "जब आपकी रिपोर्ट की स्थिति बदलती है तो आपको सूचनाएं प्राप्त होती हैं।",
+					"noneTitle": "कोई सूचना नहीं",
+					"noneDescription": "आपको कोई सूचना नहीं मिलती.",
+					"savedToast": "सेटिंग्स सफलतापूर्वक सहेजी गईं",
+					"saveErrorTitle": "सेटिंग सहेजने में त्रुटि",
+					"saveErrorFallback": "एक अप्रत्याशित त्रुटि हुई"
 				}
 			},
 			"adminOrgs": {
-				"title": "Organizations",
-				"description": "Manage organizations and their tenant mapping.",
-				"newOrgTitle": "New Organization",
-				"newOrgDescription": "Create a new organization to collaborate",
-				"listHeading": "Organizations",
-				"emptyTitle": "Noch keine Organisationen hinterlegt",
-				"emptyDescription": "Add a new organization to manage members",
-				"loadErrorFallback": "Error loading organizations",
+				"title": "संगठनों",
+				"description": "संगठनों और उनके किरायेदार मानचित्रण का प्रबंधन करें।",
+				"newOrgTitle": "नया संगठन",
+				"newOrgDescription": "सहयोग करने के लिए एक नया संगठन बनाएं",
+				"listHeading": "संगठनों",
+				"emptyTitle": "कुछ अन्य संगठन भी हैं",
+				"emptyDescription": "सदस्यों को प्रबंधित करने के लिए एक नया संगठन जोड़ें",
+				"loadErrorFallback": "संगठनों को लोड करने में त्रुटि",
 				"createDialog": {
-					"title": "Create new organization",
-					"nameLabel": "Name",
-					"namePlaceholder": "My Organization",
-					"tenantIdLabel": "Microsoft Tenant ID",
-					"tenantIdPlaceholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-					"tenantIdDescription": "The tenant ID from Microsoft Entra ID. All users from this tenant will automatically be assigned to this organization.",
-					"savedToast": "Organization created successfully.",
-					"submitCreating": "Creating…",
-					"submitIdle": "Create",
-					"triggerButton": "Create organization"
+					"title": "नया संगठन बनाएं",
+					"nameLabel": "नाम",
+					"namePlaceholder": "मेरा संगठन",
+					"tenantIdLabel": "माइक्रोसॉफ्ट टेनेंट आईडी",
+					"tenantIdPlaceholder": "xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+					"tenantIdDescription": "माइक्रोसॉफ्ट एंट्रा आईडी से किरायेदार आईडी। इस किरायेदार के सभी उपयोगकर्ताओं को स्वचालित रूप से इस संगठन को सौंपा जाएगा।",
+					"savedToast": "संगठन सफलतापूर्वक बनाया गया.",
+					"submitCreating": "बनाया जा रहा है...",
+					"submitIdle": "बनाएं",
+					"triggerButton": "संगठन बनाएं"
 				},
 				"details": {
-					"backLink": "Back",
-					"description": "Manage organizations and their tenant mapping.",
-					"loadErrorFallback": "An error occurred",
+					"backLink": "पीछे",
+					"description": "संगठनों और उनके किरायेदार मानचित्रण का प्रबंधन करें।",
+					"loadErrorFallback": "एक त्रुटि पाई गई",
 					"metrics": {
-						"members": "Members",
-						"reports": "Reports",
-						"admins": "Admins",
-						"invitations": "Invitations"
+						"members": "सदस्यों",
+						"reports": "रिपोर्टों",
+						"admins": "व्यवस्थापक",
+						"invitations": "आमंत्रण"
 					},
-					"generalSectionTitle": "General",
+					"generalSectionTitle": "सामान्य",
 					"generalForm": {
-						"nameLabel": "Name",
-						"nameDescription": "Displayed to users in app and emails",
-						"namePlaceholder": "My Organization",
-						"slugLabel": "Slug",
-						"slugDescription": "For unique and user-friendly identification",
-						"slugPlaceholder": "my-org",
-						"tenantIdLabel": "Microsoft Tenant ID",
-						"tenantIdDescription": "Users whose Entra ID tenant matches this UUID will automatically join this organization.",
-						"tenantIdPlaceholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-						"logoUrlLabel": "Logo URL",
-						"logoUrlDescription": "URL to organization logo",
+						"nameLabel": "नाम",
+						"nameDescription": "ऐप और ईमेल में उपयोगकर्ताओं को प्रदर्शित किया गया",
+						"namePlaceholder": "मेरा संगठन",
+						"slugLabel": "काउंटर",
+						"slugDescription": "अद्वितीय और उपयोगकर्ता के अनुकूल पहचान के लिए",
+						"slugPlaceholder": "मेरा संगठन",
+						"tenantIdLabel": "माइक्रोसॉफ्ट टेनेंट आईडी",
+						"tenantIdDescription": "जिन उपयोगकर्ताओं का एंट्रा आईडी किरायेदार इस यूयूआईडी से मेल खाता है वे स्वचालित रूप से इस संगठन में शामिल हो जाएंगे।",
+						"tenantIdPlaceholder": "xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+						"logoUrlLabel": "लोगो यूआरएल",
+						"logoUrlDescription": "संगठन के लोगो का URL",
 						"logoUrlPlaceholder": "https://example.com/logo.png",
-						"savedToast": "Organization settings saved."
+						"savedToast": "संगठन सेटिंग सहेजी गईं."
 					},
-					"adminsSectionTitle": "Admins",
-					"adminsEmptyTitle": "No admins",
-					"adminsEmptyDescription": "No administrators found in this organization"
+					"adminsSectionTitle": "व्यवस्थापक",
+					"adminsEmptyTitle": "कोई व्यवस्थापक नहीं",
+					"adminsEmptyDescription": "इस संगठन में कोई व्यवस्थापक नहीं मिला"
 				}
 			},
 			"billing": {
-				"title": "Billing",
-				"description": "Manage what your organization pays for.",
+				"title": "बिलिंग",
+				"description": "प्रबंधित करें कि आपका संगठन किसके लिए भुगतान करता है।",
 				"open": {
-					"opening": "Opening billing …",
-					"failed": "This organization could not be opened. You may no longer be a member of it.",
-					"back": "Go to the overview"
+					"opening": "बिलिंग खोली जा रही है...",
+					"failed": "यह संगठन खोला नहीं जा सका. अब आप इसके सदस्य नहीं रह सकते.",
+					"back": "सिंहावलोकन पर जाएँ"
 				},
 				"sections": {
-					"subscription": "Current subscription",
-					"tiers": "Available tiers",
-					"custom": "Custom arrangement"
+					"subscription": "वर्तमान सदस्यता",
+					"tiers": "उपलब्ध स्तर",
+					"custom": "कस्टम व्यवस्था"
 				},
 				"current": {
-					"tier": "Tier",
-					"tierDescription": "The tier your organization currently pays for.",
-					"seats": "Seats",
-					"seatsDescription": "One member occupies one seat, whatever their role.",
-					"seatsUsed": "{used} of {included}",
-					"seatsUsedOnly": "{used} in use",
-					"overSeatLimit": "Over limit",
-					"renews": "Renews on",
-					"renewsDescription": "The next period is charged at the end of this one.",
-					"ends": "Ends on",
-					"endsDescription": "Cancellation takes effect at the end of the paid period, not immediately.",
-					"cancelling": "Cancelling",
-					"lapsed": "Lapsed",
-					"lapsedDescription": "The subscription has ended. The tier shows what was last held — nothing is being charged and nothing will renew.",
-					"tierDescriptionLapsed": "The tier your organization last held.",
-					"manage": "Manage subscription",
-					"manageDescription": "Change the payment method, download invoices, switch tier or cancel.",
-					"openPortal": "Open portal"
+					"tier": "टीयर",
+					"tierDescription": "आपका संगठन वर्तमान में जिस स्तर के लिए भुगतान करता है।",
+					"seats": "सीटें",
+					"seatsDescription": "एक सदस्य एक सीट पर रहता है, चाहे उनकी भूमिका कुछ भी हो।",
+					"seatsUsed": "{used} में से {included}",
+					"seatsUsedOnly": "{used} प्रयोग में है",
+					"overSeatLimit": "हद से ज्यादा",
+					"renews": "पर नवीनीकृत",
+					"renewsDescription": "इसके अंत में अगली अवधि का शुल्क लिया जाता है।",
+					"ends": "पर समाप्त होता है",
+					"endsDescription": "रद्दीकरण भुगतान अवधि के अंत में प्रभावी होता है, तुरंत नहीं।",
+					"cancelling": "रद्द कर रहा है",
+					"lapsed": "कालातीत",
+					"lapsedDescription": "सदस्यता समाप्त हो गई है. टियर दिखाता है कि पिछली बार क्या आयोजित किया गया था - कुछ भी चार्ज नहीं किया जा रहा है और कुछ भी नवीनीकृत नहीं होगा।",
+					"tierDescriptionLapsed": "आपका संगठन पिछली बार जिस स्तर पर था।",
+					"manage": "सदस्यता प्रबंधित करें",
+					"manageDescription": "भुगतान विधि बदलें, चालान डाउनलोड करें, स्तर बदलें या रद्द करें।",
+					"openPortal": "पोर्टल खोलें"
 				},
 				"tier": {
-					"name": "Tier {name}",
-					"includedSeats": "Includes {seats} seats.",
+					"name": "स्तर {name}",
+					"includedSeats": "{seats} सीटें शामिल हैं।",
 					"perInterval": "{amount} / {interval}",
-					"choose": "Choose"
+					"choose": "चुनना"
 				},
 				"intervals": {
-					"day": "day",
-					"week": "week",
-					"month": "month",
-					"year": "year"
+					"day": "दिन",
+					"week": "सप्ताह",
+					"month": "महीना",
+					"year": "वर्ष"
 				},
 				"custom": {
-					"label": "Larger than the available tiers?",
-					"description": "For organizations that outgrow the published tiers, we arrange a tier of their own.",
-					"action": "Get in touch",
+					"label": "उपलब्ध स्तरों से बड़ा?",
+					"description": "उन संगठनों के लिए जो प्रकाशित स्तरों से आगे निकल जाते हैं, हम उनके स्वयं के एक स्तर की व्यवस्था करते हैं।",
+					"action": "संपर्क में रहो",
 					"contactEmail": "billing@maheshs.site"
 				},
-				"noTiers": "No tiers are available right now",
-				"noTiersDescription": "Tiers appear here once they have been set up.",
-				"checkoutErrorTitle": "Checkout could not be started",
-				"portalErrorTitle": "The portal could not be opened",
-				"errorFallback": "Please try again later.",
+				"noTiers": "अभी कोई स्तर उपलब्ध नहीं है",
+				"noTiersDescription": "एक बार स्थापित हो जाने के बाद टियर यहां दिखाई देते हैं।",
+				"checkoutErrorTitle": "चेकआउट प्रारंभ नहीं किया जा सका",
+				"portalErrorTitle": "पोर्टल नहीं खुल सका",
+				"errorFallback": "कृपया बाद में पुन: प्रयास करें।",
 				"confirming": {
-					"label": "Confirming your payment",
-					"description": "Your payment went through. The tier appears here as soon as the billing provider confirms it, which usually takes a few seconds.",
-					"slowLabel": "Still waiting for confirmation",
-					"slowDescription": "Your payment went through, but the tier has not reached this page yet. That is rare and is not something you did — check again in a moment, and get in touch if it stays this way.",
-					"retry": "Check again",
-					"waiting": "Checking …"
+					"label": "आपके भुगतान की पुष्टि की जा रही है",
+					"description": "आपका भुगतान हो गया. जैसे ही बिलिंग प्रदाता इसकी पुष्टि करता है, टियर यहां दिखाई देता है, जिसमें आमतौर पर कुछ सेकंड लगते हैं।",
+					"slowLabel": "अभी भी पुष्टि का इंतजार है",
+					"slowDescription": "आपका भुगतान हो गया, लेकिन स्तर अभी तक इस पृष्ठ तक नहीं पहुंचा है। यह दुर्लभ है और ऐसा कुछ नहीं है जो आपने किया है - एक क्षण में दोबारा जांचें, और यदि यह इसी तरह रहता है तो संपर्क करें।",
+					"retry": "फिर से जाँचो",
+					"waiting": "जाँच हो रही है..."
 				},
 				"cancelled": {
-					"label": "Checkout cancelled",
-					"description": "Nothing was charged and nothing about your organization changed."
+					"label": "चेकआउट रद्द कर दिया गया",
+					"description": "कुछ भी शुल्क नहीं लिया गया और आपके संगठन के बारे में कुछ भी नहीं बदला गया।"
 				}
 			}
 		},
 		"auth": {
 			"content": {
-				"title": "Welcome back!",
-				"subtitle": "Sign up or log in to continue.",
-				"legal": "By creating an account, you accept the <terms>Terms of Use</terms> and confirm that you have read the <privacy>Privacy Policy</privacy> and the <platform>Platform Policies</platform>."
+				"title": "वापसी पर स्वागत है!",
+				"subtitle": "जारी रखने के लिए साइन अप करें या लॉग इन करें।",
+				"legal": "एक खाता बनाकर, आप <शर्तें>उपयोग की शर्तें</शर्तें> स्वीकार करते हैं और पुष्टि करते हैं कि आपने <गोपनीयता>गोपनीयता नीति</गोपनीयता> और <प्लेटफ़ॉर्म>प्लेटफ़ॉर्म नीतियां</प्लेटफ़ॉर्म> पढ़ ली हैं।"
 			},
 			"form": {
-				"continueWithMicrosoft": "Continue with Microsoft",
-				"signInError": "Something went wrong",
-				"signInSuccessTitle": "Signed in",
-				"signInSuccessDescription": "You will be redirected shortly",
-				"emailLabel": "Email address",
+				"continueWithMicrosoft": "माइक्रोसॉफ्ट के साथ जारी रखें",
+				"signInError": "कुछ गलत हो गया",
+				"signInSuccessTitle": "साइन इन किया गया",
+				"signInSuccessDescription": "आपको शीघ्र ही पुनः निर्देशित किया जाएगा",
+				"emailLabel": "मेल पता",
 				"emailPlaceholder": "you@university.edu",
-				"continueWithEmail": "Send sign-in link",
-				"orSeparator": "or",
-				"magicLinkError": "The sign-in link could not be sent",
-				"emailRequired": "Please enter a valid email address"
+				"continueWithEmail": "साइन-इन लिंक भेजें",
+				"orSeparator": "या",
+				"magicLinkError": "साइन-इन लिंक नहीं भेजा जा सका",
+				"emailRequired": "कृपया एक मान्य ईमेल पता प्रविष्ट करें"
 			},
 			"magicLink": {
-				"title": "Sign in to ReimburseX",
-				"body": "Confirm with one click that you want to sign in.",
-				"submit": "Sign in now"
+				"title": "रीइंबर्सएक्स में साइन इन करें",
+				"body": "एक क्लिक से पुष्टि करें कि आप साइन इन करना चाहते हैं।",
+				"submit": "अब साइन इन करो"
 			},
 			"magicLinkSent": {
-				"title": "Please check your inbox",
-				"body": "We have sent a sign-in link to <address>{email}</address>. Open it to confirm your email address.",
-				"bodyWithoutAddress": "We have sent you a sign-in link. Open it to confirm your email address.",
-				"back": "Go back"
+				"title": "कृपया अपना इनबॉक्स जांचें",
+				"body": "हमने <पता>{email}</पता> पर एक साइन-इन लिंक भेजा है। अपने ईमेल पते की पुष्टि करने के लिए इसे खोलें।",
+				"bodyWithoutAddress": "हमने आपको एक साइन-इन लिंक भेजा है। अपने ईमेल पते की पुष्टि करने के लिए इसे खोलें।",
+				"back": "वापस जाओ"
 			},
 			"error": {
-				"accountNotLinked": "An account with this email address already exists and could not be connected to this Microsoft account. Sign in with a sign-in link to that address instead.",
-				"accountPendingVerification": "An account for this email address was created with a Microsoft account and has not been confirmed yet. Sign in with that Microsoft account and confirm your address there. If it isn't yours, please contact ReimburseX support.",
-				"generic": "Sign-in could not be completed. Please try again."
+				"accountNotLinked": "इस ईमेल पते वाला एक खाता पहले से मौजूद है और इस Microsoft खाते से कनेक्ट नहीं किया जा सका। इसके बजाय उस पते पर साइन-इन लिंक के साथ साइन इन करें।",
+				"accountPendingVerification": "इस ईमेल पते के लिए एक खाता Microsoft खाते से बनाया गया था और अभी तक इसकी पुष्टि नहीं की गई है। उस Microsoft खाते से साइन इन करें और वहां अपने पते की पुष्टि करें। यदि यह आपका नहीं है, तो कृपया ReimburseX सहायता से संपर्क करें।",
+				"generic": "साइन-इन पूरा नहीं हो सका. कृपया पुन: प्रयास करें।"
 			}
 		},
 		"legal": {
 			"document": {
-				"version": "Version {version}"
+				"version": "संस्करण {version}"
 			},
 			"footer": {
-				"privacyPolicy": "Privacy Policy",
-				"termsAndConditions": "Terms and Conditions",
-				"platformPolicies": "Platform Policies",
-				"imprint": "Imprint"
+				"privacyPolicy": "गोपनीयता नीति",
+				"termsAndConditions": "नियम और शर्तें",
+				"platformPolicies": "प्लेटफ़ॉर्म नीतियां",
+				"imprint": "छाप"
 			}
 		},
 		"shared": {
 			"sidebarMenu": {
-				"triggerLoadError": "Organization could not be loaded.",
-				"settings": "Settings",
-				"signOut": "Sign out",
-				"signOutLoading": "You are being signed out",
-				"signOutSuccess": "You have been signed out successfully",
-				"signOutError": "Error signing out",
-				"orgsLoadError": "Organizations could not be loaded.",
-				"yourOrganizations": "Your Organizations",
-				"switchError": "The organization could not be switched.",
-				"headerLoadError": "Active organization could not be loaded."
+				"triggerLoadError": "संगठन लोड नहीं किया जा सका.",
+				"settings": "सेटिंग्स",
+				"signOut": "साइन आउट",
+				"signOutLoading": "आपको साइन आउट किया जा रहा है",
+				"signOutSuccess": "आपको सफलतापूर्वक साइन आउट कर दिया गया है",
+				"signOutError": "साइन आउट करने में त्रुटि",
+				"orgsLoadError": "संगठन लोड नहीं किए जा सके.",
+				"yourOrganizations": "आपके संगठन",
+				"switchError": "संगठन को बदला नहीं जा सका.",
+				"headerLoadError": "सक्रिय संगठन लोड नहीं किया जा सका."
 			},
 			"command": {
-				"searchPlaceholder": "Search..."
+				"searchPlaceholder": "खोज..."
 			},
 			"sidebar": {
 				"nav": {
-					"dashboard": "Dashboard",
-					"myReports": "My Reports",
-					"settings": "Settings"
+					"dashboard": "डैशबोर्ड",
+					"myReports": "मेरी रिपोर्ट",
+					"preSpend": "पूर्व व्यय",
+					"connectAi": "एआई (एमसीपी) कनेक्ट करें",
+					"settings": "सेटिंग्स"
 				},
 				"admin": {
-					"label": "Administration",
-					"reporting": "Reporting",
-					"reports": "Reports"
+					"label": "प्रशासन",
+					"reporting": "रिपोर्टिंग",
+					"reports": "रिपोर्टों"
 				}
 			},
 			"datePicker": {
-				"openCalendar": "Open calendar"
+				"openCalendar": "कैलेंडर खोलें"
 			},
 			"adminSettingsSidebar": {
 				"nav": {
-					"general": "General",
-					"users": "User",
-					"allowances": "Allowances",
-					"costUnits": "Cost Centers"
+					"general": "सामान्य",
+					"users": "उपयोगकर्ता",
+					"allowances": "भत्ता",
+					"costUnits": "लागत केंद्र"
 				},
-				"settingsLabel": "Settings"
+				"settingsLabel": "सेटिंग्स"
 			},
 			"themeToggle": {
-				"tooltip": "Toggle Theme"
+				"tooltip": "थीम टॉगल करें"
+			},
+			"productTour": {
+				"trigger": "यात्रा",
+				"skip": "छोडना",
+				"muteTips": "युक्तियाँ म्यूट करें",
+				"back": "पीछे",
+				"next": "अगला",
+				"done": "समझ गया"
 			},
 			"preferencesForm": {
-				"notificationsLabel": "Notifications",
-				"notificationsDescription": "Choose which notifications you want to receive",
-				"allLabel": "All notifications",
-				"allDescription": "You receive notifications for all changes to your reports.",
-				"statusLabel": "Status changes",
-				"statusDescription": "You receive notifications when the status of your reports changes.",
-				"noneLabel": "No notifications",
-				"noneDescription": "You receive no notifications.",
-				"saveSuccess": "Settings saved successfully",
-				"saveError": "Error saving settings",
-				"saveErrorFallback": "An unexpected error occurred"
+				"notificationsLabel": "सूचनाएं",
+				"notificationsDescription": "चुनें कि आप कौन सी सूचनाएं प्राप्त करना चाहते हैं",
+				"allLabel": "सभी सूचनाएं",
+				"allDescription": "आपको अपनी रिपोर्ट में सभी परिवर्तनों के लिए सूचनाएं प्राप्त होती हैं।",
+				"statusLabel": "स्थिति बदल जाती है",
+				"statusDescription": "जब आपकी रिपोर्ट की स्थिति बदलती है तो आपको सूचनाएं प्राप्त होती हैं।",
+				"noneLabel": "कोई सूचना नहीं",
+				"noneDescription": "आपको कोई सूचना नहीं मिलती.",
+				"saveSuccess": "सेटिंग्स सफलतापूर्वक सहेजी गईं",
+				"saveError": "सेटिंग सहेजने में त्रुटि",
+				"saveErrorFallback": "एक अप्रत्याशित त्रुटि हुई"
 			},
 			"adminSettingsForm": {
-				"kilometerRateLabel": "Mileage Allowance",
-				"kilometerRateDescription": "This amount is calculated per kilometer for travel expenses.",
-				"reviewerEmailLabel": "Reviewer Email",
-				"reviewerEmailDescription": "This email address will receive a notification when an expense report is submitted.",
-				"saveSuccess": "Settings saved successfully",
-				"saveError": "Error saving settings",
-				"saveErrorFallback": "An unexpected error occurred"
+				"kilometerRateLabel": "माइलेज भत्ता",
+				"kilometerRateDescription": "यह राशि यात्रा व्यय के लिए प्रति किलोमीटर गणना की जाती है।",
+				"reviewerEmailLabel": "समीक्षक ईमेल",
+				"reviewerEmailDescription": "व्यय रिपोर्ट सबमिट होने पर इस ईमेल पते पर एक अधिसूचना प्राप्त होगी।",
+				"saveSuccess": "सेटिंग्स सफलतापूर्वक सहेजी गईं",
+				"saveError": "सेटिंग सहेजने में त्रुटि",
+				"saveErrorFallback": "एक अप्रत्याशित त्रुटि हुई"
 			},
 			"dataDisplay": {
-				"layout": "Layout",
-				"layoutCompact": "Compact",
-				"layoutDefault": "Default",
-				"layoutLoose": "Casual",
-				"grouping": "Grouping",
-				"sorting": "Sorting",
-				"columnVisibility": "Column visibility",
-				"noGrouping": "No grouping",
-				"noSorting": "No sorting"
+				"layout": "लेआउट",
+				"layoutCompact": "सघन",
+				"layoutDefault": "गलती करना",
+				"layoutLoose": "अनौपचारिक",
+				"grouping": "समूहन",
+				"sorting": "छंटाई",
+				"columnVisibility": "स्तंभ दृश्यता",
+				"noGrouping": "कोई समूहीकरण नहीं",
+				"noSorting": "कोई छँटाई नहीं"
 			},
 			"filterList": {
-				"clearAll": "Clear all filters"
+				"clearAll": "सभी फ़िल्टर साफ़ करें"
 			},
 			"filterMenu": {
-				"ariaLabel": "Filter Options"
+				"ariaLabel": "फ़िल्टर विकल्प"
 			},
 			"filterRegistry": {
-				"search": "Search…",
-				"noResults": "No matches found",
-				"is": "is",
-				"isNot": "is not",
-				"contains": "contains",
-				"containsNot": "does not contain",
-				"removeFilter": "Clear filter",
-				"selectedCount": "{count} selected",
-				"daysAgo": "ago",
-				"daysIn": "in",
+				"search": "खोजना…",
+				"noResults": "कोई मेल नहीं मिले",
+				"is": "है",
+				"isNot": "क्या नहीं है",
+				"contains": "रोकना",
+				"containsNot": "शामिल नहीं है",
+				"removeFilter": "फ़िल्टर साफ़ करें",
+				"selectedCount": "{count} चयनित",
+				"daysAgo": "पहले",
+				"daysIn": "में",
 				"days": "{count, plural, one {1 day} other {# days}}"
 			},
 			"dataList": {
-				"unknown": "Unknown"
+				"unknown": "अज्ञात"
 			},
 			"expenseForm": {
 				"fields": {
-					"description": "Description",
-					"descriptionPlaceholder": "Catering team event",
-					"descriptionHint": "Expense description or comment",
-					"startDate": "Start Date",
-					"endDate": "End Date",
-					"amount": "Amount"
+					"description": "विवरण",
+					"descriptionPlaceholder": "कैटरिंग टीम इवेंट",
+					"descriptionHint": "व्यय विवरण या टिप्पणी",
+					"startDate": "आरंभ करने की तिथि",
+					"endDate": "अंतिम तिथि",
+					"amount": "मात्रा"
 				},
 				"datePlaceholder": "01/01/2026",
-				"createSuccess": "Expense created successfully",
-				"createError": "Error creating expense",
-				"unexpectedError": "An unexpected error occurred",
+				"createSuccess": "व्यय सफलतापूर्वक बनाया गया",
+				"createError": "व्यय बनाने में त्रुटि",
+				"unexpectedError": "एक अप्रत्याशित त्रुटि हुई",
 				"travel": {
-					"fromLabel": "Starting Point",
-					"fromPlaceholder": "Bengaluru",
-					"toLabel": "Endpoint",
-					"toPlaceholder": "Bengaluru",
-					"distanceLabel": "Distance",
-					"distanceHint": "Distance traveled in km",
-					"amountHint": "Automatically calculated: ₹{rate} per kilometer"
+					"fromLabel": "प्रस्थान बिंदू",
+					"fromPlaceholder": "बेंगलुरु",
+					"toLabel": "endpoint",
+					"toPlaceholder": "बेंगलुरु",
+					"distanceLabel": "दूरी",
+					"distanceHint": "तय की गई दूरी किमी में",
+					"amountHint": "स्वचालित रूप से गणना: ₹{rate} प्रति किलोमीटर"
 				},
 				"food": {
-					"durationLabel": "Duration",
-					"durationUnit": "Days",
-					"breakfastLabel": "Breakfast Deduction",
-					"breakfastHint": "Automatically calculated: - ₹{amount} per day",
-					"lunchLabel": "Lunch Deduction",
-					"lunchHint": "Automatically calculated: - ₹{amount} per day",
-					"dinnerLabel": "Dinner Deduction",
-					"dinnerHint": "Automatically calculated: - ₹{amount} per day",
-					"amountHint": "Automatically calculated: ₹{amount} per day - deductions"
+					"durationLabel": "अवधि",
+					"durationUnit": "दिन",
+					"breakfastLabel": "नाश्ते में कटौती",
+					"breakfastHint": "स्वचालित रूप से गणना: - ₹{amount} प्रति दिन",
+					"lunchLabel": "दोपहर के भोजन में कटौती",
+					"lunchHint": "स्वचालित रूप से गणना: - ₹{amount} प्रति दिन",
+					"dinnerLabel": "रात के खाने में कटौती",
+					"dinnerHint": "स्वचालित रूप से गणना: - ₹{amount} प्रति दिन",
+					"amountHint": "स्वचालित रूप से गणना: ₹{amount} प्रति दिन - कटौती"
 				},
 				"receipt": {
-					"createSuccess": "Receipt expense created successfully",
-					"createError": "Error creating receipt expense",
-					"attachmentsLabel": "Attachments",
-					"uploadFailedTitle": "Upload failed",
-					"uploadFailedCleanupDescription": "Partially uploaded files could not be cleaned up",
-					"uploadFailedDescription": "Not all files could be uploaded"
+					"createSuccess": "रसीद व्यय सफलतापूर्वक बनाया गया",
+					"createError": "रसीद व्यय बनाने में त्रुटि",
+					"attachmentsLabel": "संलग्नक",
+					"uploadFailedTitle": "अपलोड विफल रहा",
+					"uploadFailedCleanupDescription": "आंशिक रूप से अपलोड की गई फ़ाइलें साफ़ नहीं की जा सकीं",
+					"uploadFailedDescription": "सभी फ़ाइलें अपलोड नहीं की जा सकीं"
 				}
 			},
 			"billingBanner": {
 				"overSeatLimit": {
-					"title": "Your organization is over its seat limit",
-					"description": "{used} of {included} included seats are in use. Nothing is blocked — a larger tier brings the subscription back in line with the organization."
+					"title": "आपके संगठन की सीट सीमा खत्म हो गई है",
+					"description": "{used} में से {included} शामिल सीटें उपयोग में हैं। कुछ भी अवरुद्ध नहीं है - एक बड़ा स्तर सदस्यता को संगठन के अनुरूप वापस लाता है।"
 				},
 				"paymentFailing": {
-					"title": "A payment for your organization failed",
-					"description": "ReimburseX keeps working while the payment is retried. Updating the payment method now keeps the subscription from lapsing."
+					"title": "आपके संगठन का भुगतान विफल रहा",
+					"description": "भुगतान के पुनः प्रयास के दौरान ReimburseX काम करता रहता है। अब भुगतान विधि को अपडेट करने से सदस्यता समाप्त होने से बच जाती है।"
 				},
 				"readOnly": {
-					"title": "Your organization's subscription has lapsed",
-					"description": "While the subscription is inactive, no new reports or expenses can be created and no reports can be submitted. Everything already recorded stays readable, exportable and reviewable."
+					"title": "आपके संगठन की सदस्यता समाप्त हो गई है",
+					"description": "जबकि सदस्यता निष्क्रिय है, कोई नई रिपोर्ट या व्यय नहीं बनाया जा सकता है और कोई रिपोर्ट प्रस्तुत नहीं की जा सकती है। पहले से रिकॉर्ड की गई हर चीज़ पठनीय, निर्यात योग्य और समीक्षा योग्य रहती है।"
 				},
 				"refused": {
-					"title": "Your organization's subscription has lapsed",
-					"description": "New reports and expenses can be created and submitted again once the subscription has been renewed."
+					"title": "आपके संगठन की सदस्यता समाप्त हो गई है",
+					"description": "सदस्यता नवीनीकृत होने के बाद नई रिपोर्ट और खर्च दोबारा बनाए और जमा किए जा सकते हैं।"
 				},
-				"action": "Manage billing",
-				"memberHint": "Contact your organization owner to resolve this.",
+				"action": "बिलिंग प्रबंधित करें",
+				"memberHint": "इसे हल करने के लिए अपने संगठन के मालिक से संपर्क करें।",
 				"trial": {
-					"title": "Trial in progress",
+					"title": "ट्रायल चल रहा है",
 					"description": "You have {days, plural, one {one day} other {# days}} left of your ReimburseX trial. Add payment details so your organization can keep working afterwards.",
-					"descriptionEnded": "Your trial has ended. Without payment details your organization becomes read-only shortly.",
-					"descriptionNoDate": "You are trying ReimburseX. Add payment details so your organization can keep working after the trial."
+					"descriptionEnded": "आपका परीक्षण समाप्त हो गया है. भुगतान विवरण के बिना आपका संगठन शीघ्र ही केवल पढ़ने योग्य बन जाता है।",
+					"descriptionNoDate": "आप ReimburseX का प्रयास कर रहे हैं. भुगतान विवरण जोड़ें ताकि आपका संगठन परीक्षण के बाद भी काम करना जारी रख सके।"
 				}
 			}
 		},
 		"preferences": {
 			"page": {
-				"title": "Settings",
-				"description": "Manage your personal preferences",
-				"bankingDetailsTitle": "Bank Accounts",
-				"bankingDetailsDescription": "To receive reimbursements, you must set up at least one bank account."
+				"title": "सेटिंग्स",
+				"description": "अपनी व्यक्तिगत प्राथमिकताएँ प्रबंधित करें",
+				"bankingDetailsTitle": "बैंक खाते",
+				"bankingDetailsDescription": "प्रतिपूर्ति प्राप्त करने के लिए, आपको कम से कम एक बैंक खाता स्थापित करना होगा।"
 			},
 			"bankingDetailsList": {
-				"addNew": "Neue Bankverbindung anlegen",
-				"createdAt": "Created on {date} at {time}",
-				"deleteSuccess": "Bank account deleted successfully",
-				"deleteError": "Error deleting bank account",
-				"unexpectedError": "An unexpected error occurred",
-				"deleteDialogTitle": "Delete bank account?",
-				"deleteDialogDescription": "The bank account \"{title}\" will be permanently deleted. This action cannot be undone."
+				"addNew": "न्यू बैंकवरबिंडुंग एलेगेन",
+				"createdAt": "{date} पर {time} पर बनाया गया",
+				"deleteSuccess": "बैंक खाता सफलतापूर्वक हटा दिया गया",
+				"deleteError": "बैंक खाता हटाने में त्रुटि",
+				"unexpectedError": "एक अप्रत्याशित त्रुटि हुई",
+				"deleteDialogTitle": "बैंक खाता हटाएं?",
+				"deleteDialogDescription": "बैंक खाता \"{title}\" स्थायी रूप से हटा दिया जाएगा। इस एक्शन को वापस नहीं किया जा सकता।"
 			},
 			"bankingDetailsForm": {
-				"titleLabel": "Title",
-				"titleHint": "Use this title to easily recognize this bank account later.",
-				"ibanLabel": "Account / UPI",
-				"nameLabel": "Name",
-				"nameHint": "Make sure the name matches the account holder name registered with your bank."
+				"titleLabel": "शीर्षक",
+				"titleHint": "बाद में इस बैंक खाते को आसानी से पहचानने के लिए इस शीर्षक का उपयोग करें।",
+				"ibanLabel": "खाता/यूपीआई",
+				"nameLabel": "नाम",
+				"nameHint": "सुनिश्चित करें कि नाम आपके बैंक में पंजीकृत खाताधारक के नाम से मेल खाता हो।"
 			},
 			"editBankingDetails": {
-				"dialogTitle": "Edit bank account",
-				"dialogDescription": "Edit your bank account to receive payments.",
-				"loadError": "Error loading bank account",
-				"updateSuccess": "Bank account updated successfully",
-				"updateError": "Error updating bank account",
-				"unexpectedError": "An unexpected error occurred",
-				"saving": "Saving..."
+				"dialogTitle": "बैंक खाता संपादित करें",
+				"dialogDescription": "भुगतान प्राप्त करने के लिए अपना बैंक खाता संपादित करें।",
+				"loadError": "बैंक खाता लोड करने में त्रुटि",
+				"updateSuccess": "बैंक खाता सफलतापूर्वक अपडेट हो गया",
+				"updateError": "बैंक खाता अपडेट करने में त्रुटि",
+				"unexpectedError": "एक अप्रत्याशित त्रुटि हुई",
+				"saving": "सहेजा जा रहा है..."
 			},
 			"createBankingDetails": {
-				"dialogTitle": "New Bank Account",
-				"dialogDescription": "Add a new bank account to receive payments.",
-				"createSuccess": "Bank account created successfully",
-				"createError": "Error creating bank account",
-				"unexpectedError": "An unexpected error occurred",
-				"creating": "Creating..."
+				"dialogTitle": "नया बैंक खाता",
+				"dialogDescription": "भुगतान प्राप्त करने के लिए एक नया बैंक खाता जोड़ें।",
+				"createSuccess": "बैंक खाता सफलतापूर्वक बनाया गया",
+				"createError": "बैंक खाता बनाने में त्रुटि",
+				"unexpectedError": "एक अप्रत्याशित त्रुटि हुई",
+				"creating": "बनाया जा रहा है..."
 			}
 		},
 		"adminReports": {
 			"page": {
-				"title": "Admin Dashboard",
-				"description": "Manage your expense reports"
+				"title": "व्यवस्थापक डैशबोर्ड",
+				"description": "अपनी व्यय रिपोर्ट प्रबंधित करें"
 			}
 		},
 		"acceptInvitation": {
-			"title": "Accept invitation",
-			"signOutFailed": "You could not be signed out. Please try again.",
-			"description": "You have been invited to an organization. Confirm to join.",
-			"acceptButton": "Accept invitation",
-			"acceptError": "The invitation could not be accepted",
-			"unexpectedError": "An unexpected error occurred",
-			"invitedTo": "You have been invited to {organization}.",
-			"wrongAccountTitle": "This invitation belongs to a different address",
-			"wrongAccountBody": "This invitation was sent to {invited}. You are signed in as {current}.",
-			"wrongAccountHint": "Sign in as {invited} to accept it — or ask for a new invitation to {current}.",
-			"switchAccount": "Sign in with a different account",
-			"needsVerificationTitle": "Confirm your email address first",
-			"needsVerificationBody": "Before you can accept an invitation, you need to confirm that {email} belongs to you.",
-			"unavailableTitle": "This invitation is no longer valid",
-			"unavailableBody": "It has already been accepted or has expired. Ask your organization for a new invitation."
+			"title": "निमंत्रण स्वीकार करो",
+			"signOutFailed": "आपको साइन आउट नहीं किया जा सका. कृपया पुन: प्रयास करें।",
+			"description": "आपको एक संगठन में आमंत्रित किया गया है. शामिल होने की पुष्टि करें.",
+			"acceptButton": "निमंत्रण स्वीकार करो",
+			"acceptError": "निमंत्रण स्वीकार नहीं किया जा सका",
+			"unexpectedError": "एक अप्रत्याशित त्रुटि हुई",
+			"invitedTo": "आपको {organization} में आमंत्रित किया गया है।",
+			"wrongAccountTitle": "यह निमंत्रण किसी भिन्न पते का है",
+			"wrongAccountBody": "यह निमंत्रण {invited} को भेजा गया था। आप {current} के रूप में साइन इन हैं।",
+			"wrongAccountHint": "इसे स्वीकार करने के लिए {invited} के रूप में साइन इन करें - या {current} के लिए एक नया निमंत्रण मांगें।",
+			"switchAccount": "किसी भिन्न खाते से साइन इन करें",
+			"needsVerificationTitle": "पहले अपने ईमेल पते की पुष्टि करें",
+			"needsVerificationBody": "इससे पहले कि आप निमंत्रण स्वीकार कर सकें, आपको यह पुष्टि करनी होगी कि {email} आपका है।",
+			"unavailableTitle": "यह आमंत्रण अब मान्य नहीं है",
+			"unavailableBody": "यह पहले ही स्वीकृत हो चुका है या समाप्त हो चुका है। अपने संगठन से नए आमंत्रण के लिए पूछें."
 		},
 		"noOrg": {
-			"title": "No organization yet",
-			"subtitle": "Your account ({email}) does not belong to an organization yet.",
-			"invitationsTitle": "Open invitations",
-			"invitationsHint": "Accept an invitation to join that organization.",
-			"openInvitation": "Open invitation",
-			"createTitle": "Create your own organization",
-			"createHint": "Create an organization for your initiative. You get 30 days of ReimburseX free, with no payment details.",
-			"nameLabel": "Organization name",
-			"namePlaceholder": "e.g. Robotics Society",
-			"createButton": "Create organization",
-			"createFailed": "The organization could not be created",
-			"needsVerification": "Confirm your email address ({email}) first to create an organization.",
-			"manageOrgs": "Manage organizations",
-			"signOut": "Sign out",
-			"sendVerification": "Send confirmation email",
-			"verificationSent": "We have sent an email to {email}.",
-			"verificationFailed": "The confirmation email could not be sent"
+			"title": "अभी तक कोई संगठन नहीं",
+			"subtitle": "आपका खाता ({email}) अभी तक किसी संगठन से संबंधित नहीं है।",
+			"invitationsTitle": "आमंत्रण खोलें",
+			"invitationsHint": "उस संगठन में शामिल होने का निमंत्रण स्वीकार करें.",
+			"openInvitation": "खुला आमंत्रण",
+			"createTitle": "अपना खुद का संगठन बनाएं",
+			"createHint": "अपनी पहल के लिए एक संगठन बनाएं. आपको बिना किसी भुगतान विवरण के 30 दिनों का रीइंबर्सएक्स मुफ़्त मिलता है।",
+			"nameLabel": "संगठन का नाम",
+			"namePlaceholder": "जैसे रोबोटिक्स सोसायटी",
+			"createButton": "संगठन बनाएं",
+			"createFailed": "संगठन नहीं बन सका",
+			"needsVerification": "संगठन बनाने के लिए पहले अपने ईमेल पते ({email}) की पुष्टि करें।",
+			"manageOrgs": "संगठनों का प्रबंधन करें",
+			"signOut": "साइन आउट",
+			"sendVerification": "पुष्टिकरण ईमेल भेजें",
+			"verificationSent": "हमने {email} को एक ईमेल भेजा है।",
+			"verificationFailed": "पुष्टिकरण ईमेल नहीं भेजा जा सका"
 		},
 		"onboarding": {
-			"signOut": "Sign out",
-			"signOutFailed": "You could not be signed out. Please try again.",
-			"signedInAs": "Signed in as",
+			"signOut": "साइन आउट",
+			"signOutFailed": "आपको साइन आउट नहीं किया जा सका. कृपया पुन: प्रयास करें।",
+			"signedInAs": "इस रूप में साइन इन किया",
 			"confirmEmail": {
-				"title": "Confirm your email address",
-				"subtitle": "We need to confirm that {email} belongs to you before you can continue.",
-				"sendButton": "Send confirmation email",
-				"sent": "A confirmation email to {email} is on its way. If it has not arrived within a few minutes, check your spam folder or ask for another.",
-				"sendFailed": "The confirmation email could not be sent",
-				"afterHint": "Open the link in the email, then return to this page."
+				"title": "आपका ईमेल पते की पुष्टि करें",
+				"subtitle": "आपके जारी रखने से पहले हमें यह पुष्टि करनी होगी कि {email} आपका है।",
+				"sendButton": "पुष्टिकरण ईमेल भेजें",
+				"sent": "{email} को एक पुष्टिकरण ईमेल भेजा जा रहा है। यदि यह कुछ मिनटों के भीतर नहीं आया है, तो अपने स्पैम फ़ोल्डर की जाँच करें या दूसरे के लिए पूछें।",
+				"sendFailed": "पुष्टिकरण ईमेल नहीं भेजा जा सका",
+				"afterHint": "ईमेल में लिंक खोलें, फिर इस पृष्ठ पर वापस लौटें।"
 			},
 			"name": {
-				"title": "What should we call you?",
-				"subtitle": "Your name appears on the reports you submit and in the emails ReimburseX sends about them.",
-				"label": "Full name",
-				"placeholder": "e.g. Alex Braun",
-				"submit": "Continue",
-				"required": "Please enter your name",
-				"saveFailed": "Your name could not be saved"
+				"title": "हमें आपको क्या कहकर पुकारना चाहिए?",
+				"subtitle": "आपका नाम आपके द्वारा सबमिट की गई रिपोर्ट और उनके बारे में ReimburseX द्वारा भेजे गए ईमेल में दिखाई देता है।",
+				"label": "पूरा नाम",
+				"placeholder": "जैसे एलेक्स ब्रौन",
+				"submit": "जारी रखना",
+				"required": "कृपया अपना नाम दर्ज करें",
+				"saveFailed": "आपका नाम सहेजा नहीं जा सका"
 			},
 			"organization": {
-				"title": "Join an organization",
-				"subtitle": "You have been invited to the following organizations.",
-				"emptyTitle": "Create your organization",
-				"emptySubtitle": "Nothing has invited you yet. Create an organization for your initiative to get started.",
-				"join": "Join",
-				"joinFailed": "You could not be added to that organization",
-				"createInstead": "Create organization instead",
-				"or": "Or"
+				"title": "किसी संगठन से जुड़ें",
+				"subtitle": "आपको निम्नलिखित संगठनों में आमंत्रित किया गया है.",
+				"emptyTitle": "अपना संगठन बनाएं",
+				"emptySubtitle": "आपको अभी तक किसी ने आमंत्रित नहीं किया है. अपनी पहल शुरू करने के लिए एक संगठन बनाएं।",
+				"join": "जोड़ना",
+				"joinFailed": "आपको उस संगठन में नहीं जोड़ा जा सका",
+				"createInstead": "इसके बजाय संगठन बनाएं",
+				"or": "या"
 			},
 			"create": {
-				"title": "Create your organization",
-				"subtitle": "You become its owner. ReimburseX is free for 30 days, with no payment details.",
-				"nameLabel": "Organization name",
-				"namePlaceholder": "e.g. Robotics Society",
-				"nameRequired": "Please enter a name",
-				"submit": "Create organization",
-				"createFailed": "The organization could not be created",
-				"needsVerification": "Confirm your email address ({email}) first to create an organization.",
-				"back": "Back to invitations"
+				"title": "अपना संगठन बनाएं",
+				"subtitle": "तुम उसके मालिक बन जाओ. ReimburseX 30 दिनों के लिए निःशुल्क है, इसमें कोई भुगतान विवरण नहीं है।",
+				"nameLabel": "संगठन का नाम",
+				"namePlaceholder": "जैसे रोबोटिक्स सोसायटी",
+				"nameRequired": "कृपया एक नाम दर्ज करें",
+				"submit": "संगठन बनाएं",
+				"createFailed": "संगठन नहीं बन सका",
+				"needsVerification": "संगठन बनाने के लिए पहले अपने ईमेल पते ({email}) की पुष्टि करें।",
+				"back": "निमंत्रण पर वापस जाएँ"
 			},
 			"progress": {
-				"stepOf": "Step {current} of {total}"
+				"stepOf": "{total} का चरण {current}"
 			},
 			"invite": {
-				"title": "Invite your colleagues",
-				"subtitle": "They get an email with a link to {organizationName}. You can also do this later in settings.",
-				"emailPlaceholder": "colleague@university.edu",
-				"emailLabel": "Email address {number}",
-				"addAnother": "Add another address",
-				"submit": "Send invitations",
-				"skip": "Skip for now",
-				"invalidEmail": "Please enter a valid email address",
-				"inviteFailed": "The invitations could not be sent",
+				"title": "अपने सहकर्मियों को आमंत्रित करें",
+				"subtitle": "उन्हें {organizationName} के लिंक वाला एक ईमेल मिलता है। आप इसे बाद में सेटिंग में भी कर सकते हैं.",
+				"emailPlaceholder": "सहयोगी@university.edu",
+				"emailLabel": "ईमेल पता {number}",
+				"addAnother": "दूसरा पता जोड़ें",
+				"submit": "निमंत्रण भेजें",
+				"skip": "अभी के लिए छोड़ दे",
+				"invalidEmail": "कृपया एक मान्य ईमेल पता प्रविष्ट करें",
+				"inviteFailed": "निमंत्रण नहीं भेजे जा सके",
 				"inviteSent": "{count, plural, one {One invitation sent} other {# invitations sent}}"
 			},
 			"trial": {
-				"title": "Try ReimburseX free for 30 days",
-				"subtitle": "Your organization is fully usable for 30 days, with no payment details. After that you choose a tier; without one, everything already recorded stays readable and exportable.",
+				"title": "30 दिनों के लिए ReimburseX निःशुल्क आज़माएँ",
+				"subtitle": "आपका संगठन बिना किसी भुगतान विवरण के 30 दिनों के लिए पूरी तरह से उपयोग योग्य है। उसके बाद आप एक स्तर चुनें; इसके बिना, पहले से रिकॉर्ड की गई हर चीज़ पठनीय और निर्यात योग्य रहती है।",
 				"features": {
-					"reports": "Collect expenses into reports and submit them together",
-					"receipts": "Attach receipts directly to every expense",
-					"review": "Review reports, send them back, and approve them",
-					"allowances": "Travel and meal allowances at your organization's own rates",
-					"costUnits": "Assign expenses to cost units and report on them",
-					"export": "Export reports as PDF, including the banking details for the payout"
+					"reports": "खर्चों को रिपोर्ट में एकत्रित करें और उन्हें एक साथ जमा करें",
+					"receipts": "प्रत्येक व्यय पर रसीदें सीधे संलग्न करें",
+					"review": "रिपोर्ट की समीक्षा करें, उन्हें वापस भेजें और उन्हें स्वीकृत करें",
+					"allowances": "आपके संगठन की अपनी दरों पर यात्रा और भोजन भत्ते",
+					"costUnits": "लागत इकाइयों को खर्च सौंपें और उन पर रिपोर्ट करें",
+					"export": "भुगतान के लिए बैंकिंग विवरण सहित रिपोर्ट को पीडीएफ के रूप में निर्यात करें"
 				},
-				"footnote": "Every tier includes the same functionality and differs only in the number of members it includes.",
-				"continue": "Continue",
+				"footnote": "प्रत्येक स्तर में समान कार्यक्षमता शामिल होती है और केवल इसमें शामिल सदस्यों की संख्या में अंतर होता है।",
+				"continue": "जारी रखना",
 				"subscribe": {
-					"title": "Choose a tier",
-					"subtitle": "You have already used your free trial, so this organization starts read-only. Choose a tier to work in it — until then, everything recorded stays readable.",
-					"continue": "Choose a tier"
+					"title": "एक स्तर चुनें",
+					"subtitle": "आप पहले ही अपने निःशुल्क परीक्षण का उपयोग कर चुके हैं, इसलिए यह संगठन केवल-पढ़ने के लिए प्रारंभ करता है। इसमें काम करने के लिए एक स्तर चुनें - तब तक, रिकॉर्ड की गई हर चीज़ पढ़ने योग्य बनी रहेगी।",
+					"continue": "एक स्तर चुनें"
 				},
 				"ready": {
-					"title": "Your organization is ready",
-					"subtitle": "Here is what you can do with ReimburseX."
+					"title": "आपका संगठन तैयार है",
+					"subtitle": "यहाँ आप ReimburseX के साथ क्या कर सकते हैं।"
 				}
 			}
 		}
 	},
 	"validation": {
 		"report": {
-			"titleRequired": "Please enter a title.",
-			"costUnitRequired": "Please select a cost center.",
-			"bankingDetailsRequired": "Please select a bank account.",
-			"editTitleRequired": "Title cannot be empty."
+			"titleRequired": "कृपया एक शीर्षक दर्ज करें.",
+			"costUnitRequired": "कृपया एक लागत केंद्र चुनें.",
+			"bankingDetailsRequired": "कृपया एक बैंक खाता चुनें.",
+			"editTitleRequired": "शीर्षक खाली नहीं हो सकता."
 		},
 		"banking": {
-			"invalidIban": "Invalid Account / IFSC or UPI ID"
+			"invalidIban": "अमान्य खाता/आईएफएससी या यूपीआई आईडी"
 		},
 		"expense": {
-			"startDateRequired": "Start date is required",
-			"invalidStartDate": "Invalid start date",
-			"endDateRequired": "End date is required",
-			"invalidEndDate": "Invalid end date"
+			"startDateRequired": "प्रारंभ दिनांक आवश्यक है",
+			"invalidStartDate": "अमान्य प्रारंभ दिनांक",
+			"endDateRequired": "समाप्ति तिथि आवश्यक है",
+			"invalidEndDate": "अमान्य अंतिम तिथि"
 		},
 		"organization": {
-			"nameRequired": "Name is required",
-			"slugRequired": "Slug is required",
-			"slugFormat": "Only lowercase letters, numbers, and \"-\" allowed",
-			"logoInvalid": "Please enter a valid logo URL",
-			"tenantIdInvalid": "Microsoft Tenant ID must be a valid UUID"
+			"nameRequired": "नाम आवश्यक है",
+			"slugRequired": "स्लग आवश्यक है",
+			"slugFormat": "केवल छोटे अक्षरों, संख्याओं और \"-\" की अनुमति है",
+			"logoInvalid": "कृपया एक मान्य लोगो URL दर्ज करें",
+			"tenantIdInvalid": "माइक्रोसॉफ्ट टेनेंट आईडी एक वैध यूयूआईडी होनी चाहिए"
 		}
 	},
 	"emails": {
 		"shared": {
-			"supportPrompt": "If you have any questions, please contact <email>contact@maheshs.site</email>.",
-			"regards": "Best regards,",
-			"team": "Your ReimburseX team",
-			"linkText": "here"
+			"supportPrompt": "यदि आपके कोई प्रश्न हैं, तो कृपया <email>contact@maheshs.site</email> पर संपर्क करें।",
+			"regards": "साभार,",
+			"team": "आपकी रीइंबर्सएक्स टीम",
+			"linkText": "यहाँ"
 		},
 		"reportReceived": {
-			"subject": "New expense report submitted",
-			"preview": "\"{title}\" from {from}",
-			"greeting": "Hello,",
-			"body": "User <strong>{from}</strong> has submitted a new expense report via ReimburseX. You can review the report <link>here</link>.",
-			"footer": "You received this email because you are registered as a reviewer in ReimburseX. If you are not a reviewer, please ignore this email."
+			"subject": "नई व्यय रिपोर्ट प्रस्तुत की गई",
+			"preview": "\"{title}\" से {from}",
+			"greeting": "नमस्ते,",
+			"body": "उपयोगकर्ता <strong>{from}</strong> ने ReimburseX के माध्यम से एक नई व्यय रिपोर्ट सबमिट की है। आप रिपोर्ट की समीक्षा <लिंक>यहां</लिंक> कर सकते हैं।",
+			"footer": "आपको यह ईमेल इसलिए प्राप्त हुआ क्योंकि आप ReimburseX में एक समीक्षक के रूप में पंजीकृत हैं। यदि आप समीक्षक नहीं हैं, तो कृपया इस ईमेल पर ध्यान न दें।"
 		},
 		"reportSubmitted": {
-			"subject": "Expense report submitted",
-			"preview": "Your expense report has been submitted successfully",
-			"greeting": "Hello {name},",
-			"body": "We confirm that your expense report \"{title}\" was successfully submitted. Please wait for approval by a reviewer.",
-			"footer": "You received this email because you submitted an expense report. If you did not submit a report, please ignore this email."
+			"subject": "व्यय रिपोर्ट प्रस्तुत की गई",
+			"preview": "आपकी व्यय रिपोर्ट सफलतापूर्वक सबमिट कर दी गई है",
+			"greeting": "नमस्ते {name},",
+			"body": "हम पुष्टि करते हैं कि आपकी व्यय रिपोर्ट \"{title}\" सफलतापूर्वक सबमिट कर दी गई है। कृपया समीक्षक द्वारा अनुमोदन की प्रतीक्षा करें।",
+			"footer": "आपको यह ईमेल इसलिए प्राप्त हुआ क्योंकि आपने व्यय रिपोर्ट सबमिट की थी। यदि आपने कोई रिपोर्ट सबमिट नहीं की है, तो कृपया इस ईमेल पर ध्यान न दें।"
 		},
 		"statusChanged": {
-			"subject": "Status of your expense report changed",
-			"preview": "The status of your expense report was changed to \"{status}\".",
-			"greeting": "Hello {name},",
-			"body": "The status of your expense report <strong>\"{title}\"</strong> was changed to <strong>{status}</strong>. You can view it <link>here</link>.",
-			"footer": "You received this email because you submitted an expense report. If you did not submit a report, please ignore this email."
+			"subject": "आपकी व्यय रिपोर्ट की स्थिति बदल गई",
+			"preview": "आपकी व्यय रिपोर्ट की स्थिति बदलकर \"{status}\" कर दी गई।",
+			"greeting": "नमस्ते {name},",
+			"body": "आपकी व्यय रिपोर्ट की स्थिति <strong>\"{title}\"</strong> को बदलकर <strong>{status}</strong> कर दिया गया है। आप इसे <लिंक>यहां</लिंक> देख सकते हैं।",
+			"footer": "आपको यह ईमेल इसलिए प्राप्त हुआ क्योंकि आपने व्यय रिपोर्ट सबमिट की थी। यदि आपने कोई रिपोर्ट सबमिट नहीं की है, तो कृपया इस ईमेल पर ध्यान न दें।"
 		},
 		"orgInvitation": {
-			"subject": "Invitation to {organization}",
-			"preview": "{inviter} invited you to {organization}",
-			"heading": "Invitation to {organization}",
-			"greeting": "Hello,",
-			"body": "<strong>{inviter}</strong> invited you to <strong>{organization}</strong> on ReimburseX.",
-			"cta": "Accept invitation",
-			"expiry": "This link expires in 48 hours.",
-			"footer": "You received this email because you were invited to an organization in ReimburseX. If you did not expect this, please ignore this email."
+			"subject": "{organization} को निमंत्रण",
+			"preview": "{inviter} ने आपको {organization} में आमंत्रित किया है",
+			"heading": "{organization} को निमंत्रण",
+			"greeting": "नमस्ते,",
+			"body": "<strong>{inviter}</strong> ने आपको ReimburseX पर <strong>{organization}</strong> के लिए आमंत्रित किया है।",
+			"cta": "निमंत्रण स्वीकार करो",
+			"expiry": "यह लिंक 48 घंटे में समाप्त हो जाता है.",
+			"footer": "आपको यह ईमेल इसलिए प्राप्त हुआ क्योंकि आपको ReimburseX में एक संगठन में आमंत्रित किया गया था। यदि आपको इसकी उम्मीद नहीं थी, तो कृपया इस ईमेल को अनदेखा करें।"
 		},
 		"emailVerification": {
-			"subject": "Confirm your email address",
-			"preview": "Confirm your email address for ReimburseX",
-			"heading": "Confirm your email address",
-			"greeting": "Hello,",
-			"body": "Please confirm that this email address belongs to you. Until you do, you cannot accept an invitation or create an organization.",
-			"cta": "Confirm email address",
-			"expiry": "This link expires in 24 hours.",
-			"footer": "You are receiving this email because this address was used at ReimburseX. If that was not you, you can ignore this email."
+			"subject": "आपका ईमेल पते की पुष्टि करें",
+			"preview": "ReimburseX के लिए अपने ईमेल पते की पुष्टि करें",
+			"heading": "आपका ईमेल पते की पुष्टि करें",
+			"greeting": "नमस्ते,",
+			"body": "कृपया पुष्टि करें कि यह ईमेल पता आपका है। जब तक आप ऐसा नहीं करते, आप निमंत्रण स्वीकार नहीं कर सकते या कोई संगठन नहीं बना सकते।",
+			"cta": "ईमेल पते की पुष्टि करें",
+			"expiry": "यह लिंक 24 घंटे में समाप्त हो जाता है.",
+			"footer": "आपको यह ईमेल इसलिए प्राप्त हो रहा है क्योंकि इस पते का उपयोग ReimburseX में किया गया था। यदि वह आप नहीं थे, तो आप इस ईमेल को अनदेखा कर सकते हैं।"
 		},
 		"magicLink": {
-			"subject": "Your sign-in link for ReimburseX",
-			"preview": "Your sign-in link for ReimburseX",
-			"heading": "Sign in to ReimburseX",
-			"greeting": "Hello,",
-			"body": "Use the button below to sign in. Opening it also confirms that this email address belongs to you.",
-			"cta": "Sign in",
-			"expiry": "This link expires in 15 minutes and can only be used once.",
-			"footer": "You are receiving this email because a sign-in was requested for this address at ReimburseX. If that was not you, you can ignore this email."
+			"subject": "ReimburseX के लिए आपका साइन-इन लिंक",
+			"preview": "ReimburseX के लिए आपका साइन-इन लिंक",
+			"heading": "रीइंबर्सएक्स में साइन इन करें",
+			"greeting": "नमस्ते,",
+			"body": "साइन इन करने के लिए नीचे दिए गए बटन का उपयोग करें। इसे खोलने से यह भी पुष्टि हो जाती है कि यह ईमेल पता आपका ही है।",
+			"cta": "दाखिल करना",
+			"expiry": "यह लिंक 15 मिनट में समाप्त हो जाता है और इसका उपयोग केवल एक बार किया जा सकता है।",
+			"footer": "आपको यह ईमेल इसलिए प्राप्त हो रहा है क्योंकि ReimburseX पर इस पते के लिए साइन-इन का अनुरोध किया गया था। यदि वह आप नहीं थे, तो आप इस ईमेल को अनदेखा कर सकते हैं।"
 		},
 		"trialEnding": {
-			"subject": "Your ReimburseX trial ends in three days",
-			"preview": "The trial for {organization} ends in three days",
-			"heading": "The trial for {organization} is ending",
-			"greeting": "Hello,",
-			"body": "The free trial for {organization} ends in three days.",
-			"consequence": "Without payment details the organization becomes read-only afterwards: everything already recorded stays visible and exportable, but no new reports can be created or submitted.",
-			"cta": "Add payment details",
-			"footer": "You are receiving this email because you own this organization at ReimburseX."
+			"subject": "आपका ReimburseX परीक्षण तीन दिनों में समाप्त हो जाएगा",
+			"preview": "{organization} का परीक्षण तीन दिनों में समाप्त हो जाएगा",
+			"heading": "{organization} का परीक्षण समाप्त हो रहा है",
+			"greeting": "नमस्ते,",
+			"body": "{organization} का निःशुल्क परीक्षण तीन दिनों में समाप्त हो जाएगा।",
+			"consequence": "भुगतान विवरण के बिना संगठन बाद में केवल पढ़ने योग्य बन जाता है: पहले से दर्ज की गई सभी चीजें दृश्यमान और निर्यात योग्य रहती हैं, लेकिन कोई नई रिपोर्ट नहीं बनाई या सबमिट की जा सकती है।",
+			"cta": "भुगतान विवरण जोड़ें",
+			"footer": "आपको यह ईमेल इसलिए प्राप्त हो रहा है क्योंकि आप ReimburseX पर इस संगठन के स्वामी हैं।"
 		}
 	}
 }

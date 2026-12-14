@@ -2,1647 +2,1657 @@
 	"common": {
 		"appName": "ReimburseX",
 		"saveBar": {
-			"message": "You have unsaved changes",
-			"save": "Save",
-			"saving": "Saving…",
-			"discard": "Discard",
-			"saved": "Saved",
-			"savedMessage": "All changes saved"
+			"message": "Tienes cambios sin guardar",
+			"save": "Ahorrar",
+			"saving": "Ahorro…",
+			"discard": "Desechar",
+			"saved": "Guardado",
+			"savedMessage": "Todos los cambios guardados"
 		}
 	},
 	"enums": {
 		"reportStatus": {
-			"draft": "Draft",
-			"pendingApproval": "Pending Approval",
-			"needsRevision": "Needs Revision",
-			"accepted": "Accepted",
-			"rejected": "Rejected",
-			"paid": "Paid"
+			"draft": "Borrador",
+			"pendingApproval": "Pendiente de aprobación",
+			"needsRevision": "Necesita revisión",
+			"accepted": "Aceptado",
+			"rejected": "Rechazado",
+			"paid": "Pagado"
 		},
 		"expenseType": {
-			"receipt": "Receipt",
-			"travel": "Travel",
-			"food": "Meal Allowance"
+			"receipt": "Recibo",
+			"travel": "Viajar",
+			"food": "Subsidio de comida"
 		}
 	},
 	"modules": {
 		"admin": {
 			"navbar": {
-				"breadcrumb": "Admin",
-				"breadcrumbReports": "Reports",
-				"newReport": "New Report"
+				"breadcrumb": "Administración",
+				"breadcrumbReports": "Informes",
+				"newReport": "Nuevo informe"
 			},
 			"toolbar": {
-				"all": "All",
-				"pending": "Pending",
-				"processed": "Processed"
+				"all": "Todo",
+				"pending": "Pendiente",
+				"processed": "Procesado"
 			},
 			"columns": {
 				"tag": {
-					"label": "Report ID",
-					"placeholder": "Report ID"
+					"label": "ID de informe",
+					"placeholder": "ID de informe"
 				},
 				"title": {
-					"label": "Title",
-					"placeholder": "Title"
+					"label": "Título",
+					"placeholder": "Título"
 				},
 				"costUnit": {
-					"label": "Cost Center",
-					"placeholder": "Cost Center"
+					"label": "Centro de costos",
+					"placeholder": "Centro de costos"
 				},
 				"status": {
-					"label": "Status",
-					"placeholder": "Status"
+					"label": "Estado",
+					"placeholder": "Estado"
 				},
 				"owner": {
-					"label": "Creator",
-					"placeholder": "Creator"
+					"label": "Creador",
+					"placeholder": "Creador"
 				},
 				"createdAt": {
-					"label": "Created on",
-					"placeholder": "Created on"
+					"label": "Creado el",
+					"placeholder": "Creado el"
 				},
 				"lastUpdatedAt": {
-					"label": "Last updated",
-					"placeholder": "Last updated"
+					"label": "Última actualización",
+					"placeholder": "Última actualización"
 				},
-				"dateTime": "{date} at {time}"
+				"dateTime": "{date} en {time}"
 			},
 			"grid": {
-				"noResults": "No results.",
-				"reportsCount": "{count} reports",
-				"pageIndicator": "Page {current} / {total}"
+				"noResults": "Sin resultados.",
+				"reportsCount": "{count} informes",
+				"pageIndicator": "Página {current} / {total}"
 			},
 			"sidebar": {
-				"back": "Back",
-				"organizations": "Organizations"
+				"back": "Atrás",
+				"organizations": "Organizaciones"
 			},
 			"orgsContent": {
-				"title": "Organizations",
-				"description": "Manage organizations and their tenant mapping.",
-				"createCardTitle": "New Organization",
-				"createCardDescription": "Create a new organization to collaborate",
-				"listTitle": "Organizations",
-				"createSuccess": "Organization created successfully.",
-				"createButton": "Create organization",
-				"createDialogTitle": "Create new organization",
-				"nameLabel": "Name",
-				"namePlaceholder": "My Organization",
-				"microsoftTenantIdLabel": "Microsoft Tenant ID",
+				"title": "Organizaciones",
+				"description": "Gestione las organizaciones y su mapeo de inquilinos.",
+				"createCardTitle": "Nueva organización",
+				"createCardDescription": "Crear una nueva organización para colaborar",
+				"listTitle": "Organizaciones",
+				"createSuccess": "Organización creada exitosamente.",
+				"createButton": "Crear organización",
+				"createDialogTitle": "Crear nueva organización",
+				"nameLabel": "Nombre",
+				"namePlaceholder": "Mi organización",
+				"microsoftTenantIdLabel": "ID de inquilino de Microsoft",
 				"microsoftTenantIdPlaceholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-				"microsoftTenantIdDescription": "The tenant ID from Microsoft Entra ID. All users from this tenant will automatically be assigned to this organization.",
-				"cancelButton": "Cancel",
-				"createSubmitPending": "Creating…",
-				"createSubmitAction": "Create"
+				"microsoftTenantIdDescription": "El ID del inquilino de Microsoft Entra ID. Todos los usuarios de este inquilino serán asignados automáticamente a esta organización.",
+				"cancelButton": "Cancelar",
+				"createSubmitPending": "Creando…",
+				"createSubmitAction": "Crear"
 			},
 			"orgDetails": {
-				"backAction": "Back",
-				"headerDescription": "Manage organizations and their tenant mapping.",
+				"backAction": "Atrás",
+				"headerDescription": "Gestione las organizaciones y su mapeo de inquilinos.",
 				"metrics": {
-					"members": "Members",
-					"reports": "Reports",
-					"admins": "Admins",
-					"invitations": "Invitations"
+					"members": "Miembros",
+					"reports": "Informes",
+					"admins": "Administradores",
+					"invitations": "Invitaciones"
 				},
-				"adminsHeading": "Admins",
-				"emptyAdminsTitle": "No admins",
-				"emptyAdminsDescription": "No administrators found in this organization",
+				"adminsHeading": "Administradores",
+				"emptyAdminsTitle": "Sin administradores",
+				"emptyAdminsDescription": "No se encontraron administradores en esta organización.",
 				"generalForm": {
 					"sectionTitle": "General",
-					"nameLabel": "Name",
-					"nameDescription": "Displayed to users in app and emails",
-					"namePlaceholder": "My Organization",
-					"slugLabel": "Slug",
-					"slugDescription": "For unique and user-friendly identification",
-					"slugPlaceholder": "my-org",
-					"microsoftTenantIdLabel": "Microsoft Tenant ID",
-					"microsoftTenantIdDescription": "Users whose Entra ID tenant matches this UUID can automatically join this organization.",
+					"nameLabel": "Nombre",
+					"nameDescription": "Se muestra a los usuarios en aplicaciones y correos electrónicos.",
+					"namePlaceholder": "Mi organización",
+					"slugLabel": "Babosa",
+					"slugDescription": "Para una identificación única y fácil de usar",
+					"slugPlaceholder": "mi-org",
+					"microsoftTenantIdLabel": "ID de inquilino de Microsoft",
+					"microsoftTenantIdDescription": "Los usuarios cuyo inquilino de Entra ID coincida con este UUID pueden unirse automáticamente a esta organización.",
 					"microsoftTenantIdPlaceholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-					"logoUrlLabel": "Logo URL",
-					"logoUrlDescription": "URL to organization logo",
-					"logoUrlPlaceholder": "https://example.com/logo.png",
-					"saveButton": "Save",
-					"saveSuccess": "Organization settings saved."
+					"logoUrlLabel": "URL del logotipo",
+					"logoUrlDescription": "URL al logotipo de la organización",
+					"logoUrlPlaceholder": "https://ejemplo.com/logo.png",
+					"saveButton": "Ahorrar",
+					"saveSuccess": "Configuración de la organización guardada."
 				}
 			}
 		},
 		"dashboard": {
 			"header": {
-				"title": "Dashboard",
-				"newReport": "New Report"
+				"title": "Panel",
+				"newReport": "Nuevo informe"
 			},
 			"stats": {
-				"selectorPlaceholder": "Select a statistic",
-				"submitted": "Spent",
-				"reimbursed": "Reimbursed",
-				"amount": "Amount",
+				"selectorPlaceholder": "Seleccione una estadística",
+				"submitted": "Gastado",
+				"reimbursed": "Reembolsado",
+				"amount": "Cantidad",
 				"error": "Error",
-				"createdReportsLabel": "Reports submitted",
-				"acceptedReportsLabel": "Reports accepted",
-				"last365Days": "In the last 365 days"
+				"createdReportsLabel": "Informes presentados",
+				"acceptedReportsLabel": "Informes aceptados",
+				"last365Days": "En los últimos 365 días"
 			},
 			"reportList": {
-				"loadErrorTitle": "Error loading attachments",
-				"loadErrorFallback": "An unknown error occurred",
-				"emptyTitle": "No reports found",
-				"emptyDescription": "It looks like you haven't submitted any reports yet.",
+				"loadErrorTitle": "Error al cargar archivos adjuntos",
+				"loadErrorFallback": "Se produjo un error desconocido",
+				"emptyTitle": "No se encontraron informes",
+				"emptyDescription": "Parece que aún no has enviado ningún informe.",
 				"header": {
-					"title": "Your Reports",
-					"viewAll": "All Reports"
+					"title": "Tus informes",
+					"viewAll": "Todos los informes"
 				},
 				"table": {
-					"title": "Report",
-					"date": "Date",
-					"expenses": "Expenses",
-					"status": "Status"
+					"title": "Informe",
+					"date": "Fecha",
+					"expenses": "Gastos",
+					"status": "Estado"
 				}
 			}
 		},
 		"review": {
 			"header": {
-				"payAction": "Pay out",
-				"loadErrorTitle": "Report could not be loaded",
-				"createdAgo": "{distance} ago",
-				"createdAt": "Created on {date}",
-				"noDescription": "The user provided no description for this report.",
-				"editAction": "Edit",
-				"changeStatusLabel": "Change status",
-				"acceptAction": "Accept",
-				"rejectAction": "Reject",
-				"needsRevisionAction": "Needs Revision",
-				"pendingApprovalAction": "Pending Approval",
-				"deleteReportAction": "Delete Report",
-				"exportAction": "Export",
-				"exportPdfAction": "Export PDF",
-				"exportCsvAction": "Export CSV",
-				"statusUpdating": "Updating status",
-				"statusUpdated": "Status updated successfully",
-				"statusUpdateError": "Error updating report",
-				"pdfGeneratingTitle": "Generating PDF",
-				"pdfGeneratingDescription": "This may take a few seconds",
-				"pdfGeneratedTitle": "PDF summary generated",
-				"pdfGeneratedDescription": "File is downloading",
-				"pdfGenerationErrorTitle": "Error generating PDF summary",
-				"unexpectedError": "An unexpected error occurred",
-				"payDialogTitle": "Pay out report",
-				"payDialogDescription": "Pay out the submitted reimbursement amount.",
-				"giroCodeLabel": "UPI QR Code",
-				"giroCodeHint": "Scan this QR code with your UPI app for a pre-filled UPI payment.",
-				"markAcceptedAction": "Mark as accepted",
-				"markPaidAction": "Mark as paid",
-				"markPaidWarning": "Once a report is marked as paid, this action cannot be undone.",
-				"epcCodeErrorTitle": "QR code could not be generated",
-				"epcCodeErrorDescription": "This usually means the provided Account / UPI is invalid or validation failed."
+				"payAction": "Pagar",
+				"loadErrorTitle": "No se pudo cargar el informe",
+				"createdAgo": "{distance} hace",
+				"createdAt": "Creado el {date}",
+				"noDescription": "El usuario no proporcionó ninguna descripción para este informe.",
+				"editAction": "Editar",
+				"changeStatusLabel": "Cambiar estado",
+				"acceptAction": "Aceptar",
+				"rejectAction": "Rechazar",
+				"needsRevisionAction": "Necesita revisión",
+				"pendingApprovalAction": "Pendiente de aprobación",
+				"deleteReportAction": "Eliminar informe",
+				"exportAction": "Exportar",
+				"exportPdfAction": "Exportar PDF",
+				"exportCsvAction": "Exportar CSV",
+				"statusUpdating": "Estado de actualización",
+				"statusUpdated": "Estado actualizado exitosamente",
+				"statusUpdateError": "Informe de error al actualizar",
+				"pdfGeneratingTitle": "Generando PDF",
+				"pdfGeneratingDescription": "Esto puede tardar unos segundos.",
+				"pdfGeneratedTitle": "Resumen en PDF generado",
+				"pdfGeneratedDescription": "El archivo se está descargando",
+				"pdfGenerationErrorTitle": "Error al generar el resumen en PDF",
+				"unexpectedError": "Ocurrió un error inesperado",
+				"payDialogTitle": "informe de pago",
+				"payDialogDescription": "Pague el monto del reembolso presentado.",
+				"giroCodeLabel": "Código QR UPI",
+				"giroCodeHint": "Escanee este código QR con su aplicación UPI para obtener un pago UPI precargado.",
+				"markAcceptedAction": "Marcar como aceptado",
+				"markPaidAction": "Marcar como pagado",
+				"markPaidWarning": "Una vez que un informe se marca como pagado, esta acción no se puede deshacer.",
+				"epcCodeErrorTitle": "No se pudo generar el código QR",
+				"epcCodeErrorDescription": "Por lo general, esto significa que la cuenta/UPI proporcionada no es válida o que la validación falló."
 			},
 			"navbar": {
-				"breadcrumb": "Admin",
-				"breadcrumbReports": "Reports",
-				"copyIdAction": "Copy ID",
-				"copyTitleAction": "Copy Title",
-				"copyAmountAction": "Copy Total",
-				"copyIbanAction": "Copy Account / UPI",
-				"copyAccountNameAction": "Copy account name",
-				"copiedToClipboard": "{title} — copied to the clipboard",
-				"copyFailed": "Could not copy to the clipboard."
+				"breadcrumb": "Administración",
+				"breadcrumbReports": "Informes",
+				"copyIdAction": "Copiar identificación",
+				"copyTitleAction": "Copiar título",
+				"copyAmountAction": "Copiar total",
+				"copyIbanAction": "Copiar cuenta/UPI",
+				"copyAccountNameAction": "Copiar nombre de cuenta",
+				"copiedToClipboard": "{title} — copiado al portapapeles",
+				"copyFailed": "No se pudo copiar al portapapeles."
 			},
 			"sidebar": {
-				"propertiesLabel": "Properties",
-				"statusLabel": "Status",
-				"ownerLabel": "Applicant",
-				"costUnitLabel": "Cost Center",
-				"createdLabel": "Created",
-				"lastUpdatedLabel": "Last updated",
-				"transferLabel": "Bank Transfer",
-				"ibanLabel": "Account / UPI",
-				"accountNameLabel": "Account Name",
-				"amountLabel": "Amount"
+				"propertiesLabel": "Propiedades",
+				"statusLabel": "Estado",
+				"ownerLabel": "Solicitante",
+				"costUnitLabel": "Centro de costos",
+				"createdLabel": "Creado",
+				"lastUpdatedLabel": "Última actualización",
+				"transferLabel": "Transferencia bancaria",
+				"ibanLabel": "Cuenta/UPI",
+				"accountNameLabel": "Nombre de cuenta",
+				"amountLabel": "Cantidad"
 			},
 			"expenses": {
-				"title": "Cost Breakdown",
-				"exportAction": "Export",
-				"loadErrorTitle": "Error loading expenses",
-				"unknownError": "An unknown error occurred",
-				"emptyTitle": "No expenses found.",
-				"emptyDescription": "No expenses have been entered for this report yet",
+				"title": "Desglose de costos",
+				"exportAction": "Exportar",
+				"loadErrorTitle": "Error al cargar gastos",
+				"unknownError": "Se produjo un error desconocido",
+				"emptyTitle": "No se encontraron gastos.",
+				"emptyDescription": "Aún no se han ingresado gastos para este informe",
 				"table": {
-					"title": "Title",
-					"date": "Date",
-					"amount": "Amount",
-					"actions": "Actions",
+					"title": "Título",
+					"date": "Fecha",
+					"amount": "Cantidad",
+					"actions": "Comportamiento",
 					"total": "Total"
 				},
 				"csv": {
-					"title": "Title",
-					"startDate": "Start Date",
-					"endDate": "End Date",
-					"amount": "Amount",
-					"description": "Description",
-					"meta": "Metadata",
-					"travelDetails": "{from} → {to} ({distance} km)",
+					"title": "Título",
+					"startDate": "Fecha de inicio",
+					"endDate": "Fecha de finalización",
+					"amount": "Cantidad",
+					"description": "Descripción",
+					"meta": "Metadatos",
+					"travelDetails": "{from} → {to} ({distance} kilómetros)",
 					"foodDetails": "{days, plural, one {# day} other {# days}}"
 				}
 			},
 			"attachments": {
-				"title": "Attachments",
-				"downloadAllAction": "Download all",
-				"loadErrorTitle": "Error loading attachments",
-				"unknownError": "An unknown error occurred",
-				"emptyTitle": "No uploads found",
-				"emptyDescription": "The user has not uploaded any documents.",
-				"downloadAllLoading": "Preparing downloads…",
-				"downloadAllSuccess": "Downloads started",
-				"downloadAllError": "Downloads failed",
-				"downloadAction": "Download",
-				"downloadLoading": "Preparing download…",
-				"downloadSuccess": "Download started",
-				"downloadError": "Download failed"
+				"title": "Adjuntos",
+				"downloadAllAction": "Descargar todo",
+				"loadErrorTitle": "Error al cargar archivos adjuntos",
+				"unknownError": "Se produjo un error desconocido",
+				"emptyTitle": "No se encontraron cargas",
+				"emptyDescription": "El usuario no ha subido ningún documento.",
+				"downloadAllLoading": "Preparando descargas…",
+				"downloadAllSuccess": "Descargas iniciadas",
+				"downloadAllError": "Las descargas fallaron",
+				"downloadAction": "Descargar",
+				"downloadLoading": "Preparando descarga…",
+				"downloadSuccess": "Descarga iniciada",
+				"downloadError": "Descarga fallida"
 			},
 			"details": {
-				"loadErrorTitle": "Details could not be loaded",
-				"unknownError": "An unknown error occurred",
-				"totalCostLabel": "Total Costs",
-				"ibanLabel": "Account / UPI",
-				"accountNameLabel": "Account Name",
-				"copiedToClipboard": "{title} copied to clipboard"
+				"loadErrorTitle": "No se pudieron cargar los detalles",
+				"unknownError": "Se produjo un error desconocido",
+				"totalCostLabel": "Costos totales",
+				"ibanLabel": "Cuenta/UPI",
+				"accountNameLabel": "Nombre de cuenta",
+				"copiedToClipboard": "{title} copiado al portapapeles"
 			},
 			"paidNotice": {
-				"title": "Report has been paid",
-				"description": "This report was paid on {date} and can no longer be edited. You can still view and export it."
+				"title": "El informe ha sido pagado.",
+				"description": "Este informe se pagó el {date} y ya no se puede editar. Aún puedes verlo y exportarlo."
 			},
 			"reasoning": {
-				"title": "Reason",
-				"loadErrorTitle": "Error loading report",
-				"unknownError": "An unknown error occurred",
-				"emptyTitle": "No reason provided",
-				"emptyDescription": "The user provided no explanation for this report.",
-				"byLabel": "From"
+				"title": "Razón",
+				"loadErrorTitle": "Informe de error al cargar",
+				"unknownError": "Se produjo un error desconocido",
+				"emptyTitle": "No se proporcionó ninguna razón",
+				"emptyDescription": "El usuario no proporcionó ninguna explicación para este informe.",
+				"byLabel": "De"
 			}
 		},
 		"reports": {
 			"columns": {
 				"actions": {
-					"label": "Actions",
-					"placeholder": "Action"
+					"label": "Comportamiento",
+					"placeholder": "Acción"
 				},
 				"status": {
-					"label": "Status",
-					"placeholder": "Status"
+					"label": "Estado",
+					"placeholder": "Estado"
 				},
 				"reportId": {
-					"label": "Report ID",
-					"placeholder": "Report ID"
+					"label": "ID de informe",
+					"placeholder": "ID de informe"
 				},
 				"title": {
-					"label": "Title",
-					"placeholder": "Title"
+					"label": "Título",
+					"placeholder": "Título"
 				},
 				"owner": {
-					"label": "Creator",
-					"placeholder": "Creator"
+					"label": "Creador",
+					"placeholder": "Creador"
 				},
 				"lastUpdatedAt": {
-					"label": "Last updated",
-					"placeholder": "Last updated"
+					"label": "Última actualización",
+					"placeholder": "Última actualización"
 				},
 				"costUnit": {
-					"label": "Cost Center",
-					"placeholder": "Cost Center"
+					"label": "Centro de costos",
+					"placeholder": "Centro de costos"
 				},
 				"createdAt": {
-					"label": "Created on",
-					"placeholder": "Created on",
-					"tooltip": "Created on {date} at {time}"
+					"label": "Creado el",
+					"placeholder": "Creado el",
+					"tooltip": "Creado el {date} en {time}"
 				}
 			},
 			"empty": {
-				"title": "No reports created yet",
-				"description": "You haven't created any reports yet. Create one to get started.",
-				"createButton": "New Report"
+				"title": "Aún no se han creado informes",
+				"description": "Aún no has creado ningún informe. Crea uno para comenzar.",
+				"createButton": "Nuevo informe"
 			},
 			"noResults": {
-				"title": "No reports found",
-				"description": "No reports found matching your current filters. Try adjusting your filters.",
-				"clearFilters": "Reset filters"
+				"title": "No se encontraron informes",
+				"description": "No se encontraron informes que coincidan con sus filtros actuales. Intente ajustar sus filtros.",
+				"clearFilters": "Restablecer filtros"
 			},
 			"quickActions": {
-				"all": "All",
-				"draft": "Draft",
-				"completed": "Completed"
+				"all": "Todo",
+				"draft": "Borrador",
+				"completed": "Terminado"
 			},
 			"pagination": {
-				"indicator": "Page {page} of {pageCount}"
+				"indicator": "Página {page} de {pageCount}"
 			}
 		},
 		"report": {
 			"common": {
 				"fields": {
-					"description": "Description",
-					"descriptionPlaceholder": "Catering team event",
-					"descriptionHelper": "Expense description or comment",
-					"startDate": "Start Date",
-					"endDate": "End Date",
+					"description": "Descripción",
+					"descriptionPlaceholder": "Evento del equipo de catering",
+					"descriptionHelper": "Descripción del gasto o comentario",
+					"startDate": "Fecha de inicio",
+					"endDate": "Fecha de finalización",
 					"datePlaceholder": "01/01/2026",
-					"amount": "Amount",
-					"attachments": "Attachments"
+					"amount": "Cantidad",
+					"attachments": "Adjuntos"
 				},
 				"actions": {
-					"cancel": "Cancel",
-					"delete": "Delete",
-					"save": "Save",
-					"create": "Create"
+					"cancel": "Cancelar",
+					"delete": "Borrar",
+					"save": "Ahorrar",
+					"create": "Crear"
 				},
 				"toasts": {
-					"unexpectedError": "An unexpected error occurred",
-					"uploadFailedTitle": "Upload failed",
-					"uploadCleanupFailedDescription": "Partially uploaded files could not be cleaned up",
-					"uploadPartialFailureDescription": "Not all files could be uploaded",
-					"downloadPreparing": "Preparing download…",
-					"downloadStarted": "Download started"
+					"unexpectedError": "Ocurrió un error inesperado",
+					"uploadFailedTitle": "Error al subir",
+					"uploadCleanupFailedDescription": "Los archivos cargados parcialmente no se pudieron limpiar",
+					"uploadPartialFailureDescription": "No se pudieron cargar todos los archivos",
+					"downloadPreparing": "Preparando descarga…",
+					"downloadStarted": "Descarga iniciada"
 				}
 			},
 			"createExpense": {
 				"menu": {
-					"receipts": "Receipts & Invoices",
-					"travelAllowance": "Travel Allowance",
-					"mealAllowance": "Meal Allowance"
+					"receipts": "Recibos y facturas",
+					"travelAllowance": "Subsidio de viaje",
+					"mealAllowance": "Subsidio de comida"
 				},
 				"receiptSheet": {
-					"title": "Add receipts and invoices",
-					"submit": "Add",
+					"title": "Agregar recibos y facturas",
+					"submit": "Agregar",
 					"toasts": {
-						"createSuccess": "Expense created successfully",
-						"createErrorTitle": "Error creating expense"
+						"createSuccess": "Gasto creado exitosamente",
+						"createErrorTitle": "Error al crear el gasto"
 					},
-					"descriptionHelper": "Optional. Add a brief description to this expense."
+					"descriptionHelper": "Opcional. Agregue una breve descripción a este gasto."
 				}
 			},
 			"createReport": {
-				"sheetTitle": "New Report",
-				"submit": "Create report",
-				"cancel": "Cancel",
+				"sheetTitle": "Nuevo informe",
+				"submit": "Crear informe",
+				"cancel": "Cancelar",
 				"errors": {
-					"costUnitsTitle": "Error loading cost centers.",
-					"costUnitsDescription": "Cost centers could not be loaded. Code: {code}",
-					"bankingDetailsTitle": "Error loading bank accounts.",
-					"bankingDetailsDescription": "Bank accounts could not be loaded. Code: {code}"
+					"costUnitsTitle": "Error al cargar los centros de costos.",
+					"costUnitsDescription": "No se pudieron cargar los centros de costos. Código: {code}",
+					"bankingDetailsTitle": "Error al cargar cuentas bancarias.",
+					"bankingDetailsDescription": "No se pudieron cargar las cuentas bancarias. Código: {code}"
 				},
 				"noBankingDetails": {
-					"title": "No bank account available",
-					"textPrefix": "To create a report, you must first add a",
-					"linkText": "bank account"
+					"title": "No hay cuenta bancaria disponible",
+					"textPrefix": "Para crear un informe, primero debe agregar un",
+					"linkText": "cuenta bancaria"
 				},
 				"fields": {
-					"title": "Title",
-					"titlePlaceholder": "Catering team event",
-					"description": "Description",
-					"descriptionPlaceholder": "Beschreibung des Reports",
-					"descriptionHelper": "Optional. Added as the first note on your report.",
-					"bankingDetails": "Bank Account",
-					"bankingDetailsPlaceholder": "Select bank account",
-					"bankingDetailsHelperPrefix": "To receive reimbursements, you must provide a bank account. You can set this up in",
-					"bankingDetailsHelperLink": "Settings",
-					"bankingDetailsHelperSuffix": "manage.",
-					"costUnit": "Cost Center",
-					"costUnitPlaceholder": "Select cost center",
-					"costUnitExamplesTitle": "The selected cost center applies to the following items:"
+					"title": "Título",
+					"titlePlaceholder": "Evento del equipo de catering",
+					"description": "Descripción",
+					"descriptionPlaceholder": "Descripción de informes",
+					"descriptionHelper": "Opcional. Agregado como la primera nota en su informe.",
+					"bankingDetails": "Cuenta bancaria",
+					"bankingDetailsPlaceholder": "Seleccionar cuenta bancaria",
+					"bankingDetailsHelperPrefix": "Para recibir reembolsos, debe proporcionar una cuenta bancaria. Puedes configurar esto en",
+					"bankingDetailsHelperLink": "Ajustes",
+					"bankingDetailsHelperSuffix": "administrar.",
+					"costUnit": "Centro de costos",
+					"costUnitPlaceholder": "Seleccionar centro de costos",
+					"costUnitExamplesTitle": "El centro de costo seleccionado se aplica a los siguientes artículos:"
 				},
 				"toasts": {
-					"createSuccess": "Report created successfully",
-					"createErrorTitle": "Error creating report"
+					"createSuccess": "Informe creado exitosamente",
+					"createErrorTitle": "Error al crear el informe"
 				}
 			},
 			"foodExpenseForm": {
-				"days": "Duration",
-				"daysUnit": "Days",
-				"breakfastDeduction": "Breakfast Deduction",
-				"breakfastDeductionHelper": "Automatically calculated: - ₹{amount} per day",
-				"lunchDeduction": "Lunch Deduction",
-				"lunchDeductionHelper": "Automatically calculated: - ₹{amount} per day",
-				"dinnerDeduction": "Dinner Deduction",
-				"dinnerDeductionHelper": "Automatically calculated: - ₹{amount} per day",
-				"amountHelper": "Automatically calculated: ₹{amount} per day - deductions",
-				"submit": "Create",
+				"days": "Duración",
+				"daysUnit": "Días",
+				"breakfastDeduction": "Deducción por desayuno",
+				"breakfastDeductionHelper": "Calculado automáticamente: - ₹{amount} por día",
+				"lunchDeduction": "Deducción de almuerzo",
+				"lunchDeductionHelper": "Calculado automáticamente: - ₹{amount} por día",
+				"dinnerDeduction": "Deducción por cena",
+				"dinnerDeductionHelper": "Calculado automáticamente: - ₹{amount} por día",
+				"amountHelper": "Calculado automáticamente: ₹{amount} por día - deducciones",
+				"submit": "Crear",
 				"toasts": {
-					"createSuccess": "Expense created successfully",
-					"createErrorTitle": "Error creating expense"
+					"createSuccess": "Gasto creado exitosamente",
+					"createErrorTitle": "Error al crear el gasto"
 				}
 			},
 			"receiptExpenseForm": {
-				"submit": "Create",
+				"submit": "Crear",
 				"toasts": {
-					"createSuccess": "Receipt expense created successfully",
-					"createErrorTitle": "Error creating receipt expense"
+					"createSuccess": "Gasto de recibo creado exitosamente",
+					"createErrorTitle": "Error al crear el gasto del recibo"
 				}
 			},
 			"travelExpenseForm": {
-				"from": "Starting Point",
-				"fromPlaceholder": "Bengaluru",
-				"to": "Endpoint",
-				"toPlaceholder": "Bengaluru",
-				"distance": "Distance",
-				"distanceUnit": "km",
-				"distanceHelper": "Distance traveled in km",
-				"amountHelper": "Automatically calculated: ₹{rate} per kilometer",
-				"submit": "Create",
+				"from": "Punto de partida",
+				"fromPlaceholder": "Bangalore",
+				"to": "Punto final",
+				"toPlaceholder": "Bangalore",
+				"distance": "Distancia",
+				"distanceUnit": "kilómetros",
+				"distanceHelper": "Distancia recorrida en km",
+				"amountHelper": "Calculado automáticamente: ₹{rate} por kilómetro",
+				"submit": "Crear",
 				"toasts": {
-					"createSuccess": "Expense created successfully",
-					"createErrorTitle": "Error creating expense"
+					"createSuccess": "Gasto creado exitosamente",
+					"createErrorTitle": "Error al crear el gasto"
 				}
 			},
 			"activity": {
-				"header": "Activity",
-				"commentPlaceholder": "Write a comment",
-				"commentErrorTitle": "Error sending message",
-				"commentErrorDescription": "An unknown error occurred",
+				"header": "Actividad",
+				"commentPlaceholder": "Escribe un comentario",
+				"commentErrorTitle": "Error al enviar mensaje",
+				"commentErrorDescription": "Se produjo un error desconocido",
 				"loadError": "Error: {message}",
 				"fieldLabels": {
-					"title": "\"Title\"",
-					"description": "\"Description\""
+					"title": "\"Título\"",
+					"description": "\"Descripción\""
 				},
 				"events": {
-					"created": "created this report",
-					"updated": "edited <bold>{labels}</bold>",
-					"deleted": "deleted this report",
-					"submittedPrefix": "has the report",
-					"resubmittedWord": "again",
-					"submittedSuffix": "submitted",
-					"revisionRequestedPrefix": "Revision requested by",
-					"acceptedPrefix": "Report was marked as accepted by",
+					"created": "creó este informe",
+					"updated": "editado <bold>{labels}</bold>",
+					"deleted": "eliminó este informe",
+					"submittedPrefix": "tiene el informe",
+					"resubmittedWord": "de nuevo",
+					"submittedSuffix": "enviado",
+					"revisionRequestedPrefix": "Revisión solicitada por",
+					"acceptedPrefix": "El informe fue marcado como aceptado por",
 					"acceptedSuffix": "",
-					"paidPrefix": "Report was marked as paid by",
+					"paidPrefix": "El informe fue marcado como pagado por",
 					"paidSuffix": "",
-					"rejectedPrefix": "Report was rejected by",
+					"rejectedPrefix": "El informe fue rechazado por",
 					"rejectedSuffix": "",
-					"commented": "commented",
-					"expenseAddedPrefix": "added an expense of type",
-					"expenseAddedSuffix": "added",
-					"expenseUpdated": "updated an expense",
-					"expenseDeleted": "removed an expense",
-					"attachmentAdded": "added a file:",
-					"attachmentDeleted": "removed a file:"
+					"commented": "comentó",
+					"expenseAddedPrefix": "añadido un gasto de tipo",
+					"expenseAddedSuffix": "agregado",
+					"expenseUpdated": "actualizado un gasto",
+					"expenseDeleted": "eliminó un gasto",
+					"attachmentAdded": "agregó un archivo:",
+					"attachmentDeleted": "eliminó un archivo:"
 				}
 			},
 			"attachments": {
-				"header": "Attachments",
+				"header": "Adjuntos",
 				"loadError": "Error",
-				"emptyTitle": "No attachments found",
-				"emptyDescription": "Create a new expense and upload an attachment to see it here.",
-				"downloadAriaLabel": "Download attachment",
+				"emptyTitle": "No se encontraron archivos adjuntos",
+				"emptyDescription": "Crea un nuevo gasto y sube un archivo adjunto para verlo aquí.",
+				"downloadAriaLabel": "Descargar archivo adjunto",
 				"toasts": {
-					"deleteSuccess": "Attachment deleted successfully.",
-					"deleteErrorTitle": "Error deleting attachment",
-					"deleteErrorDescription": "An unexpected error occurred.",
-					"downloadErrorTitle": "Error downloading attachment",
-					"downloadErrorDescription": "An unknown error occurred"
+					"deleteSuccess": "El archivo adjunto se eliminó correctamente.",
+					"deleteErrorTitle": "Error al eliminar el archivo adjunto",
+					"deleteErrorDescription": "Se produjo un error inesperado.",
+					"downloadErrorTitle": "Error al descargar el archivo adjunto",
+					"downloadErrorDescription": "Se produjo un error desconocido"
 				}
 			},
 			"details": {
-				"title": "Details",
-				"loadError": "Report details could not be loaded",
+				"title": "Detalles",
+				"loadError": "No se pudieron cargar los detalles del informe",
 				"sum": "Total",
-				"amountValue": "₹{amount}",
-				"iban": "Account / UPI",
-				"accountName": "Account Name",
-				"submitter": "Applicant",
-				"costUnit": "Cost Center",
+				"amountValue": "${amount}",
+				"iban": "Cuenta/UPI",
+				"accountName": "Nombre de cuenta",
+				"submitter": "Solicitante",
+				"costUnit": "Centro de costos",
 				"costUnitValue": "{tag} · {title}",
-				"created": "Created",
-				"lastUpdated": "Last updated"
+				"created": "Creado",
+				"lastUpdated": "Última actualización"
 			},
 			"expenses": {
-				"header": "Expenses",
-				"add": "Add",
+				"header": "Gastos",
+				"add": "Agregar",
 				"table": {
-					"type": "Type",
-					"description": "Description",
-					"date": "Date",
-					"amount": "Amount",
+					"type": "Tipo",
+					"description": "Descripción",
+					"date": "Fecha",
+					"amount": "Cantidad",
 					"sum": "Total"
 				},
-				"emptyTitle": "You haven't added any expenses yet.",
-				"emptyDescription": "Add a new expense to get reimbursed.",
+				"emptyTitle": "Aún no has agregado ningún gasto.",
+				"emptyDescription": "Agregue un nuevo gasto para obtener un reembolso.",
 				"menu": {
-					"edit": "Edit",
-					"delete": "Delete"
+					"edit": "Editar",
+					"delete": "Borrar"
 				},
 				"deleteDialog": {
-					"title": "Are you sure you want to delete this expense?",
-					"description": "This action cannot be undone.",
-					"confirm": "Delete"
+					"title": "¿Estás seguro de que deseas eliminar este gasto?",
+					"description": "Esta acción no se puede deshacer.",
+					"confirm": "Borrar"
 				},
 				"toasts": {
-					"deleteErrorTitle": "Error deleting expense"
+					"deleteErrorTitle": "Error al eliminar el gasto"
 				}
 			},
 			"header": {
-				"breadcrumb": "Reports",
-				"submittedBy": "Report submitted by <bold>{ownerName}</bold>",
-				"createdAgo": "Created {timeAgo}",
+				"breadcrumb": "Informes",
+				"submittedBy": "Informe enviado por <bold>{ownerName}</bold>",
+				"createdAgo": "Creado {timeAgo}",
 				"actions": {
-					"copy": "Copy",
-					"edit": "Edit",
-					"submit": "Submit"
+					"copy": "Copiar",
+					"edit": "Editar",
+					"submit": "Entregar"
 				},
 				"copyAction": {
-					"id": "ID",
-					"iban": "Account / UPI",
-					"accountName": "Account Name",
+					"id": "IDENTIFICACIÓN",
+					"iban": "Cuenta/UPI",
+					"accountName": "Nombre de cuenta",
 					"sum": "Total",
-					"title": "Title",
-					"copyLabel": "Copy {title}",
-					"copiedToast": "{title} copied to clipboard"
+					"title": "Título",
+					"copyLabel": "Copiar {title}",
+					"copiedToast": "{title} copiado al portapapeles"
 				},
 				"editMenu": {
-					"editTitle": "Edit title",
-					"delete": "Delete"
+					"editTitle": "Editar título",
+					"delete": "Borrar"
 				},
 				"editTitleDialog": {
-					"title": "Edit title",
-					"description": "Edit the public title of your report.",
-					"fieldLabel": "Description",
-					"fieldPlaceholder": "Shopping for holiday party",
-					"fieldHelper": "The title is visible to you and administrators.",
-					"cancel": "Cancel",
-					"save": "Save"
+					"title": "Editar título",
+					"description": "Edite el título público de su informe.",
+					"fieldLabel": "Descripción",
+					"fieldPlaceholder": "Compras para la fiesta navideña",
+					"fieldHelper": "El título es visible para usted y los administradores.",
+					"cancel": "Cancelar",
+					"save": "Ahorrar"
 				},
 				"deleteDialog": {
-					"title": "Are you sure you want to delete your report?",
-					"description": "This action cannot be undone.",
-					"cancel": "Cancel",
-					"confirm": "Delete"
+					"title": "¿Está seguro de que desea eliminar su informe?",
+					"description": "Esta acción no se puede deshacer.",
+					"cancel": "Cancelar",
+					"confirm": "Borrar"
 				},
 				"submitDialog": {
-					"title": "Are you sure you want to submit your report?",
-					"description": "You cannot edit this report once submitted.",
-					"cancel": "Cancel",
-					"confirm": "Submit"
+					"title": "¿Está seguro de que desea enviar su informe?",
+					"description": "No puede editar este informe una vez enviado.",
+					"cancel": "Cancelar",
+					"confirm": "Entregar"
 				},
 				"toasts": {
-					"titleUpdated": "Title updated successfully.",
-					"deleteSuccess": "Report deleted successfully",
-					"deleteErrorTitle": "Report could not be deleted",
-					"deleteErrorDescription": "An unknown error occurred",
-					"submitSuccess": "Report submitted successfully",
-					"submitErrorTitle": "Report could not be submitted",
-					"submitErrorDescription": "An unknown error occurred"
+					"titleUpdated": "Título actualizado exitosamente.",
+					"deleteSuccess": "Informe eliminado con éxito",
+					"deleteErrorTitle": "No se pudo eliminar el informe",
+					"deleteErrorDescription": "Se produjo un error desconocido",
+					"submitSuccess": "Informe enviado exitosamente",
+					"submitErrorTitle": "No se pudo enviar el informe",
+					"submitErrorDescription": "Se produjo un error desconocido"
 				}
 			},
 			"paidNotice": {
-				"title": "Report has been paid",
+				"title": "El informe ha sido pagado.",
 				"description": "Your report was accepted and paid {hasDate, select, yes {on {date} } other {}}. Contact your organization admin if you have questions."
 			},
 			"updateExpense": {
-				"sheetTitle": "Expense",
-				"loadError": "Error loading expense.",
-				"saving": "Saving…",
-				"save": "Save",
+				"sheetTitle": "Gastos",
+				"loadError": "Error al cargar gastos.",
+				"saving": "Ahorro…",
+				"save": "Ahorrar",
 				"toasts": {
-					"updateSuccess": "Expense updated successfully",
-					"updateErrorTitle": "Error updating expense"
+					"updateSuccess": "Gasto actualizado exitosamente",
+					"updateErrorTitle": "Error al actualizar el gasto"
 				},
 				"attachments": {
-					"header": "Attachments",
-					"loadError": "Error loading attachments",
-					"empty": "No attachments available",
-					"addHeader": "Add attachment",
+					"header": "Adjuntos",
+					"loadError": "Error al cargar archivos adjuntos",
+					"empty": "No hay archivos adjuntos disponibles",
+					"addHeader": "Agregar archivo adjunto",
 					"toasts": {
-						"addSuccess": "Attachments successfully added",
-						"addErrorTitle": "Error adding attachments",
-						"deleteSuccess": "Attachment deleted successfully",
-						"deleteErrorTitle": "Error deleting attachment",
-						"downloadFailed": "Download failed"
+						"addSuccess": "Adjuntos agregados exitosamente",
+						"addErrorTitle": "Error al agregar archivos adjuntos",
+						"deleteSuccess": "Adjunto eliminado exitosamente",
+						"deleteErrorTitle": "Error al eliminar el archivo adjunto",
+						"downloadFailed": "Descarga fallida"
 					}
 				}
 			}
 		},
 		"reporting": {
 			"banner": {
-				"title": "Reporting is an experimental feature",
-				"description": "Reporting is an experimental feature in active development. You can explore it now, but please expect occasional issues."
+				"title": "Los informes son una característica experimental",
+				"description": "La generación de informes es una característica experimental en el desarrollo activo. Puede explorarlo ahora, pero espere problemas ocasionales."
 			},
 			"header": {
-				"title": "Reporting",
-				"exportButton": "Export",
+				"title": "Informes",
+				"exportButton": "Exportar",
 				"datePicker": {
-					"placeholder": "Select date"
+					"placeholder": "Seleccionar fecha"
 				}
 			},
 			"card": {
-				"emptyTitle": "No data",
-				"emptyDescription": "No data available for the specified period."
+				"emptyTitle": "Sin datos",
+				"emptyDescription": "No hay datos disponibles para el período especificado."
 			},
 			"common": {
-				"lastUpdated": "Last updated {time}",
-				"loadError": "Error loading data"
+				"lastUpdated": "Última actualización {time}",
+				"loadError": "Error al cargar datos"
 			},
 			"overview": {
-				"title": "Report Overview"
+				"title": "Descripción general del informe"
 			},
 			"byCostUnit": {
-				"loadingTitle": "Top Spenders",
-				"description": "By cost centers",
-				"tooltip": "In the {count} most popular cost centers, <highlight>{amount}</highlight> was spent."
+				"loadingTitle": "Los que más gastan",
+				"description": "Por centros de coste",
+				"tooltip": "En los {count} centros de costos más populares, se gastó <highlight>{amount}</highlight>."
 			},
 			"byMember": {
-				"loadingTitle": "Top Spenders",
-				"description": "By members",
-				"tooltip": "In the selected period, the <highlight>{count} top spenders</highlight> spent a combined total of <highlight>{amount}</highlight>."
+				"loadingTitle": "Los que más gastan",
+				"description": "Por miembros",
+				"tooltip": "En el período seleccionado, los <highlight>{count} que más gastaron</highlight> gastaron un total combinado de <highlight>{amount}</highlight>."
 			},
 			"timeline": {
-				"description": "Reimbursement History",
+				"description": "Historial de reembolsos",
 				"chart": {
 					"amountLabel": "Total"
 				},
 				"metrics": {
-					"reimbursed": "Reimbursed",
-					"submitted": "Submitted"
+					"reimbursed": "Reembolsado",
+					"submitted": "Enviado"
 				}
 			}
 		},
 		"settings": {
 			"actions": {
-				"save": "Save",
-				"saving": "Saving…",
-				"cancel": "Cancel",
-				"delete": "Delete",
-				"create": "Create",
-				"creating": "Creating…",
-				"update": "Update",
-				"updating": "Updating…",
-				"back": "Back",
-				"edit": "Edit",
-				"tryAgain": "Try again"
+				"save": "Ahorrar",
+				"saving": "Ahorro…",
+				"cancel": "Cancelar",
+				"delete": "Borrar",
+				"create": "Crear",
+				"creating": "Creando…",
+				"update": "Actualizar",
+				"updating": "Actualizando…",
+				"back": "Atrás",
+				"edit": "Editar",
+				"tryAgain": "Intentar otra vez"
 			},
 			"nav": {
 				"groups": {
-					"personal": "Personal Preferences",
-					"organisation": "Organization",
-					"platform": "Platform",
-					"developer": "Developer"
+					"personal": "Preferencias personales",
+					"organisation": "Organización",
+					"platform": "Plataforma",
+					"developer": "Revelador"
 				},
 				"items": {
 					"general": {
 						"label": "General",
-						"description": "Change your personal preferences"
+						"description": "Cambia tus preferencias personales"
 					},
 					"notifications": {
-						"label": "Notifications",
-						"description": "Customize the emails, SMS, and push notifications you receive"
+						"label": "Notificaciones",
+						"description": "Personaliza los correos electrónicos, SMS y notificaciones push que recibes"
 					},
 					"bankDetails": {
-						"label": "Bank Accounts",
-						"description": "Update your bank account to receive payments"
+						"label": "Cuentas bancarias",
+						"description": "Actualice su cuenta bancaria para recibir pagos"
 					},
 					"orgGeneral": {
-						"label": "Organization",
-						"description": "Manage your organization settings"
+						"label": "Organización",
+						"description": "Administrar la configuración de tu organización"
 					},
 					"orgMembers": {
-						"label": "Members",
-						"description": "Manage your organization members"
+						"label": "Miembros",
+						"description": "Gestiona los miembros de tu organización"
 					},
 					"orgAllowances": {
-						"label": "Allowances",
-						"description": "Manage allowances and deductions for expense reports"
+						"label": "Asignaciones",
+						"description": "Gestionar provisiones y deducciones para informes de gastos."
 					},
 					"orgCostUnits": {
-						"label": "Cost Centers",
-						"description": "Cost centers are used to easily categorize expenses"
+						"label": "Centros de Costo",
+						"description": "Los centros de costos se utilizan para categorizar fácilmente los gastos."
 					},
 					"adminOrgs": {
-						"label": "Organizations",
-						"description": "Manage all organizations on this platform"
+						"label": "Organizaciones",
+						"description": "Gestiona todas las organizaciones en esta plataforma"
 					},
 					"orgBilling": {
-						"label": "Billing",
-						"description": "Manage your organization's subscription"
+						"label": "Facturación",
+						"description": "Gestiona la suscripción de tu organización"
 					},
 					"projectMap": {
-						"label": "Project Map",
-						"description": "Architecture and engineering decisions for this project; available only in local development."
+						"label": "Mapa del proyecto",
+						"description": "Decisiones de arquitectura e ingeniería para este proyecto; Disponible sólo en desarrollo local."
 					}
 				},
-				"sidebarOrgHeading": "Organization",
-				"sidebarAdminHeading": "Admin",
-				"noSession": "No active session found"
+				"sidebarOrgHeading": "Organización",
+				"sidebarAdminHeading": "Administración",
+				"noSession": "No se encontró ninguna sesión activa"
 			},
 			"overview": {
-				"contactText": "Having trouble or need support? <link>Contact us here</link>."
+				"contactText": "¿Tiene problemas o necesita ayuda? <link>Contáctanos aquí</link>."
 			},
 			"shared": {
-				"loadFormErrorTitle": "The form could not be loaded",
-				"unknownError": "An unknown error occurred."
+				"loadFormErrorTitle": "No se pudo cargar el formulario",
+				"unknownError": "Se produjo un error desconocido."
 			},
 			"general": {
-				"title": "Organization",
-				"description": "Manage your organization settings.",
-				"editButton": "Edit",
+				"title": "Organización",
+				"description": "Administre la configuración de su organización.",
+				"editButton": "Editar",
 				"rows": {
 					"logo": "Logo",
-					"name": "Name",
-					"id": "ID",
-					"tenantId": "Microsoft-Mandats-ID",
-					"slug": "Slug",
-					"createdAt": "Created on",
-					"reviewer": "Reviewer",
-					"reviewerEmpty": "Not provided"
+					"name": "Nombre",
+					"id": "IDENTIFICACIÓN",
+					"tenantId": "ID de mandatos de Microsoft",
+					"slug": "Babosa",
+					"createdAt": "Creado el",
+					"reviewer": "Crítico",
+					"reviewerEmpty": "No proporcionado"
 				},
 				"sections": {
 					"general": "General",
-					"reviewer": "Reviewer"
+					"reviewer": "Crítico"
 				},
 				"updateDialog": {
-					"title": "Organisation aktualisieren",
+					"title": "Actualización de la organización",
 					"logoLabel": "Logo",
-					"logoDescription": "Provide a URL to a logo.",
-					"logoPlaceholder": "https://example.com/logo.svg",
-					"nameLabel": "Name",
-					"nameDescription": "This name is visible to all members of your organization.",
-					"namePlaceholder": "Your Organization"
+					"logoDescription": "Proporcione una URL a un logotipo.",
+					"logoPlaceholder": "https://ejemplo.com/logo.svg",
+					"nameLabel": "Nombre",
+					"nameDescription": "Este nombre es visible para todos los miembros de su organización.",
+					"namePlaceholder": "Su organización"
 				},
 				"reviewerDialog": {
-					"title": "Reviewer aktualisieren",
-					"fieldLabel": "Reviewer",
-					"fieldDescription": "Notifications about new reports will be sent to this email address.",
-					"placeholder": "you@example.com"
+					"title": "Revisor actualizado",
+					"fieldLabel": "Crítico",
+					"fieldDescription": "Las notificaciones sobre nuevos informes se enviarán a esta dirección de correo electrónico.",
+					"placeholder": "tu@ejemplo.com"
 				},
-				"savedToast": "Settings saved successfully",
-				"saveErrorTitle": "Settings could not be saved",
-				"saveErrorFallback": "An unknown error occurred",
-				"reviewerSavedToast": "Reviewer saved successfully",
-				"reviewerSaveErrorTitle": "Reviewer could not be saved"
+				"savedToast": "Configuración guardada exitosamente",
+				"saveErrorTitle": "No se pudo guardar la configuración",
+				"saveErrorFallback": "Se produjo un error desconocido",
+				"reviewerSavedToast": "El revisor se guardó correctamente",
+				"reviewerSaveErrorTitle": "No se pudo guardar el revisor"
 			},
 			"generalLegacy": {
-				"title": "Organization",
-				"description": "Manage your organization settings",
+				"title": "Organización",
+				"description": "Administrar la configuración de tu organización",
 				"sections": {
 					"general": "General",
-					"reviewer": "Reviewer"
+					"reviewer": "Crítico"
 				},
 				"orgName": {
-					"label": "Organization Name",
-					"ariaLabel": "Organization Name",
-					"description": "The name of your organization as displayed in the application.",
-					"savedToast": "Organization name saved"
+					"label": "Nombre de la organización",
+					"ariaLabel": "Nombre de la organización",
+					"description": "El nombre de su organización tal como se muestra en la aplicación.",
+					"savedToast": "Nombre de la organización guardado"
 				},
 				"slug": {
-					"label": "Slug",
-					"description": "For unique and user-friendly identification"
+					"label": "Babosa",
+					"description": "Para una identificación única y fácil de usar"
 				},
 				"tenantId": {
-					"label": "Microsoft Tenant ID",
-					"description": "Users whose Entra ID tenant matches this UUID will automatically join this organization."
+					"label": "ID de inquilino de Microsoft",
+					"description": "Los usuarios cuyo inquilino de Entra ID coincida con este UUID se unirán automáticamente a esta organización."
 				},
 				"reviewerEmail": {
-					"label": "Reviewer Email",
-					"ariaLabel": "Reviewer Email",
-					"description": "Expense reports will be forwarded to this email address once submitted.",
-					"placeholder": "reviewer@example.com",
-					"savedToast": "Reviewer email saved",
-					"invalid": "Invalid email address"
+					"label": "Correo electrónico del revisor",
+					"ariaLabel": "Correo electrónico del revisor",
+					"description": "Los informes de gastos se enviarán a esta dirección de correo electrónico una vez enviados.",
+					"placeholder": "revisor@ejemplo.com",
+					"savedToast": "Correo electrónico del revisor guardado",
+					"invalid": "Dirección de correo electrónico no válida"
 				},
-				"saveErrorTitle": "Error saving",
-				"saveErrorFallback": "An unexpected error occurred"
+				"saveErrorTitle": "Error al guardar",
+				"saveErrorFallback": "Ocurrió un error inesperado"
 			},
 			"allowances": {
-				"title": "Allowances & Deductions",
-				"description": "Manage allowances and deductions for expense reports.",
+				"title": "Asignaciones y Deducciones",
+				"description": "Gestionar provisiones y deducciones para informes de gastos.",
 				"sections": {
-					"travel": "Travel Allowance",
-					"food": "Meal Allowance"
+					"travel": "Subsidio de viaje",
+					"food": "Subsidio de comida"
 				},
 				"kilometerRate": {
-					"label": "Mileage Allowance",
-					"description": "This amount is calculated per kilometer for travel expenses."
+					"label": "Asignación de kilometraje",
+					"description": "Este importe se calcula por kilómetro para los gastos de viaje."
 				},
 				"dailyFoodAllowance": {
-					"label": "Daily Meal Allowance",
-					"description": "This amount is charged per day for meals."
+					"label": "Asignación diaria de comida",
+					"description": "Este importe se cobra por día en concepto de comidas."
 				},
 				"breakfastDeduction": {
-					"label": "Breakfast Deduction"
+					"label": "Deducción por desayuno"
 				},
 				"lunchDeduction": {
-					"label": "Lunch Deduction"
+					"label": "Deducción de almuerzo"
 				},
 				"dinnerDeduction": {
-					"label": "Dinner Deduction"
+					"label": "Deducción por cena"
 				},
-				"savedToast": "Settings saved successfully",
-				"saveErrorTitle": "Settings could not be saved",
-				"saveErrorFallback": "An unknown error occurred"
+				"savedToast": "Configuración guardada exitosamente",
+				"saveErrorTitle": "No se pudo guardar la configuración",
+				"saveErrorFallback": "Se produjo un error desconocido"
 			},
 			"allowancesLegacy": {
-				"title": "Allowances & Deductions",
-				"description": "Manage allowances and deductions for expense reports.",
+				"title": "Asignaciones y Deducciones",
+				"description": "Gestionar provisiones y deducciones para informes de gastos.",
 				"sections": {
-					"travel": "Travel Allowance",
-					"meal": "Meal Allowance"
+					"travel": "Subsidio de viaje",
+					"meal": "Subsidio de comida"
 				},
 				"mealToggle": {
-					"title": "Meal allowances enabled",
-					"description": "Determines if users can submit meal allowances"
+					"title": "Asignaciones de alimentación habilitadas",
+					"description": "Determina si los usuarios pueden enviar asignaciones de comida"
 				},
 				"mealSettings": {
-					"title": "Settings",
-					"description": "Set rates for meal allowance"
+					"title": "Ajustes",
+					"description": "Fijar tarifas para el subsidio de alimentación"
 				},
 				"kilometerRate": {
-					"label": "Mileage Allowance",
-					"description": "This amount is calculated per kilometer for travel expenses."
+					"label": "Asignación de kilometraje",
+					"description": "Este importe se calcula por kilómetro para los gastos de viaje."
 				},
 				"dailyFoodAllowance": {
-					"label": "Daily Meal Allowance",
-					"description": "This amount is charged per day for meals."
+					"label": "Asignación diaria de comida",
+					"description": "Este importe se cobra por día en concepto de comidas."
 				},
 				"breakfastDeduction": {
-					"label": "Breakfast Deduction"
+					"label": "Deducción por desayuno"
 				},
 				"lunchDeduction": {
-					"label": "Lunch Deduction"
+					"label": "Deducción de almuerzo"
 				},
 				"dinnerDeduction": {
-					"label": "Dinner Deduction"
+					"label": "Deducción por cena"
 				},
-				"savedToast": "Allowances updated successfully",
-				"saveErrorTitle": "Error updating allowances",
-				"saveErrorFallback": "An unexpected error occurred"
+				"savedToast": "Asignaciones actualizadas exitosamente",
+				"saveErrorTitle": "Error al actualizar las asignaciones",
+				"saveErrorFallback": "Ocurrió un error inesperado"
 			},
 			"members": {
-				"title": "Members",
-				"description": "The following users are members of your organization.",
+				"title": "Miembros",
+				"description": "Los siguientes usuarios son miembros de su organización.",
 				"table": {
-					"name": "Name",
-					"email": "Email",
+					"name": "Nombre",
+					"email": "Correo electrónico",
 					"role": "Role",
-					"createdAt": "Joined",
-					"noResults": "No results.",
-					"unitsCount": "{count} units",
-					"pageIndicator": "Page {current} / {total}"
+					"createdAt": "Unido",
+					"noResults": "Sin resultados.",
+					"unitsCount": "{count} unidades",
+					"pageIndicator": "Página {current} / {total}"
 				},
 				"roles": {
-					"owner": "Owner",
-					"admin": "Admin",
-					"member": "Member"
+					"owner": "Dueño",
+					"admin": "Administración",
+					"member": "Miembro"
 				},
 				"updateSheet": {
-					"title": "Edit member",
-					"nameLabel": "Name",
-					"emailLabel": "Email",
-					"createdAtLabel": "Joined",
+					"title": "Editar miembro",
+					"nameLabel": "Nombre",
+					"emailLabel": "Correo electrónico",
+					"createdAtLabel": "Unido",
 					"roleLabel": "Role",
-					"rolePlaceholder": "Select a role",
-					"savedToast": "Role updated successfully",
-					"saveErrorTitle": "Error updating role",
-					"saveErrorFallback": "An unknown error occurred",
+					"rolePlaceholder": "Seleccione un rol",
+					"savedToast": "Función actualizada correctamente",
+					"saveErrorTitle": "Error al actualizar el rol",
+					"saveErrorFallback": "Se produjo un error desconocido",
 					"roleOptions": {
-						"member": "Member",
-						"admin": "Administrator"
+						"member": "Miembro",
+						"admin": "Administrador"
 					}
 				}
 			},
 			"costUnits": {
-				"title": "Cost Centers",
-				"description": "Cost centers are used to easily categorize expenses",
-				"newGroupButton": "New Group",
-				"newCostUnitButton": "New Cost Center",
+				"title": "Centros de Costo",
+				"description": "Los centros de costos se utilizan para categorizar fácilmente los gastos.",
+				"newGroupButton": "Nuevo grupo",
+				"newCostUnitButton": "Nuevo centro de costos",
 				"table": {
-					"tag": "Tag",
-					"title": "Title",
-					"examplesCount": "{count} examples",
-					"createdAt": "Created",
-					"group": "Group",
-					"noGroup": "No group",
-					"examples": "Examples",
-					"status": "Status",
-					"statusActive": "Active",
-					"statusArchived": "Archived",
-					"noResults": "No results.",
-					"unitsCount": "{count} units",
-					"pageIndicator": "Page {current} / {total}",
-					"loading": "Loading…",
-					"loadError": "Cost centers could not be loaded.",
-					"searchLabel": "Search cost centers",
-					"searchPlaceholder": "Search by tag or title",
-					"retry": "Try again",
-					"filterUnsupported": "An active filter is not supported and was ignored."
+					"tag": "Etiqueta",
+					"title": "Título",
+					"examplesCount": "{count} ejemplos",
+					"createdAt": "Creado",
+					"group": "Grupo",
+					"noGroup": "Ningún grupo",
+					"examples": "Ejemplos",
+					"status": "Estado",
+					"statusActive": "Activo",
+					"statusArchived": "Archivado",
+					"noResults": "Sin resultados.",
+					"unitsCount": "{count} unidades",
+					"pageIndicator": "Página {current} / {total}",
+					"loading": "Cargando…",
+					"loadError": "No se pudieron cargar los centros de costos.",
+					"searchLabel": "Buscar centros de costos",
+					"searchPlaceholder": "Buscar por etiqueta o título",
+					"retry": "Intentar otra vez",
+					"filterUnsupported": "Un filtro activo no es compatible y se ignoró."
 				},
 				"createSheet": {
-					"title": "New Cost Center",
-					"tagLabel": "Tag",
-					"tagTooltip": "Each cost center consists of a unique tag and a title",
-					"tagPlaceholder": "ENG-01",
-					"titleLabel": "Title",
-					"titlePlaceholder": "Summer Event",
-					"tagTitleDescription": "Used for unique identification of the cost center.",
-					"groupLabel": "Group",
-					"noGroupOption": "No group",
-					"groupOptGroupLabel": "Groups",
-					"groupDescription": "Help users find the right cost center faster by grouping them.",
-					"createGroupButton": "Create new group",
-					"examplesLabel": "Examples",
-					"examplesPlaceholder": "e.g. Drinks ",
-					"examplesDescription": "Examples help users understand if they've selected the right cost center for their report.",
-					"savedToast": "Cost center created successfully",
-					"saveErrorTitle": "Error creating cost center",
-					"saveErrorFallback": "An unknown error occurred",
+					"title": "Nuevo centro de costos",
+					"tagLabel": "Etiqueta",
+					"tagTooltip": "Cada centro de costos consta de una etiqueta única y un título.",
+					"tagPlaceholder": "ESP-01",
+					"titleLabel": "Título",
+					"titlePlaceholder": "Evento de verano",
+					"tagTitleDescription": "Se utiliza para la identificación única del centro de costos.",
+					"groupLabel": "Grupo",
+					"noGroupOption": "Ningún grupo",
+					"groupOptGroupLabel": "Grupos",
+					"groupDescription": "Ayude a los usuarios a encontrar el centro de costos adecuado más rápido agrupándolos.",
+					"createGroupButton": "Crear nuevo grupo",
+					"examplesLabel": "Ejemplos",
+					"examplesPlaceholder": "p.ej. Bebidas",
+					"examplesDescription": "Los ejemplos ayudan a los usuarios a comprender si han seleccionado el centro de costos correcto para su informe.",
+					"savedToast": "Centro de costos creado exitosamente",
+					"saveErrorTitle": "Error al crear el centro de costos",
+					"saveErrorFallback": "Se produjo un error desconocido",
 					"colorLabel": "Color",
-					"colorDescription": "Optionally select a color to easily identify cost centers visually."
+					"colorDescription": "Opcionalmente, seleccione un color para identificar fácilmente los centros de costos visualmente."
 				},
 				"createGroupSheet": {
-					"title": "New Cost Center Group",
-					"nameLabel": "Group Name",
+					"title": "Nuevo grupo de centros de costos",
+					"nameLabel": "Nombre del grupo",
 					"namePlaceholder": "Projekte, Werbung, Sonstiges...",
-					"description": "Help users find the right cost center faster by grouping them. The title is publicly visible.",
-					"savedToast": "Cost center group created successfully",
-					"saveErrorTitle": "Error creating cost center group",
-					"saveErrorFallback": "An unknown error occurred"
+					"description": "Ayude a los usuarios a encontrar el centro de costos adecuado más rápido agrupándolos. El título es públicamente visible.",
+					"savedToast": "Grupo de centros de costos creado exitosamente",
+					"saveErrorTitle": "Error al crear el grupo de centros de costos",
+					"saveErrorFallback": "Se produjo un error desconocido"
 				},
 				"updateSheet": {
-					"title": "Edit cost center",
-					"tagLabel": "Tag",
-					"tagTooltip": "Each cost center consists of a unique tag and a title",
-					"tagPlaceholder": "ENG-01",
-					"titleLabel": "Title",
-					"titlePlaceholder": "Summer Event",
-					"tagTitleDescription": "Used for unique identification of the cost center.",
+					"title": "Editar centro de costos",
+					"tagLabel": "Etiqueta",
+					"tagTooltip": "Cada centro de costos consta de una etiqueta única y un título.",
+					"tagPlaceholder": "ESP-01",
+					"titleLabel": "Título",
+					"titlePlaceholder": "Evento de verano",
+					"tagTitleDescription": "Se utiliza para la identificación única del centro de costos.",
 					"colorLabel": "Color",
-					"colorDescription": "Optionally select a color to easily identify cost centers visually.",
-					"statusLabel": "Status",
-					"statusPlaceholder": "Select a role",
-					"statusActive": "Active",
-					"statusArchived": "Archived",
-					"statusDescription": "When a cost center is archived, it cannot be selected for new reports.",
-					"groupLabel": "Group",
-					"noGroupOption": "No group",
-					"groupOptGroupLabel": "Groups",
-					"groupDescription": "Help users find the right cost center faster by grouping them.",
-					"examplesLabel": "Examples",
-					"examplesPlaceholder": "e.g. Drinks ",
-					"examplesDescription": "Examples help users understand if they've selected the right cost center for their report.",
-					"deleteSectionLabel": "Delete cost center",
-					"deleteSectionDescriptionAllowed": "This action cannot be undone. Cost centers can only be deleted if no reports are using them.",
-					"deleteSectionDescriptionBlocked": "You cannot delete this cost center because reports are already using it. Archive it instead.",
-					"deleteDialogTitle": "Delete cost center",
-					"deleteDialogDescription": "Are you sure you want to delete this cost center? This action cannot be undone.",
-					"savedToast": "Cost center updated successfully",
-					"saveErrorTitle": "Error updating cost center",
-					"saveErrorFallback": "An unknown error occurred",
-					"deletedToast": "Cost center deleted successfully",
-					"deleteErrorTitle": "Error deleting cost center",
-					"deleteErrorFallback": "An unknown error occurred"
+					"colorDescription": "Opcionalmente, seleccione un color para identificar fácilmente los centros de costos visualmente.",
+					"statusLabel": "Estado",
+					"statusPlaceholder": "Seleccione un rol",
+					"statusActive": "Activo",
+					"statusArchived": "Archivado",
+					"statusDescription": "Cuando se archiva un centro de costos, no se puede seleccionar para nuevos informes.",
+					"groupLabel": "Grupo",
+					"noGroupOption": "Ningún grupo",
+					"groupOptGroupLabel": "Grupos",
+					"groupDescription": "Ayude a los usuarios a encontrar el centro de costos adecuado más rápido agrupándolos.",
+					"examplesLabel": "Ejemplos",
+					"examplesPlaceholder": "p.ej. Bebidas",
+					"examplesDescription": "Los ejemplos ayudan a los usuarios a comprender si han seleccionado el centro de costos correcto para su informe.",
+					"deleteSectionLabel": "Eliminar centro de costos",
+					"deleteSectionDescriptionAllowed": "Esta acción no se puede deshacer. Los centros de costos solo se pueden eliminar si no hay informes que los utilicen.",
+					"deleteSectionDescriptionBlocked": "No puede eliminar este centro de costos porque los informes ya lo están utilizando. Archivarlo en su lugar.",
+					"deleteDialogTitle": "Eliminar centro de costos",
+					"deleteDialogDescription": "¿Está seguro de que desea eliminar este centro de costos? Esta acción no se puede deshacer.",
+					"savedToast": "Centro de costos actualizado exitosamente",
+					"saveErrorTitle": "Error al actualizar el centro de costos",
+					"saveErrorFallback": "Se produjo un error desconocido",
+					"deletedToast": "Centro de costos eliminado exitosamente",
+					"deleteErrorTitle": "Error al eliminar el centro de costos",
+					"deleteErrorFallback": "Se produjo un error desconocido"
 				}
 			},
 			"banking": {
-				"title": "Bank Accounts",
-				"description": "To receive reimbursements, you must set up at least one bank account.",
-				"listHeading": "Your Bank Details",
-				"createButton": "Create",
-				"emptyTitle": "No bank account added yet",
-				"emptyDescription": "Add a bank account to receive payments",
-				"loadErrorFallback": "No details found - error",
-				"createdOn": "Created on {date} at {time}",
+				"title": "Cuentas bancarias",
+				"description": "Para recibir reembolsos, debe configurar al menos una cuenta bancaria.",
+				"listHeading": "Tus datos bancarios",
+				"createButton": "Crear",
+				"emptyTitle": "Aún no se ha agregado ninguna cuenta bancaria",
+				"emptyDescription": "Agregue una cuenta bancaria para recibir pagos",
+				"loadErrorFallback": "No se encontraron detalles - error",
+				"createdOn": "Creado el {date} en {time}",
 				"createDialog": {
-					"title": "New Bank Account",
-					"description": "Add a new bank account to receive payments.",
-					"titleLabel": "Title",
-					"titleDescription": "Use this title to easily recognize this bank account later.",
-					"ibanLabel": "Account / UPI",
-					"nameLabel": "Name",
-					"nameDescription": "Make sure the name matches the account holder name registered with your bank.",
-					"submitCreating": "Creating…",
-					"submitIdle": "Create",
-					"savedToast": "Bank account created successfully",
-					"saveErrorTitle": "Error creating bank account",
-					"saveErrorFallback": "An unexpected error occurred"
+					"title": "Nueva cuenta bancaria",
+					"description": "Agregue una nueva cuenta bancaria para recibir pagos.",
+					"titleLabel": "Título",
+					"titleDescription": "Utilice este título para reconocer fácilmente esta cuenta bancaria más adelante.",
+					"ibanLabel": "Cuenta/UPI",
+					"nameLabel": "Nombre",
+					"nameDescription": "Asegúrese de que el nombre coincida con el nombre del titular de la cuenta registrado en su banco.",
+					"submitCreating": "Creando…",
+					"submitIdle": "Crear",
+					"savedToast": "Cuenta bancaria creada exitosamente",
+					"saveErrorTitle": "Error al crear cuenta bancaria",
+					"saveErrorFallback": "Ocurrió un error inesperado"
 				}
 			},
 			"preferences": {
 				"general": {
 					"title": "General",
-					"description": "Manage your personal information",
-					"sectionProfile": "Profile",
-					"nameLabel": "Name",
-					"nameAriaLabel": "Name",
-					"nameDescription": "Your full name as displayed in the application.",
-					"emailLabel": "Email",
-					"emailAriaLabel": "Email",
-					"emailDescription": "Your email address is managed by your provider and cannot be changed here.",
+					"description": "Gestiona tu información personal",
+					"sectionProfile": "Perfil",
+					"nameLabel": "Nombre",
+					"nameAriaLabel": "Nombre",
+					"nameDescription": "Su nombre completo tal como se muestra en la solicitud.",
+					"emailLabel": "Correo electrónico",
+					"emailAriaLabel": "Correo electrónico",
+					"emailDescription": "Su dirección de correo electrónico es administrada por su proveedor y no se puede cambiar aquí.",
 					"avatarLabel": "Avatar",
 					"avatarAriaLabel": "Avatar",
-					"avatarDescription": "Your avatar is managed by your provider and cannot be changed here.",
-					"savedToast": "Name saved",
-					"saveErrorTitle": "Error saving",
-					"saveErrorFallback": "An unexpected error occurred"
+					"avatarDescription": "Su avatar lo administra su proveedor y no se puede cambiar aquí.",
+					"savedToast": "Nombre guardado",
+					"saveErrorTitle": "Error al guardar",
+					"saveErrorFallback": "Ocurrió un error inesperado"
 				},
 				"notifications": {
-					"title": "Notifications",
-					"description": "Choose which notifications you want to receive",
-					"sectionNotifications": "Notifications",
-					"fieldLabel": "Notifications",
-					"fieldDescription": "Choose which notifications you want to receive",
-					"allTitle": "All notifications",
-					"allDescription": "You receive notifications for all changes to your reports.",
-					"statusTitle": "Status changes",
-					"statusDescription": "You receive notifications when the status of your reports changes.",
-					"noneTitle": "No notifications",
-					"noneDescription": "You receive no notifications.",
-					"savedToast": "Settings saved successfully",
-					"saveErrorTitle": "Error saving settings",
-					"saveErrorFallback": "An unexpected error occurred"
+					"title": "Notificaciones",
+					"description": "Elige qué notificaciones quieres recibir",
+					"sectionNotifications": "Notificaciones",
+					"fieldLabel": "Notificaciones",
+					"fieldDescription": "Elige qué notificaciones quieres recibir",
+					"allTitle": "Todas las notificaciones",
+					"allDescription": "Recibe notificaciones de todos los cambios en sus informes.",
+					"statusTitle": "Cambios de estado",
+					"statusDescription": "Recibe notificaciones cuando cambia el estado de sus informes.",
+					"noneTitle": "Sin notificaciones",
+					"noneDescription": "No recibes notificaciones.",
+					"savedToast": "Configuración guardada exitosamente",
+					"saveErrorTitle": "Error al guardar la configuración",
+					"saveErrorFallback": "Ocurrió un error inesperado"
 				}
 			},
 			"adminOrgs": {
-				"title": "Organizations",
-				"description": "Manage organizations and their tenant mapping.",
-				"newOrgTitle": "New Organization",
-				"newOrgDescription": "Create a new organization to collaborate",
-				"listHeading": "Organizations",
-				"emptyTitle": "Noch keine Organisationen hinterlegt",
-				"emptyDescription": "Add a new organization to manage members",
-				"loadErrorFallback": "Error loading organizations",
+				"title": "Organizaciones",
+				"description": "Gestione las organizaciones y su mapeo de inquilinos.",
+				"newOrgTitle": "Nueva organización",
+				"newOrgDescription": "Crear una nueva organización para colaborar",
+				"listHeading": "Organizaciones",
+				"emptyTitle": "Noch keine Organisationen Hinterlegt",
+				"emptyDescription": "Agregar una nueva organización para administrar miembros",
+				"loadErrorFallback": "Error al cargar organizaciones",
 				"createDialog": {
-					"title": "Create new organization",
-					"nameLabel": "Name",
-					"namePlaceholder": "My Organization",
-					"tenantIdLabel": "Microsoft Tenant ID",
+					"title": "Crear nueva organización",
+					"nameLabel": "Nombre",
+					"namePlaceholder": "Mi organización",
+					"tenantIdLabel": "ID de inquilino de Microsoft",
 					"tenantIdPlaceholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-					"tenantIdDescription": "The tenant ID from Microsoft Entra ID. All users from this tenant will automatically be assigned to this organization.",
-					"savedToast": "Organization created successfully.",
-					"submitCreating": "Creating…",
-					"submitIdle": "Create",
-					"triggerButton": "Create organization"
+					"tenantIdDescription": "El ID del inquilino de Microsoft Entra ID. Todos los usuarios de este inquilino serán asignados automáticamente a esta organización.",
+					"savedToast": "Organización creada exitosamente.",
+					"submitCreating": "Creando…",
+					"submitIdle": "Crear",
+					"triggerButton": "Crear organización"
 				},
 				"details": {
-					"backLink": "Back",
-					"description": "Manage organizations and their tenant mapping.",
-					"loadErrorFallback": "An error occurred",
+					"backLink": "Atrás",
+					"description": "Gestione las organizaciones y su mapeo de inquilinos.",
+					"loadErrorFallback": "Se produjo un error",
 					"metrics": {
-						"members": "Members",
-						"reports": "Reports",
-						"admins": "Admins",
-						"invitations": "Invitations"
+						"members": "Miembros",
+						"reports": "Informes",
+						"admins": "Administradores",
+						"invitations": "Invitaciones"
 					},
 					"generalSectionTitle": "General",
 					"generalForm": {
-						"nameLabel": "Name",
-						"nameDescription": "Displayed to users in app and emails",
-						"namePlaceholder": "My Organization",
-						"slugLabel": "Slug",
-						"slugDescription": "For unique and user-friendly identification",
-						"slugPlaceholder": "my-org",
-						"tenantIdLabel": "Microsoft Tenant ID",
-						"tenantIdDescription": "Users whose Entra ID tenant matches this UUID will automatically join this organization.",
+						"nameLabel": "Nombre",
+						"nameDescription": "Se muestra a los usuarios en aplicaciones y correos electrónicos.",
+						"namePlaceholder": "Mi organización",
+						"slugLabel": "Babosa",
+						"slugDescription": "Para una identificación única y fácil de usar",
+						"slugPlaceholder": "mi-org",
+						"tenantIdLabel": "ID de inquilino de Microsoft",
+						"tenantIdDescription": "Los usuarios cuyo inquilino de Entra ID coincida con este UUID se unirán automáticamente a esta organización.",
 						"tenantIdPlaceholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-						"logoUrlLabel": "Logo URL",
-						"logoUrlDescription": "URL to organization logo",
-						"logoUrlPlaceholder": "https://example.com/logo.png",
-						"savedToast": "Organization settings saved."
+						"logoUrlLabel": "URL del logotipo",
+						"logoUrlDescription": "URL al logotipo de la organización",
+						"logoUrlPlaceholder": "https://ejemplo.com/logo.png",
+						"savedToast": "Configuración de la organización guardada."
 					},
-					"adminsSectionTitle": "Admins",
-					"adminsEmptyTitle": "No admins",
-					"adminsEmptyDescription": "No administrators found in this organization"
+					"adminsSectionTitle": "Administradores",
+					"adminsEmptyTitle": "Sin administradores",
+					"adminsEmptyDescription": "No se encontraron administradores en esta organización."
 				}
 			},
 			"billing": {
-				"title": "Billing",
-				"description": "Manage what your organization pays for.",
+				"title": "Facturación",
+				"description": "Administre lo que paga su organización.",
 				"open": {
-					"opening": "Opening billing …",
-					"failed": "This organization could not be opened. You may no longer be a member of it.",
-					"back": "Go to the overview"
+					"opening": "Abriendo facturación…",
+					"failed": "Esta organización no se pudo abrir. Es posible que ya no seas miembro de él.",
+					"back": "Ir a la descripción general"
 				},
 				"sections": {
-					"subscription": "Current subscription",
-					"tiers": "Available tiers",
-					"custom": "Custom arrangement"
+					"subscription": "Suscripción actual",
+					"tiers": "Niveles disponibles",
+					"custom": "Arreglo personalizado"
 				},
 				"current": {
-					"tier": "Tier",
-					"tierDescription": "The tier your organization currently pays for.",
-					"seats": "Seats",
-					"seatsDescription": "One member occupies one seat, whatever their role.",
-					"seatsUsed": "{used} of {included}",
-					"seatsUsedOnly": "{used} in use",
-					"overSeatLimit": "Over limit",
-					"renews": "Renews on",
-					"renewsDescription": "The next period is charged at the end of this one.",
-					"ends": "Ends on",
-					"endsDescription": "Cancellation takes effect at the end of the paid period, not immediately.",
-					"cancelling": "Cancelling",
-					"lapsed": "Lapsed",
-					"lapsedDescription": "The subscription has ended. The tier shows what was last held — nothing is being charged and nothing will renew.",
-					"tierDescriptionLapsed": "The tier your organization last held.",
-					"manage": "Manage subscription",
-					"manageDescription": "Change the payment method, download invoices, switch tier or cancel.",
-					"openPortal": "Open portal"
+					"tier": "Nivel",
+					"tierDescription": "El nivel por el que paga actualmente su organización.",
+					"seats": "Asientos",
+					"seatsDescription": "Un miembro ocupa un asiento, cualquiera que sea su función.",
+					"seatsUsed": "{used} de {included}",
+					"seatsUsedOnly": "{used} en uso",
+					"overSeatLimit": "por encima del límite",
+					"renews": "Renueva el",
+					"renewsDescription": "El siguiente período se cobra al finalizar este.",
+					"ends": "Termina el",
+					"endsDescription": "La cancelación entra en vigor al final del período pagado, no inmediatamente.",
+					"cancelling": "Cancelado",
+					"lapsed": "Transcurrido",
+					"lapsedDescription": "La suscripción ha finalizado. El nivel muestra lo que se retuvo por última vez: no se cobra nada y no se renovará nada.",
+					"tierDescriptionLapsed": "El último nivel que ocupó su organización.",
+					"manage": "Administrar suscripción",
+					"manageDescription": "Cambie el método de pago, descargue facturas, cambie de nivel o cancele.",
+					"openPortal": "Portal abierto"
 				},
 				"tier": {
-					"name": "Tier {name}",
-					"includedSeats": "Includes {seats} seats.",
+					"name": "Nivel {name}",
+					"includedSeats": "Incluye {seats} asientos.",
 					"perInterval": "{amount} / {interval}",
-					"choose": "Choose"
+					"choose": "Elegir"
 				},
 				"intervals": {
-					"day": "day",
-					"week": "week",
-					"month": "month",
-					"year": "year"
+					"day": "día",
+					"week": "semana",
+					"month": "mes",
+					"year": "año"
 				},
 				"custom": {
-					"label": "Larger than the available tiers?",
-					"description": "For organizations that outgrow the published tiers, we arrange a tier of their own.",
-					"action": "Get in touch",
-					"contactEmail": "billing@maheshs.site"
+					"label": "¿Más grande que los niveles disponibles?",
+					"description": "Para las organizaciones que superan los niveles publicados, organizamos un nivel propio.",
+					"action": "Ponte en contacto",
+					"contactEmail": "facturación@maheshs.site"
 				},
-				"noTiers": "No tiers are available right now",
-				"noTiersDescription": "Tiers appear here once they have been set up.",
-				"checkoutErrorTitle": "Checkout could not be started",
-				"portalErrorTitle": "The portal could not be opened",
-				"errorFallback": "Please try again later.",
+				"noTiers": "No hay niveles disponibles en este momento",
+				"noTiersDescription": "Los niveles aparecen aquí una vez que se han configurado.",
+				"checkoutErrorTitle": "No se pudo iniciar el pago",
+				"portalErrorTitle": "No se pudo abrir el portal",
+				"errorFallback": "Inténtelo de nuevo más tarde.",
 				"confirming": {
-					"label": "Confirming your payment",
-					"description": "Your payment went through. The tier appears here as soon as the billing provider confirms it, which usually takes a few seconds.",
-					"slowLabel": "Still waiting for confirmation",
-					"slowDescription": "Your payment went through, but the tier has not reached this page yet. That is rare and is not something you did — check again in a moment, and get in touch if it stays this way.",
-					"retry": "Check again",
-					"waiting": "Checking …"
+					"label": "Confirmando tu pago",
+					"description": "Tu pago se realizó. El nivel aparece aquí tan pronto como el proveedor de facturación lo confirma, lo que suele tardar unos segundos.",
+					"slowLabel": "Aún esperando confirmación",
+					"slowDescription": "Su pago se realizó, pero el nivel aún no ha llegado a esta página. Esto es poco común y no es algo que usted haya hecho; verifique nuevamente en un momento y comuníquese con nosotros si el problema persiste.",
+					"retry": "comprobar de nuevo",
+					"waiting": "Comprobando…"
 				},
 				"cancelled": {
-					"label": "Checkout cancelled",
-					"description": "Nothing was charged and nothing about your organization changed."
+					"label": "Pago cancelado",
+					"description": "No se cobró nada y no cambió nada en su organización."
 				}
 			}
 		},
 		"auth": {
 			"content": {
-				"title": "Welcome back!",
-				"subtitle": "Sign up or log in to continue.",
-				"legal": "By creating an account, you accept the <terms>Terms of Use</terms> and confirm that you have read the <privacy>Privacy Policy</privacy> and the <platform>Platform Policies</platform>."
+				"title": "¡Bienvenido de nuevo!",
+				"subtitle": "Regístrate o inicia sesión para continuar.",
+				"legal": "Al crear una cuenta, acepta los <terms>Términos de uso</terms> y confirma que ha leído la <privacy>Política de privacidad</privacy> y las <platform>Políticas de la plataforma</platform>."
 			},
 			"form": {
-				"continueWithMicrosoft": "Continue with Microsoft",
-				"signInError": "Something went wrong",
-				"signInSuccessTitle": "Signed in",
-				"signInSuccessDescription": "You will be redirected shortly",
-				"emailLabel": "Email address",
-				"emailPlaceholder": "you@university.edu",
-				"continueWithEmail": "Send sign-in link",
-				"orSeparator": "or",
-				"magicLinkError": "The sign-in link could not be sent",
-				"emailRequired": "Please enter a valid email address"
+				"continueWithMicrosoft": "Continuar con Microsoft",
+				"signInError": "algo salió mal",
+				"signInSuccessTitle": "Iniciado sesión",
+				"signInSuccessDescription": "Serás redirigido en breve",
+				"emailLabel": "Dirección de correo electrónico",
+				"emailPlaceholder": "usted@universidad.edu",
+				"continueWithEmail": "Enviar enlace de inicio de sesión",
+				"orSeparator": "o",
+				"magicLinkError": "No se pudo enviar el enlace de inicio de sesión",
+				"emailRequired": "Por favor, introduce una dirección de correo electrónico válida"
 			},
 			"magicLink": {
-				"title": "Sign in to ReimburseX",
-				"body": "Confirm with one click that you want to sign in.",
-				"submit": "Sign in now"
+				"title": "Iniciar sesión en ReimburseX",
+				"body": "Confirma con un clic que deseas iniciar sesión.",
+				"submit": "Iniciar sesión ahora"
 			},
 			"magicLinkSent": {
-				"title": "Please check your inbox",
-				"body": "We have sent a sign-in link to <address>{email}</address>. Open it to confirm your email address.",
-				"bodyWithoutAddress": "We have sent you a sign-in link. Open it to confirm your email address.",
-				"back": "Go back"
+				"title": "Por favor revisa tu bandeja de entrada",
+				"body": "Hemos enviado un enlace de inicio de sesión a <address>{email}</address>. Ábralo para confirmar su dirección de correo electrónico.",
+				"bodyWithoutAddress": "Le hemos enviado un enlace de inicio de sesión. Ábralo para confirmar su dirección de correo electrónico.",
+				"back": "Volver"
 			},
 			"error": {
-				"accountNotLinked": "An account with this email address already exists and could not be connected to this Microsoft account. Sign in with a sign-in link to that address instead.",
-				"accountPendingVerification": "An account for this email address was created with a Microsoft account and has not been confirmed yet. Sign in with that Microsoft account and confirm your address there. If it isn't yours, please contact ReimburseX support.",
-				"generic": "Sign-in could not be completed. Please try again."
+				"accountNotLinked": "Ya existe una cuenta con esta dirección de correo electrónico y no se pudo conectar a esta cuenta de Microsoft. En su lugar, inicie sesión con un enlace de inicio de sesión a esa dirección.",
+				"accountPendingVerification": "Se creó una cuenta para esta dirección de correo electrónico con una cuenta de Microsoft y aún no se ha confirmado. Inicie sesión con esa cuenta de Microsoft y confirme su dirección allí. Si no es suyo, comuníquese con el soporte de ReimburseX.",
+				"generic": "No se pudo completar el inicio de sesión. Por favor inténtalo de nuevo."
 			}
 		},
 		"legal": {
 			"document": {
-				"version": "Version {version}"
+				"version": "Versión {version}"
 			},
 			"footer": {
-				"privacyPolicy": "Privacy Policy",
-				"termsAndConditions": "Terms and Conditions",
-				"platformPolicies": "Platform Policies",
-				"imprint": "Imprint"
+				"privacyPolicy": "política de privacidad",
+				"termsAndConditions": "Términos y condiciones",
+				"platformPolicies": "Políticas de plataforma",
+				"imprint": "Imprimir"
 			}
 		},
 		"shared": {
 			"sidebarMenu": {
-				"triggerLoadError": "Organization could not be loaded.",
-				"settings": "Settings",
-				"signOut": "Sign out",
-				"signOutLoading": "You are being signed out",
-				"signOutSuccess": "You have been signed out successfully",
-				"signOutError": "Error signing out",
-				"orgsLoadError": "Organizations could not be loaded.",
-				"yourOrganizations": "Your Organizations",
-				"switchError": "The organization could not be switched.",
-				"headerLoadError": "Active organization could not be loaded."
+				"triggerLoadError": "No se pudo cargar la organización.",
+				"settings": "Ajustes",
+				"signOut": "desconectar",
+				"signOutLoading": "Estás siendo desconectado",
+				"signOutSuccess": "Has cerrado sesión correctamente",
+				"signOutError": "Error al cerrar sesión",
+				"orgsLoadError": "No se pudieron cargar las organizaciones.",
+				"yourOrganizations": "Sus Organizaciones",
+				"switchError": "La organización no se pudo cambiar.",
+				"headerLoadError": "No se pudo cargar la organización activa."
 			},
 			"command": {
-				"searchPlaceholder": "Search..."
+				"searchPlaceholder": "Buscar..."
 			},
 			"sidebar": {
 				"nav": {
-					"dashboard": "Dashboard",
-					"myReports": "My Reports",
-					"settings": "Settings"
+					"dashboard": "Panel",
+					"myReports": "Mis informes",
+					"preSpend": "Gasto previo",
+					"connectAi": "Conecte la IA (MCP)",
+					"settings": "Ajustes"
 				},
 				"admin": {
-					"label": "Administration",
-					"reporting": "Reporting",
-					"reports": "Reports"
+					"label": "Administración",
+					"reporting": "Informes",
+					"reports": "Informes"
 				}
 			},
 			"datePicker": {
-				"openCalendar": "Open calendar"
+				"openCalendar": "calendario abierto"
 			},
 			"adminSettingsSidebar": {
 				"nav": {
 					"general": "General",
-					"users": "User",
-					"allowances": "Allowances",
-					"costUnits": "Cost Centers"
+					"users": "Usuario",
+					"allowances": "Asignaciones",
+					"costUnits": "Centros de Costo"
 				},
-				"settingsLabel": "Settings"
+				"settingsLabel": "Ajustes"
 			},
 			"themeToggle": {
-				"tooltip": "Toggle Theme"
+				"tooltip": "Alternar tema"
+			},
+			"productTour": {
+				"trigger": "Recorrido",
+				"skip": "Saltar",
+				"muteTips": "Consejos para silenciar",
+				"back": "Atrás",
+				"next": "Próximo",
+				"done": "Entiendo"
 			},
 			"preferencesForm": {
-				"notificationsLabel": "Notifications",
-				"notificationsDescription": "Choose which notifications you want to receive",
-				"allLabel": "All notifications",
-				"allDescription": "You receive notifications for all changes to your reports.",
-				"statusLabel": "Status changes",
-				"statusDescription": "You receive notifications when the status of your reports changes.",
-				"noneLabel": "No notifications",
-				"noneDescription": "You receive no notifications.",
-				"saveSuccess": "Settings saved successfully",
-				"saveError": "Error saving settings",
-				"saveErrorFallback": "An unexpected error occurred"
+				"notificationsLabel": "Notificaciones",
+				"notificationsDescription": "Elige qué notificaciones quieres recibir",
+				"allLabel": "Todas las notificaciones",
+				"allDescription": "Recibe notificaciones de todos los cambios en sus informes.",
+				"statusLabel": "Cambios de estado",
+				"statusDescription": "Recibe notificaciones cuando cambia el estado de sus informes.",
+				"noneLabel": "Sin notificaciones",
+				"noneDescription": "No recibes notificaciones.",
+				"saveSuccess": "Configuración guardada exitosamente",
+				"saveError": "Error al guardar la configuración",
+				"saveErrorFallback": "Ocurrió un error inesperado"
 			},
 			"adminSettingsForm": {
-				"kilometerRateLabel": "Mileage Allowance",
-				"kilometerRateDescription": "This amount is calculated per kilometer for travel expenses.",
-				"reviewerEmailLabel": "Reviewer Email",
-				"reviewerEmailDescription": "This email address will receive a notification when an expense report is submitted.",
-				"saveSuccess": "Settings saved successfully",
-				"saveError": "Error saving settings",
-				"saveErrorFallback": "An unexpected error occurred"
+				"kilometerRateLabel": "Asignación de kilometraje",
+				"kilometerRateDescription": "Este importe se calcula por kilómetro para los gastos de viaje.",
+				"reviewerEmailLabel": "Correo electrónico del revisor",
+				"reviewerEmailDescription": "Esta dirección de correo electrónico recibirá una notificación cuando se envíe un informe de gastos.",
+				"saveSuccess": "Configuración guardada exitosamente",
+				"saveError": "Error al guardar la configuración",
+				"saveErrorFallback": "Ocurrió un error inesperado"
 			},
 			"dataDisplay": {
-				"layout": "Layout",
-				"layoutCompact": "Compact",
-				"layoutDefault": "Default",
+				"layout": "Disposición",
+				"layoutCompact": "Compacto",
+				"layoutDefault": "Por defecto",
 				"layoutLoose": "Casual",
-				"grouping": "Grouping",
-				"sorting": "Sorting",
-				"columnVisibility": "Column visibility",
-				"noGrouping": "No grouping",
-				"noSorting": "No sorting"
+				"grouping": "Agrupamiento",
+				"sorting": "Clasificación",
+				"columnVisibility": "Visibilidad de la columna",
+				"noGrouping": "Sin agrupación",
+				"noSorting": "Sin clasificación"
 			},
 			"filterList": {
-				"clearAll": "Clear all filters"
+				"clearAll": "Limpiar todos los filtros"
 			},
 			"filterMenu": {
-				"ariaLabel": "Filter Options"
+				"ariaLabel": "Opciones de filtro"
 			},
 			"filterRegistry": {
-				"search": "Search…",
-				"noResults": "No matches found",
-				"is": "is",
-				"isNot": "is not",
-				"contains": "contains",
-				"containsNot": "does not contain",
-				"removeFilter": "Clear filter",
-				"selectedCount": "{count} selected",
-				"daysAgo": "ago",
-				"daysIn": "in",
+				"search": "Buscar…",
+				"noResults": "No se encontraron coincidencias",
+				"is": "es",
+				"isNot": "no es",
+				"contains": "contiene",
+				"containsNot": "no contiene",
+				"removeFilter": "Limpiar filtro",
+				"selectedCount": "{count} seleccionado",
+				"daysAgo": "atrás",
+				"daysIn": "en",
 				"days": "{count, plural, one {1 day} other {# days}}"
 			},
 			"dataList": {
-				"unknown": "Unknown"
+				"unknown": "Desconocido"
 			},
 			"expenseForm": {
 				"fields": {
-					"description": "Description",
-					"descriptionPlaceholder": "Catering team event",
-					"descriptionHint": "Expense description or comment",
-					"startDate": "Start Date",
-					"endDate": "End Date",
-					"amount": "Amount"
+					"description": "Descripción",
+					"descriptionPlaceholder": "Evento del equipo de catering",
+					"descriptionHint": "Descripción del gasto o comentario",
+					"startDate": "Fecha de inicio",
+					"endDate": "Fecha de finalización",
+					"amount": "Cantidad"
 				},
 				"datePlaceholder": "01/01/2026",
-				"createSuccess": "Expense created successfully",
-				"createError": "Error creating expense",
-				"unexpectedError": "An unexpected error occurred",
+				"createSuccess": "Gasto creado exitosamente",
+				"createError": "Error al crear el gasto",
+				"unexpectedError": "Ocurrió un error inesperado",
 				"travel": {
-					"fromLabel": "Starting Point",
-					"fromPlaceholder": "Bengaluru",
-					"toLabel": "Endpoint",
-					"toPlaceholder": "Bengaluru",
-					"distanceLabel": "Distance",
-					"distanceHint": "Distance traveled in km",
-					"amountHint": "Automatically calculated: ₹{rate} per kilometer"
+					"fromLabel": "Punto de partida",
+					"fromPlaceholder": "Bangalore",
+					"toLabel": "Punto final",
+					"toPlaceholder": "Bangalore",
+					"distanceLabel": "Distancia",
+					"distanceHint": "Distancia recorrida en km",
+					"amountHint": "Calculado automáticamente: ₹{rate} por kilómetro"
 				},
 				"food": {
-					"durationLabel": "Duration",
-					"durationUnit": "Days",
-					"breakfastLabel": "Breakfast Deduction",
-					"breakfastHint": "Automatically calculated: - ₹{amount} per day",
-					"lunchLabel": "Lunch Deduction",
-					"lunchHint": "Automatically calculated: - ₹{amount} per day",
-					"dinnerLabel": "Dinner Deduction",
-					"dinnerHint": "Automatically calculated: - ₹{amount} per day",
-					"amountHint": "Automatically calculated: ₹{amount} per day - deductions"
+					"durationLabel": "Duración",
+					"durationUnit": "Días",
+					"breakfastLabel": "Deducción por desayuno",
+					"breakfastHint": "Calculado automáticamente: - ₹{amount} por día",
+					"lunchLabel": "Deducción de almuerzo",
+					"lunchHint": "Calculado automáticamente: - ₹{amount} por día",
+					"dinnerLabel": "Deducción por cena",
+					"dinnerHint": "Calculado automáticamente: - ₹{amount} por día",
+					"amountHint": "Calculado automáticamente: ₹{amount} por día - deducciones"
 				},
 				"receipt": {
-					"createSuccess": "Receipt expense created successfully",
-					"createError": "Error creating receipt expense",
-					"attachmentsLabel": "Attachments",
-					"uploadFailedTitle": "Upload failed",
-					"uploadFailedCleanupDescription": "Partially uploaded files could not be cleaned up",
-					"uploadFailedDescription": "Not all files could be uploaded"
+					"createSuccess": "Gasto de recibo creado exitosamente",
+					"createError": "Error al crear el gasto del recibo",
+					"attachmentsLabel": "Adjuntos",
+					"uploadFailedTitle": "Error al subir",
+					"uploadFailedCleanupDescription": "Los archivos cargados parcialmente no se pudieron limpiar",
+					"uploadFailedDescription": "No se pudieron cargar todos los archivos"
 				}
 			},
 			"billingBanner": {
 				"overSeatLimit": {
-					"title": "Your organization is over its seat limit",
-					"description": "{used} of {included} included seats are in use. Nothing is blocked — a larger tier brings the subscription back in line with the organization."
+					"title": "Su organización ha superado su límite de puestos",
+					"description": "{used} de {included} asientos incluidos están en uso. Nada está bloqueado: un nivel más grande vuelve a alinear la suscripción con la organización."
 				},
 				"paymentFailing": {
-					"title": "A payment for your organization failed",
-					"description": "ReimburseX keeps working while the payment is retried. Updating the payment method now keeps the subscription from lapsing."
+					"title": "Un pago para su organización falló",
+					"description": "ReimburseX sigue funcionando mientras se vuelve a intentar el pago. Actualizar el método de pago ahora evita que la suscripción caduque."
 				},
 				"readOnly": {
-					"title": "Your organization's subscription has lapsed",
-					"description": "While the subscription is inactive, no new reports or expenses can be created and no reports can be submitted. Everything already recorded stays readable, exportable and reviewable."
+					"title": "La suscripción de su organización ha caducado",
+					"description": "Mientras la suscripción esté inactiva, no se podrán crear nuevos informes o gastos ni se podrán enviar informes. Todo lo ya registrado sigue siendo legible, exportable y revisable."
 				},
 				"refused": {
-					"title": "Your organization's subscription has lapsed",
-					"description": "New reports and expenses can be created and submitted again once the subscription has been renewed."
+					"title": "La suscripción de su organización ha caducado",
+					"description": "Se pueden crear y enviar nuevos informes y gastos una vez renovada la suscripción."
 				},
-				"action": "Manage billing",
-				"memberHint": "Contact your organization owner to resolve this.",
+				"action": "Administrar facturación",
+				"memberHint": "Comuníquese con el propietario de su organización para resolver este problema.",
 				"trial": {
-					"title": "Trial in progress",
+					"title": "Juicio en curso",
 					"description": "You have {days, plural, one {one day} other {# days}} left of your ReimburseX trial. Add payment details so your organization can keep working afterwards.",
-					"descriptionEnded": "Your trial has ended. Without payment details your organization becomes read-only shortly.",
-					"descriptionNoDate": "You are trying ReimburseX. Add payment details so your organization can keep working after the trial."
+					"descriptionEnded": "Tu juicio ha terminado. Sin detalles de pago, su organización pasará a ser de solo lectura en breve.",
+					"descriptionNoDate": "Estás probando ReimburseX. Agregue detalles de pago para que su organización pueda seguir trabajando después de la prueba."
 				}
 			}
 		},
 		"preferences": {
 			"page": {
-				"title": "Settings",
-				"description": "Manage your personal preferences",
-				"bankingDetailsTitle": "Bank Accounts",
-				"bankingDetailsDescription": "To receive reimbursements, you must set up at least one bank account."
+				"title": "Ajustes",
+				"description": "Gestiona tus preferencias personales",
+				"bankingDetailsTitle": "Cuentas bancarias",
+				"bankingDetailsDescription": "Para recibir reembolsos, debe configurar al menos una cuenta bancaria."
 			},
 			"bankingDetailsList": {
 				"addNew": "Neue Bankverbindung anlegen",
-				"createdAt": "Created on {date} at {time}",
-				"deleteSuccess": "Bank account deleted successfully",
-				"deleteError": "Error deleting bank account",
-				"unexpectedError": "An unexpected error occurred",
-				"deleteDialogTitle": "Delete bank account?",
-				"deleteDialogDescription": "The bank account \"{title}\" will be permanently deleted. This action cannot be undone."
+				"createdAt": "Creado el {date} en {time}",
+				"deleteSuccess": "Cuenta bancaria eliminada exitosamente",
+				"deleteError": "Error al eliminar la cuenta bancaria",
+				"unexpectedError": "Ocurrió un error inesperado",
+				"deleteDialogTitle": "¿Eliminar cuenta bancaria?",
+				"deleteDialogDescription": "La cuenta bancaria \"{title}\" se eliminará permanentemente. Esta acción no se puede deshacer."
 			},
 			"bankingDetailsForm": {
-				"titleLabel": "Title",
-				"titleHint": "Use this title to easily recognize this bank account later.",
-				"ibanLabel": "Account / UPI",
-				"nameLabel": "Name",
-				"nameHint": "Make sure the name matches the account holder name registered with your bank."
+				"titleLabel": "Título",
+				"titleHint": "Utilice este título para reconocer fácilmente esta cuenta bancaria más adelante.",
+				"ibanLabel": "Cuenta/UPI",
+				"nameLabel": "Nombre",
+				"nameHint": "Asegúrese de que el nombre coincida con el nombre del titular de la cuenta registrado en su banco."
 			},
 			"editBankingDetails": {
-				"dialogTitle": "Edit bank account",
-				"dialogDescription": "Edit your bank account to receive payments.",
-				"loadError": "Error loading bank account",
-				"updateSuccess": "Bank account updated successfully",
-				"updateError": "Error updating bank account",
-				"unexpectedError": "An unexpected error occurred",
-				"saving": "Saving..."
+				"dialogTitle": "Editar cuenta bancaria",
+				"dialogDescription": "Edite su cuenta bancaria para recibir pagos.",
+				"loadError": "Error al cargar la cuenta bancaria",
+				"updateSuccess": "Cuenta bancaria actualizada exitosamente",
+				"updateError": "Error al actualizar la cuenta bancaria",
+				"unexpectedError": "Ocurrió un error inesperado",
+				"saving": "Ahorro..."
 			},
 			"createBankingDetails": {
-				"dialogTitle": "New Bank Account",
-				"dialogDescription": "Add a new bank account to receive payments.",
-				"createSuccess": "Bank account created successfully",
-				"createError": "Error creating bank account",
-				"unexpectedError": "An unexpected error occurred",
-				"creating": "Creating..."
+				"dialogTitle": "Nueva cuenta bancaria",
+				"dialogDescription": "Agregue una nueva cuenta bancaria para recibir pagos.",
+				"createSuccess": "Cuenta bancaria creada exitosamente",
+				"createError": "Error al crear cuenta bancaria",
+				"unexpectedError": "Ocurrió un error inesperado",
+				"creating": "Creando..."
 			}
 		},
 		"adminReports": {
 			"page": {
-				"title": "Admin Dashboard",
-				"description": "Manage your expense reports"
+				"title": "Panel de administración",
+				"description": "Gestiona tus informes de gastos"
 			}
 		},
 		"acceptInvitation": {
-			"title": "Accept invitation",
-			"signOutFailed": "You could not be signed out. Please try again.",
-			"description": "You have been invited to an organization. Confirm to join.",
-			"acceptButton": "Accept invitation",
-			"acceptError": "The invitation could not be accepted",
-			"unexpectedError": "An unexpected error occurred",
-			"invitedTo": "You have been invited to {organization}.",
-			"wrongAccountTitle": "This invitation belongs to a different address",
-			"wrongAccountBody": "This invitation was sent to {invited}. You are signed in as {current}.",
-			"wrongAccountHint": "Sign in as {invited} to accept it — or ask for a new invitation to {current}.",
-			"switchAccount": "Sign in with a different account",
-			"needsVerificationTitle": "Confirm your email address first",
-			"needsVerificationBody": "Before you can accept an invitation, you need to confirm that {email} belongs to you.",
-			"unavailableTitle": "This invitation is no longer valid",
-			"unavailableBody": "It has already been accepted or has expired. Ask your organization for a new invitation."
+			"title": "Aceptar invitación",
+			"signOutFailed": "No se pudo cerrar sesión. Por favor inténtalo de nuevo.",
+			"description": "Te han invitado a una organización. Confirma para unirte.",
+			"acceptButton": "Aceptar invitación",
+			"acceptError": "La invitación no pudo ser aceptada.",
+			"unexpectedError": "Ocurrió un error inesperado",
+			"invitedTo": "Has sido invitado a {organization}.",
+			"wrongAccountTitle": "Esta invitación pertenece a una dirección diferente.",
+			"wrongAccountBody": "Esta invitación fue enviada a {invited}. Has iniciado sesión como {current}.",
+			"wrongAccountHint": "Inicie sesión como {invited} para aceptarla o solicite una nueva invitación a {current}.",
+			"switchAccount": "Iniciar sesión con una cuenta diferente",
+			"needsVerificationTitle": "Confirma tu dirección de correo electrónico primero",
+			"needsVerificationBody": "Antes de poder aceptar una invitación, debe confirmar que {email} le pertenece.",
+			"unavailableTitle": "Esta invitación ya no es válida.",
+			"unavailableBody": "Ya ha sido aceptado o ha caducado. Solicite a su organización una nueva invitación."
 		},
 		"noOrg": {
-			"title": "No organization yet",
-			"subtitle": "Your account ({email}) does not belong to an organization yet.",
-			"invitationsTitle": "Open invitations",
-			"invitationsHint": "Accept an invitation to join that organization.",
-			"openInvitation": "Open invitation",
-			"createTitle": "Create your own organization",
-			"createHint": "Create an organization for your initiative. You get 30 days of ReimburseX free, with no payment details.",
-			"nameLabel": "Organization name",
-			"namePlaceholder": "e.g. Robotics Society",
-			"createButton": "Create organization",
-			"createFailed": "The organization could not be created",
-			"needsVerification": "Confirm your email address ({email}) first to create an organization.",
-			"manageOrgs": "Manage organizations",
-			"signOut": "Sign out",
-			"sendVerification": "Send confirmation email",
-			"verificationSent": "We have sent an email to {email}.",
-			"verificationFailed": "The confirmation email could not be sent"
+			"title": "Aún no hay organización",
+			"subtitle": "Su cuenta ({email}) aún no pertenece a ninguna organización.",
+			"invitationsTitle": "invitaciones abiertas",
+			"invitationsHint": "Acepte una invitación para unirse a esa organización.",
+			"openInvitation": "Invitación abierta",
+			"createTitle": "Crea tu propia organización",
+			"createHint": "Crea una organización para tu iniciativa. Obtienes 30 días de ReimburseX gratis, sin detalles de pago.",
+			"nameLabel": "Nombre de la organización",
+			"namePlaceholder": "p.ej. Sociedad de Robótica",
+			"createButton": "Crear organización",
+			"createFailed": "La organización no se pudo crear.",
+			"needsVerification": "Primero confirme su dirección de correo electrónico ({email}) para crear una organización.",
+			"manageOrgs": "Gestionar organizaciones",
+			"signOut": "desconectar",
+			"sendVerification": "Enviar correo electrónico de confirmación",
+			"verificationSent": "Hemos enviado un correo electrónico a {email}.",
+			"verificationFailed": "No se pudo enviar el correo electrónico de confirmación"
 		},
 		"onboarding": {
-			"signOut": "Sign out",
-			"signOutFailed": "You could not be signed out. Please try again.",
-			"signedInAs": "Signed in as",
+			"signOut": "desconectar",
+			"signOutFailed": "No se pudo cerrar sesión. Por favor inténtalo de nuevo.",
+			"signedInAs": "Iniciado sesión como",
 			"confirmEmail": {
-				"title": "Confirm your email address",
-				"subtitle": "We need to confirm that {email} belongs to you before you can continue.",
-				"sendButton": "Send confirmation email",
-				"sent": "A confirmation email to {email} is on its way. If it has not arrived within a few minutes, check your spam folder or ask for another.",
-				"sendFailed": "The confirmation email could not be sent",
-				"afterHint": "Open the link in the email, then return to this page."
+				"title": "Confirma tu dirección de correo electrónico",
+				"subtitle": "Necesitamos confirmar que {email} te pertenece antes de que puedas continuar.",
+				"sendButton": "Enviar correo electrónico de confirmación",
+				"sent": "Un correo electrónico de confirmación a {email} está en camino. Si no ha llegado en unos minutos, revisa tu carpeta de spam o pide otro.",
+				"sendFailed": "No se pudo enviar el correo electrónico de confirmación",
+				"afterHint": "Abra el enlace en el correo electrónico y luego regrese a esta página."
 			},
 			"name": {
-				"title": "What should we call you?",
-				"subtitle": "Your name appears on the reports you submit and in the emails ReimburseX sends about them.",
-				"label": "Full name",
-				"placeholder": "e.g. Alex Braun",
-				"submit": "Continue",
-				"required": "Please enter your name",
-				"saveFailed": "Your name could not be saved"
+				"title": "¿Cómo deberíamos llamarte?",
+				"subtitle": "Su nombre aparece en los informes que envía y en los correos electrónicos que ReimburseX envía sobre ellos.",
+				"label": "nombre completo",
+				"placeholder": "p.ej. Alex Braun",
+				"submit": "Continuar",
+				"required": "Por favor ingresa tu nombre",
+				"saveFailed": "No se pudo guardar tu nombre"
 			},
 			"organization": {
-				"title": "Join an organization",
-				"subtitle": "You have been invited to the following organizations.",
-				"emptyTitle": "Create your organization",
-				"emptySubtitle": "Nothing has invited you yet. Create an organization for your initiative to get started.",
-				"join": "Join",
-				"joinFailed": "You could not be added to that organization",
-				"createInstead": "Create organization instead",
-				"or": "Or"
+				"title": "Únase a una organización",
+				"subtitle": "Ha sido invitado a las siguientes organizaciones.",
+				"emptyTitle": "Crea tu organización",
+				"emptySubtitle": "Nada te ha invitado todavía. Crea una organización para que tu iniciativa comience.",
+				"join": "Unirse",
+				"joinFailed": "No se te pudo agregar a esa organización.",
+				"createInstead": "En su lugar, cree una organización",
+				"or": "O"
 			},
 			"create": {
-				"title": "Create your organization",
-				"subtitle": "You become its owner. ReimburseX is free for 30 days, with no payment details.",
-				"nameLabel": "Organization name",
-				"namePlaceholder": "e.g. Robotics Society",
-				"nameRequired": "Please enter a name",
-				"submit": "Create organization",
-				"createFailed": "The organization could not be created",
-				"needsVerification": "Confirm your email address ({email}) first to create an organization.",
-				"back": "Back to invitations"
+				"title": "Crea tu organización",
+				"subtitle": "Te conviertes en su dueño. ReimburseX es gratuito durante 30 días, sin detalles de pago.",
+				"nameLabel": "Nombre de la organización",
+				"namePlaceholder": "p.ej. Sociedad de Robótica",
+				"nameRequired": "Por favor ingresa un nombre",
+				"submit": "Crear organización",
+				"createFailed": "La organización no se pudo crear.",
+				"needsVerification": "Primero confirme su dirección de correo electrónico ({email}) para crear una organización.",
+				"back": "Volver a invitaciones"
 			},
 			"progress": {
-				"stepOf": "Step {current} of {total}"
+				"stepOf": "Paso {current} de {total}"
 			},
 			"invite": {
-				"title": "Invite your colleagues",
-				"subtitle": "They get an email with a link to {organizationName}. You can also do this later in settings.",
-				"emailPlaceholder": "colleague@university.edu",
-				"emailLabel": "Email address {number}",
-				"addAnother": "Add another address",
-				"submit": "Send invitations",
-				"skip": "Skip for now",
-				"invalidEmail": "Please enter a valid email address",
-				"inviteFailed": "The invitations could not be sent",
+				"title": "Invita a tus colegas",
+				"subtitle": "Reciben un correo electrónico con un enlace a {organizationName}. También puedes hacer esto más tarde en la configuración.",
+				"emailPlaceholder": "colega@universidad.edu",
+				"emailLabel": "Dirección de correo electrónico {number}",
+				"addAnother": "Agregar otra dirección",
+				"submit": "enviar invitaciones",
+				"skip": "Saltar por ahora",
+				"invalidEmail": "Por favor, introduce una dirección de correo electrónico válida",
+				"inviteFailed": "No se pudieron enviar las invitaciones.",
 				"inviteSent": "{count, plural, one {One invitation sent} other {# invitations sent}}"
 			},
 			"trial": {
-				"title": "Try ReimburseX free for 30 days",
-				"subtitle": "Your organization is fully usable for 30 days, with no payment details. After that you choose a tier; without one, everything already recorded stays readable and exportable.",
+				"title": "Pruebe ReimburseX gratis durante 30 días",
+				"subtitle": "Su organización es totalmente utilizable durante 30 días, sin detalles de pago. Después de eso, eliges un nivel; sin uno, todo lo ya grabado sigue siendo legible y exportable.",
 				"features": {
-					"reports": "Collect expenses into reports and submit them together",
-					"receipts": "Attach receipts directly to every expense",
-					"review": "Review reports, send them back, and approve them",
-					"allowances": "Travel and meal allowances at your organization's own rates",
-					"costUnits": "Assign expenses to cost units and report on them",
-					"export": "Export reports as PDF, including the banking details for the payout"
+					"reports": "Reúna los gastos en informes y envíelos juntos",
+					"receipts": "Adjunte recibos directamente a cada gasto",
+					"review": "Revisar informes, enviarlos de vuelta y aprobarlos.",
+					"allowances": "Dietas de viaje y comidas a tarifas propias de su organización.",
+					"costUnits": "Asignar gastos a unidades de costos e informar sobre ellos.",
+					"export": "Exporte informes como PDF, incluidos los datos bancarios para el pago."
 				},
-				"footnote": "Every tier includes the same functionality and differs only in the number of members it includes.",
-				"continue": "Continue",
+				"footnote": "Cada nivel incluye la misma funcionalidad y solo difiere en la cantidad de miembros que incluye.",
+				"continue": "Continuar",
 				"subscribe": {
-					"title": "Choose a tier",
-					"subtitle": "You have already used your free trial, so this organization starts read-only. Choose a tier to work in it — until then, everything recorded stays readable.",
-					"continue": "Choose a tier"
+					"title": "Elige un nivel",
+					"subtitle": "Ya has utilizado tu prueba gratuita, por lo que esta organización comienza a ser de solo lectura. Elija un nivel para trabajar en él; hasta entonces, todo lo registrado seguirá siendo legible.",
+					"continue": "Elige un nivel"
 				},
 				"ready": {
-					"title": "Your organization is ready",
-					"subtitle": "Here is what you can do with ReimburseX."
+					"title": "Tu organización está lista",
+					"subtitle": "Esto es lo que puede hacer con ReimburseX."
 				}
 			}
 		}
 	},
 	"validation": {
 		"report": {
-			"titleRequired": "Please enter a title.",
-			"costUnitRequired": "Please select a cost center.",
-			"bankingDetailsRequired": "Please select a bank account.",
-			"editTitleRequired": "Title cannot be empty."
+			"titleRequired": "Por favor introduce un título.",
+			"costUnitRequired": "Seleccione un centro de costos.",
+			"bankingDetailsRequired": "Por favor seleccione una cuenta bancaria.",
+			"editTitleRequired": "El título no puede estar vacío."
 		},
 		"banking": {
-			"invalidIban": "Invalid Account / IFSC or UPI ID"
+			"invalidIban": "Cuenta no válida/ID IFSC o UPI"
 		},
 		"expense": {
-			"startDateRequired": "Start date is required",
-			"invalidStartDate": "Invalid start date",
-			"endDateRequired": "End date is required",
-			"invalidEndDate": "Invalid end date"
+			"startDateRequired": "Se requiere fecha de inicio",
+			"invalidStartDate": "Fecha de inicio no válida",
+			"endDateRequired": "Se requiere fecha de finalización",
+			"invalidEndDate": "Fecha de finalización no válida"
 		},
 		"organization": {
-			"nameRequired": "Name is required",
-			"slugRequired": "Slug is required",
-			"slugFormat": "Only lowercase letters, numbers, and \"-\" allowed",
-			"logoInvalid": "Please enter a valid logo URL",
-			"tenantIdInvalid": "Microsoft Tenant ID must be a valid UUID"
+			"nameRequired": "El nombre es obligatorio",
+			"slugRequired": "Se requiere babosa",
+			"slugFormat": "Sólo se permiten letras minúsculas, números y \"-\"",
+			"logoInvalid": "Por favor ingrese una URL de logotipo válida",
+			"tenantIdInvalid": "El ID de inquilino de Microsoft debe ser un UUID válido"
 		}
 	},
 	"emails": {
 		"shared": {
-			"supportPrompt": "If you have any questions, please contact <email>contact@maheshs.site</email>.",
-			"regards": "Best regards,",
-			"team": "Your ReimburseX team",
-			"linkText": "here"
+			"supportPrompt": "Si tiene alguna pregunta, comuníquese con <email>contact@maheshs.site</email>.",
+			"regards": "Atentamente,",
+			"team": "Su equipo de ReimburseX",
+			"linkText": "aquí"
 		},
 		"reportReceived": {
-			"subject": "New expense report submitted",
-			"preview": "\"{title}\" from {from}",
-			"greeting": "Hello,",
-			"body": "User <strong>{from}</strong> has submitted a new expense report via ReimburseX. You can review the report <link>here</link>.",
-			"footer": "You received this email because you are registered as a reviewer in ReimburseX. If you are not a reviewer, please ignore this email."
+			"subject": "Nuevo informe de gastos enviado",
+			"preview": "\"{title}\" de {from}",
+			"greeting": "Hola,",
+			"body": "El usuario <strong>{from}</strong> ha enviado un nuevo informe de gastos a través de ReimburseX. Puede revisar el informe <link>aquí</link>.",
+			"footer": "Recibiste este correo electrónico porque estás registrado como revisor en ReimburseX. Si no es revisor, ignore este correo electrónico."
 		},
 		"reportSubmitted": {
-			"subject": "Expense report submitted",
-			"preview": "Your expense report has been submitted successfully",
-			"greeting": "Hello {name},",
-			"body": "We confirm that your expense report \"{title}\" was successfully submitted. Please wait for approval by a reviewer.",
-			"footer": "You received this email because you submitted an expense report. If you did not submit a report, please ignore this email."
+			"subject": "Informe de gastos presentado",
+			"preview": "Su informe de gastos se ha enviado correctamente",
+			"greeting": "Hola {name},",
+			"body": "Confirmamos que su informe de gastos \"{title}\" se envió correctamente. Espere la aprobación de un revisor.",
+			"footer": "Recibiste este correo electrónico porque enviaste un informe de gastos. Si no envió un informe, ignore este correo electrónico."
 		},
 		"statusChanged": {
-			"subject": "Status of your expense report changed",
-			"preview": "The status of your expense report was changed to \"{status}\".",
-			"greeting": "Hello {name},",
-			"body": "The status of your expense report <strong>\"{title}\"</strong> was changed to <strong>{status}</strong>. You can view it <link>here</link>.",
-			"footer": "You received this email because you submitted an expense report. If you did not submit a report, please ignore this email."
+			"subject": "El estado de su informe de gastos cambió",
+			"preview": "El estado de su informe de gastos se cambió a \"{status}\".",
+			"greeting": "Hola {name},",
+			"body": "El estado de su informe de gastos <strong>\"{title}\"</strong> se cambió a <strong>{status}</strong>. Puedes verlo <link>aquí</link>.",
+			"footer": "Recibiste este correo electrónico porque enviaste un informe de gastos. Si no envió un informe, ignore este correo electrónico."
 		},
 		"orgInvitation": {
-			"subject": "Invitation to {organization}",
-			"preview": "{inviter} invited you to {organization}",
-			"heading": "Invitation to {organization}",
-			"greeting": "Hello,",
-			"body": "<strong>{inviter}</strong> invited you to <strong>{organization}</strong> on ReimburseX.",
-			"cta": "Accept invitation",
-			"expiry": "This link expires in 48 hours.",
-			"footer": "You received this email because you were invited to an organization in ReimburseX. If you did not expect this, please ignore this email."
+			"subject": "Invitación a {organization}",
+			"preview": "{inviter} te invitó a {organization}",
+			"heading": "Invitación a {organization}",
+			"greeting": "Hola,",
+			"body": "<strong>{inviter}</strong> te invitó a <strong>{organization}</strong> en ReimburseX.",
+			"cta": "Aceptar invitación",
+			"expiry": "Este enlace caduca en 48 horas.",
+			"footer": "Recibiste este correo electrónico porque fuiste invitado a una organización en ReimburseX. Si no esperaba esto, ignore este correo electrónico."
 		},
 		"emailVerification": {
-			"subject": "Confirm your email address",
-			"preview": "Confirm your email address for ReimburseX",
-			"heading": "Confirm your email address",
-			"greeting": "Hello,",
-			"body": "Please confirm that this email address belongs to you. Until you do, you cannot accept an invitation or create an organization.",
-			"cta": "Confirm email address",
-			"expiry": "This link expires in 24 hours.",
-			"footer": "You are receiving this email because this address was used at ReimburseX. If that was not you, you can ignore this email."
+			"subject": "Confirma tu dirección de correo electrónico",
+			"preview": "Confirme su dirección de correo electrónico para ReimburseX",
+			"heading": "Confirma tu dirección de correo electrónico",
+			"greeting": "Hola,",
+			"body": "Confirme que esta dirección de correo electrónico le pertenece. Hasta que lo haga, no podrá aceptar una invitación ni crear una organización.",
+			"cta": "Confirmar el correo",
+			"expiry": "Este enlace caduca en 24 horas.",
+			"footer": "Está recibiendo este correo electrónico porque esta dirección se utilizó en ReimburseX. Si no eres tú, puedes ignorar este correo electrónico."
 		},
 		"magicLink": {
-			"subject": "Your sign-in link for ReimburseX",
-			"preview": "Your sign-in link for ReimburseX",
-			"heading": "Sign in to ReimburseX",
-			"greeting": "Hello,",
-			"body": "Use the button below to sign in. Opening it also confirms that this email address belongs to you.",
-			"cta": "Sign in",
-			"expiry": "This link expires in 15 minutes and can only be used once.",
-			"footer": "You are receiving this email because a sign-in was requested for this address at ReimburseX. If that was not you, you can ignore this email."
+			"subject": "Su enlace de inicio de sesión para ReimburseX",
+			"preview": "Su enlace de inicio de sesión para ReimburseX",
+			"heading": "Iniciar sesión en ReimburseX",
+			"greeting": "Hola,",
+			"body": "Utilice el botón a continuación para iniciar sesión. Al abrirlo también se confirma que esta dirección de correo electrónico le pertenece.",
+			"cta": "Iniciar sesión",
+			"expiry": "Este enlace caduca en 15 minutos y solo se puede utilizar una vez.",
+			"footer": "Está recibiendo este correo electrónico porque se solicitó un inicio de sesión para esta dirección en ReimburseX. Si no eres tú, puedes ignorar este correo electrónico."
 		},
 		"trialEnding": {
-			"subject": "Your ReimburseX trial ends in three days",
-			"preview": "The trial for {organization} ends in three days",
-			"heading": "The trial for {organization} is ending",
-			"greeting": "Hello,",
-			"body": "The free trial for {organization} ends in three days.",
-			"consequence": "Without payment details the organization becomes read-only afterwards: everything already recorded stays visible and exportable, but no new reports can be created or submitted.",
-			"cta": "Add payment details",
-			"footer": "You are receiving this email because you own this organization at ReimburseX."
+			"subject": "Su prueba de ReimburseX finaliza en tres días",
+			"preview": "El juicio de {organization} finaliza en tres días",
+			"heading": "El juicio para {organization} está terminando",
+			"greeting": "Hola,",
+			"body": "La prueba gratuita de {organization} finaliza en tres días.",
+			"consequence": "Sin detalles de pago, la organización pasa a ser de solo lectura: todo lo que ya está registrado permanece visible y exportable, pero no se pueden crear ni enviar nuevos informes.",
+			"cta": "Agregar detalles de pago",
+			"footer": "Está recibiendo este correo electrónico porque es propietario de esta organización en ReimburseX."
 		}
 	}
 }

@@ -5,6 +5,7 @@ import { ArrowRightIcon, CheckIcon, PlusIcon, XIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
+import { CurrencyAmount } from "@/components/currency-amount";
 import { api } from "@/trpc/react";
 
 export default function PreSpendPage() {
@@ -72,6 +73,7 @@ export default function PreSpendPage() {
 
 			<form
 				className="grid gap-4 rounded-xl border bg-card p-5 sm:grid-cols-2"
+				data-tour="prespend-form"
 				onSubmit={(e) => {
 					e.preventDefault();
 					const amt = Number.parseFloat(estimatedAmount);
@@ -189,7 +191,7 @@ export default function PreSpendPage() {
 				</div>
 			</div>
 
-			<div className="space-y-3">
+			<div className="space-y-3" data-tour="prespend-list">
 				<div className="flex flex-wrap items-center justify-between gap-2">
 					<h2 className="font-semibold text-base">Requests</h2>
 					<div className="flex flex-wrap gap-1.5">
@@ -226,8 +228,11 @@ export default function PreSpendPage() {
 									<Badge variant="outline">{req.status}</Badge>
 								</div>
 								<p className="mt-1 text-muted-foreground text-xs">
-									{req.requester.name} • {req.currency}{" "}
-									{req.estimatedAmount.toLocaleString()}
+									{req.requester.name} •{" "}
+									<CurrencyAmount
+										amount={req.estimatedAmount}
+										baseCurrency={req.currency}
+									/>
 									{req.costCenter
 										? ` • ${req.costCenter.tag} (${req.costCenter.title})`
 										: ""}

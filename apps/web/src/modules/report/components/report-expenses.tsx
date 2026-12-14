@@ -33,6 +33,7 @@ import {
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
 import { toast } from "sonner";
+import { CurrencyAmount } from "@/components/currency-amount";
 import { expenseTypeKeys } from "@/lib/i18n-labels";
 import { cn } from "@/lib/utils";
 import { api } from "@/trpc/react";
@@ -122,8 +123,8 @@ function ReportExpenses({
 										</>
 									)}
 								</td>
-								<td className="whitespace-nowrap px-3 py-2.5 text-right font-semibold text-slate-700 text-sm">
-									{expense.amount.toFixed(2)} <span className="ml-1">₹</span>
+								<td className="whitespace-nowrap px-3 py-2.5 text-right font-semibold text-slate-700 text-sm tabular-nums">
+									<CurrencyAmount amount={expense.amount} />
 								</td>
 								<td className="pl-2">
 									<ExpenseActionMenu
@@ -143,9 +144,8 @@ function ReportExpenses({
 							<td className="px-2 py-2.5 text-right font-semibold text-slate-800 text-sm">
 								{tExpenses("table.sum")}
 							</td>
-							<td className="px-2 py-2.5 text-right font-semibold text-slate-800 text-sm">
-								{financialData.totalAmount.toFixed(2)}
-								<span className="ml-1">₹</span>
+							<td className="px-2 py-2.5 text-right font-semibold text-slate-800 text-sm tabular-nums">
+								<CurrencyAmount amount={financialData.totalAmount} />
 							</td>
 						</tr>
 					</tbody>

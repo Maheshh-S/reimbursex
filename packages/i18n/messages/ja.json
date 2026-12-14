@@ -2,1413 +2,1423 @@
 	"common": {
 		"appName": "ReimburseX",
 		"saveBar": {
-			"message": "You have unsaved changes",
-			"save": "Save",
-			"saving": "Saving…",
-			"discard": "Discard",
-			"saved": "Saved",
-			"savedMessage": "All changes saved"
+			"message": "未保存の変更があります",
+			"save": "保存",
+			"saving": "保存中…",
+			"discard": "破棄",
+			"saved": "保存されました",
+			"savedMessage": "すべての変更が保存されました"
 		}
 	},
 	"enums": {
 		"reportStatus": {
-			"draft": "Draft",
-			"pendingApproval": "Pending Approval",
-			"needsRevision": "Needs Revision",
-			"accepted": "Accepted",
-			"rejected": "Rejected",
-			"paid": "Paid"
+			"draft": "下書き",
+			"pendingApproval": "承認待ち",
+			"needsRevision": "改訂が必要",
+			"accepted": "承認されました",
+			"rejected": "拒否されました",
+			"paid": "有料"
 		},
 		"expenseType": {
-			"receipt": "Receipt",
-			"travel": "Travel",
-			"food": "Meal Allowance"
+			"receipt": "レシート",
+			"travel": "旅行",
+			"food": "食事手当"
 		}
 	},
 	"modules": {
 		"admin": {
 			"navbar": {
-				"breadcrumb": "Admin",
-				"breadcrumbReports": "Reports",
-				"newReport": "New Report"
+				"breadcrumb": "管理者",
+				"breadcrumbReports": "レポート",
+				"newReport": "新しいレポート"
 			},
 			"toolbar": {
-				"all": "All",
-				"pending": "Pending",
-				"processed": "Processed"
+				"all": "全て",
+				"pending": "保留中",
+				"processed": "加工済み"
 			},
 			"columns": {
 				"tag": {
-					"label": "Report ID",
-					"placeholder": "Report ID"
+					"label": "レポートID",
+					"placeholder": "レポートID"
 				},
 				"title": {
-					"label": "Title",
-					"placeholder": "Title"
+					"label": "タイトル",
+					"placeholder": "タイトル"
 				},
 				"costUnit": {
-					"label": "Cost Center",
-					"placeholder": "Cost Center"
+					"label": "コストセンター",
+					"placeholder": "コストセンター"
 				},
 				"status": {
-					"label": "Status",
-					"placeholder": "Status"
+					"label": "状態",
+					"placeholder": "状態"
 				},
 				"owner": {
-					"label": "Creator",
-					"placeholder": "Creator"
+					"label": "クリエイター",
+					"placeholder": "クリエイター"
 				},
 				"createdAt": {
-					"label": "Created on",
-					"placeholder": "Created on"
+					"label": "作成日",
+					"placeholder": "作成日"
 				},
 				"lastUpdatedAt": {
-					"label": "Last updated",
-					"placeholder": "Last updated"
+					"label": "最終更新日",
+					"placeholder": "最終更新日"
 				},
-				"dateTime": "{date} at {time}"
+				"dateTime": "{date}、{time}"
 			},
 			"grid": {
-				"noResults": "No results.",
-				"reportsCount": "{count} reports",
-				"pageIndicator": "Page {current} / {total}"
+				"noResults": "結果はありません。",
+				"reportsCount": "{count} レポート",
+				"pageIndicator": "ページ {current} / {total}"
 			},
 			"sidebar": {
-				"back": "Back",
-				"organizations": "Organizations"
+				"back": "戻る",
+				"organizations": "組織"
 			},
 			"orgsContent": {
-				"title": "Organizations",
-				"description": "Manage organizations and their tenant mapping.",
-				"createCardTitle": "New Organization",
-				"createCardDescription": "Create a new organization to collaborate",
-				"listTitle": "Organizations",
-				"createSuccess": "Organization created successfully.",
-				"createButton": "Create organization",
-				"createDialogTitle": "Create new organization",
-				"nameLabel": "Name",
-				"namePlaceholder": "My Organization",
-				"microsoftTenantIdLabel": "Microsoft Tenant ID",
-				"microsoftTenantIdPlaceholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-				"microsoftTenantIdDescription": "The tenant ID from Microsoft Entra ID. All users from this tenant will automatically be assigned to this organization.",
-				"cancelButton": "Cancel",
-				"createSubmitPending": "Creating…",
-				"createSubmitAction": "Create"
+				"title": "組織",
+				"description": "組織とそのテナント マッピングを管理します。",
+				"createCardTitle": "新組織",
+				"createCardDescription": "共同作業するための新しい組織を作成する",
+				"listTitle": "組織",
+				"createSuccess": "組織が正常に作成されました。",
+				"createButton": "組織の作成",
+				"createDialogTitle": "新しい組織を作成する",
+				"nameLabel": "名前",
+				"namePlaceholder": "私の組織",
+				"microsoftTenantIdLabel": "Microsoft テナント ID",
+				"microsoftTenantIdPlaceholder": "xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+				"microsoftTenantIdDescription": "Microsoft Entra ID のテナント ID。このテナントのすべてのユーザーが自動的にこの組織に割り当てられます。",
+				"cancelButton": "キャンセル",
+				"createSubmitPending": "作成…",
+				"createSubmitAction": "作成する"
 			},
 			"orgDetails": {
-				"backAction": "Back",
-				"headerDescription": "Manage organizations and their tenant mapping.",
+				"backAction": "戻る",
+				"headerDescription": "組織とそのテナント マッピングを管理します。",
 				"metrics": {
-					"members": "Members",
-					"reports": "Reports",
-					"admins": "Admins",
-					"invitations": "Invitations"
+					"members": "メンバー",
+					"reports": "レポート",
+					"admins": "管理者",
+					"invitations": "招待状"
 				},
-				"adminsHeading": "Admins",
-				"emptyAdminsTitle": "No admins",
-				"emptyAdminsDescription": "No administrators found in this organization",
+				"adminsHeading": "管理者",
+				"emptyAdminsTitle": "管理者がいません",
+				"emptyAdminsDescription": "この組織には管理者が見つかりません",
 				"generalForm": {
-					"sectionTitle": "General",
-					"nameLabel": "Name",
-					"nameDescription": "Displayed to users in app and emails",
-					"namePlaceholder": "My Organization",
-					"slugLabel": "Slug",
-					"slugDescription": "For unique and user-friendly identification",
-					"slugPlaceholder": "my-org",
-					"microsoftTenantIdLabel": "Microsoft Tenant ID",
-					"microsoftTenantIdDescription": "Users whose Entra ID tenant matches this UUID can automatically join this organization.",
-					"microsoftTenantIdPlaceholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-					"logoUrlLabel": "Logo URL",
-					"logoUrlDescription": "URL to organization logo",
+					"sectionTitle": "一般的な",
+					"nameLabel": "名前",
+					"nameDescription": "アプリやメールでユーザーに表示される",
+					"namePlaceholder": "私の組織",
+					"slugLabel": "ナメクジ",
+					"slugDescription": "ユニークでユーザーフレンドリーな識別のために",
+					"slugPlaceholder": "私の組織",
+					"microsoftTenantIdLabel": "Microsoft テナント ID",
+					"microsoftTenantIdDescription": "Entra ID テナントがこの UUID と一致するユーザーは、自動的にこの組織に参加できます。",
+					"microsoftTenantIdPlaceholder": "xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+					"logoUrlLabel": "ロゴのURL",
+					"logoUrlDescription": "組織ロゴへの URL",
 					"logoUrlPlaceholder": "https://example.com/logo.png",
-					"saveButton": "Save",
-					"saveSuccess": "Organization settings saved."
+					"saveButton": "保存",
+					"saveSuccess": "組織設定が保存されました。"
 				}
 			}
 		},
 		"dashboard": {
 			"header": {
-				"title": "Dashboard",
-				"newReport": "New Report"
+				"title": "ダッシュボード",
+				"newReport": "新しいレポート"
 			},
 			"stats": {
-				"selectorPlaceholder": "Select a statistic",
-				"submitted": "Spent",
-				"reimbursed": "Reimbursed",
-				"amount": "Amount",
-				"error": "Error",
-				"createdReportsLabel": "Reports submitted",
-				"acceptedReportsLabel": "Reports accepted",
-				"last365Days": "In the last 365 days"
+				"selectorPlaceholder": "統計を選択してください",
+				"submitted": "過ごした",
+				"reimbursed": "払い戻されました",
+				"amount": "額",
+				"error": "エラー",
+				"createdReportsLabel": "提出されたレポート",
+				"acceptedReportsLabel": "報告は受理されました",
+				"last365Days": "過去 365 日間"
 			},
 			"reportList": {
-				"loadErrorTitle": "Error loading attachments",
-				"loadErrorFallback": "An unknown error occurred",
-				"emptyTitle": "No reports found",
-				"emptyDescription": "It looks like you haven't submitted any reports yet.",
+				"loadErrorTitle": "添付ファイルの読み込みエラー",
+				"loadErrorFallback": "不明なエラーが発生しました",
+				"emptyTitle": "レポートが見つかりませんでした",
+				"emptyDescription": "まだレポートを提出していないようです。",
 				"header": {
-					"title": "Your Reports",
-					"viewAll": "All Reports"
+					"title": "あなたのレポート",
+					"viewAll": "すべてのレポート"
 				},
 				"table": {
-					"title": "Report",
-					"date": "Date",
-					"expenses": "Expenses",
-					"status": "Status"
+					"title": "報告",
+					"date": "日付",
+					"expenses": "経費",
+					"status": "状態"
 				}
 			}
 		},
 		"review": {
 			"header": {
-				"payAction": "Pay out",
-				"loadErrorTitle": "Report could not be loaded",
-				"createdAgo": "{distance} ago",
-				"createdAt": "Created on {date}",
-				"noDescription": "The user provided no description for this report.",
-				"editAction": "Edit",
-				"changeStatusLabel": "Change status",
-				"acceptAction": "Accept",
-				"rejectAction": "Reject",
-				"needsRevisionAction": "Needs Revision",
-				"pendingApprovalAction": "Pending Approval",
-				"deleteReportAction": "Delete Report",
-				"exportAction": "Export",
-				"exportPdfAction": "Export PDF",
-				"exportCsvAction": "Export CSV",
-				"statusUpdating": "Updating status",
-				"statusUpdated": "Status updated successfully",
-				"statusUpdateError": "Error updating report",
-				"pdfGeneratingTitle": "Generating PDF",
-				"pdfGeneratingDescription": "This may take a few seconds",
-				"pdfGeneratedTitle": "PDF summary generated",
-				"pdfGeneratedDescription": "File is downloading",
-				"pdfGenerationErrorTitle": "Error generating PDF summary",
-				"unexpectedError": "An unexpected error occurred",
-				"payDialogTitle": "Pay out report",
-				"payDialogDescription": "Pay out the submitted reimbursement amount.",
-				"giroCodeLabel": "UPI QR Code",
-				"giroCodeHint": "Scan this QR code with your UPI app for a pre-filled UPI payment.",
-				"markAcceptedAction": "Mark as accepted",
-				"markPaidAction": "Mark as paid",
-				"markPaidWarning": "Once a report is marked as paid, this action cannot be undone.",
-				"epcCodeErrorTitle": "QR code could not be generated",
-				"epcCodeErrorDescription": "This usually means the provided Account / UPI is invalid or validation failed."
+				"payAction": "支払い",
+				"loadErrorTitle": "レポートをロードできませんでした",
+				"createdAgo": "{distance}前",
+				"createdAt": "{date} に作成されました",
+				"noDescription": "ユーザーはこのレポートについて説明を提供しませんでした。",
+				"editAction": "編集",
+				"changeStatusLabel": "ステータス変更",
+				"acceptAction": "受け入れる",
+				"rejectAction": "拒否する",
+				"needsRevisionAction": "改訂が必要",
+				"pendingApprovalAction": "承認待ち",
+				"deleteReportAction": "レポートの削除",
+				"exportAction": "輸出",
+				"exportPdfAction": "PDFをエクスポート",
+				"exportCsvAction": "CSVのエクスポート",
+				"statusUpdating": "ステータスを更新中",
+				"statusUpdated": "ステータスが正常に更新されました",
+				"statusUpdateError": "レポートの更新中にエラーが発生しました",
+				"pdfGeneratingTitle": "PDFの生成",
+				"pdfGeneratingDescription": "これには数秒かかる場合があります",
+				"pdfGeneratedTitle": "PDF 概要が生成されました",
+				"pdfGeneratedDescription": "ファイルをダウンロード中です",
+				"pdfGenerationErrorTitle": "PDF 概要の生成中にエラーが発生しました",
+				"unexpectedError": "予期しないエラーが発生しました",
+				"payDialogTitle": "支払いレポート",
+				"payDialogDescription": "提出された返金額を支払います。",
+				"giroCodeLabel": "UPI QRコード",
+				"giroCodeHint": "UPI アプリでこの QR コードをスキャンして、事前入力された UPI 支払いを行ってください。",
+				"markAcceptedAction": "承認済みとしてマークする",
+				"markPaidAction": "支払い済みとしてマークする",
+				"markPaidWarning": "レポートが支払い済みとしてマークされると、この操作を元に戻すことはできません。",
+				"epcCodeErrorTitle": "QRコードを生成できませんでした",
+				"epcCodeErrorDescription": "これは通常、指定されたアカウント/UPI が無効であるか、検証に失敗したことを意味します。"
 			},
 			"navbar": {
-				"breadcrumb": "Admin",
-				"breadcrumbReports": "Reports",
-				"copyIdAction": "Copy ID",
-				"copyTitleAction": "Copy Title",
-				"copyAmountAction": "Copy Total",
-				"copyIbanAction": "Copy Account / UPI",
-				"copyAccountNameAction": "Copy account name",
-				"copiedToClipboard": "{title} — copied to the clipboard",
-				"copyFailed": "Could not copy to the clipboard."
+				"breadcrumb": "管理者",
+				"breadcrumbReports": "レポート",
+				"copyIdAction": "IDをコピーする",
+				"copyTitleAction": "タイトルをコピー",
+				"copyAmountAction": "合計をコピー",
+				"copyIbanAction": "アカウント/UPIをコピー",
+				"copyAccountNameAction": "アカウント名をコピーする",
+				"copiedToClipboard": "{title} — クリップボードにコピーされました",
+				"copyFailed": "クリップボードにコピーできませんでした。"
 			},
 			"sidebar": {
-				"propertiesLabel": "Properties",
-				"statusLabel": "Status",
-				"ownerLabel": "Applicant",
-				"costUnitLabel": "Cost Center",
-				"createdLabel": "Created",
-				"lastUpdatedLabel": "Last updated",
-				"transferLabel": "Bank Transfer",
-				"ibanLabel": "Account / UPI",
-				"accountNameLabel": "Account Name",
-				"amountLabel": "Amount"
+				"propertiesLabel": "プロパティ",
+				"statusLabel": "状態",
+				"ownerLabel": "申請者",
+				"costUnitLabel": "コストセンター",
+				"createdLabel": "作成されました",
+				"lastUpdatedLabel": "最終更新日",
+				"transferLabel": "銀行振込",
+				"ibanLabel": "アカウント/UPI",
+				"accountNameLabel": "アカウント名",
+				"amountLabel": "額"
 			},
 			"expenses": {
-				"title": "Cost Breakdown",
-				"exportAction": "Export",
-				"loadErrorTitle": "Error loading expenses",
-				"unknownError": "An unknown error occurred",
-				"emptyTitle": "No expenses found.",
-				"emptyDescription": "No expenses have been entered for this report yet",
+				"title": "コストの内訳",
+				"exportAction": "輸出",
+				"loadErrorTitle": "経費の読み込みエラー",
+				"unknownError": "不明なエラーが発生しました",
+				"emptyTitle": "経費は見つかりませんでした。",
+				"emptyDescription": "このレポートにはまだ経費が入力されていません",
 				"table": {
-					"title": "Title",
-					"date": "Date",
-					"amount": "Amount",
-					"actions": "Actions",
-					"total": "Total"
+					"title": "タイトル",
+					"date": "日付",
+					"amount": "額",
+					"actions": "アクション",
+					"total": "合計"
 				},
 				"csv": {
-					"title": "Title",
-					"startDate": "Start Date",
-					"endDate": "End Date",
-					"amount": "Amount",
-					"description": "Description",
-					"meta": "Metadata",
+					"title": "タイトル",
+					"startDate": "開始日",
+					"endDate": "終了日",
+					"amount": "額",
+					"description": "説明",
+					"meta": "メタデータ",
 					"travelDetails": "{from} → {to} ({distance} km)",
 					"foodDetails": "{days, plural, one {# day} other {# days}}"
 				}
 			},
 			"attachments": {
-				"title": "Attachments",
-				"downloadAllAction": "Download all",
-				"loadErrorTitle": "Error loading attachments",
-				"unknownError": "An unknown error occurred",
-				"emptyTitle": "No uploads found",
-				"emptyDescription": "The user has not uploaded any documents.",
-				"downloadAllLoading": "Preparing downloads…",
-				"downloadAllSuccess": "Downloads started",
-				"downloadAllError": "Downloads failed",
-				"downloadAction": "Download",
-				"downloadLoading": "Preparing download…",
-				"downloadSuccess": "Download started",
-				"downloadError": "Download failed"
+				"title": "添付ファイル",
+				"downloadAllAction": "すべてダウンロード",
+				"loadErrorTitle": "添付ファイルの読み込みエラー",
+				"unknownError": "不明なエラーが発生しました",
+				"emptyTitle": "アップロードが見つかりませんでした",
+				"emptyDescription": "ユーザーはドキュメントをアップロードしていません。",
+				"downloadAllLoading": "ダウンロードを準備しています…",
+				"downloadAllSuccess": "ダウンロード開始",
+				"downloadAllError": "ダウンロードに失敗しました",
+				"downloadAction": "ダウンロード",
+				"downloadLoading": "ダウンロードを準備しています…",
+				"downloadSuccess": "ダウンロードが開始されました",
+				"downloadError": "ダウンロードに失敗しました"
 			},
 			"details": {
-				"loadErrorTitle": "Details could not be loaded",
-				"unknownError": "An unknown error occurred",
-				"totalCostLabel": "Total Costs",
-				"ibanLabel": "Account / UPI",
-				"accountNameLabel": "Account Name",
-				"copiedToClipboard": "{title} copied to clipboard"
+				"loadErrorTitle": "詳細を読み込めませんでした",
+				"unknownError": "不明なエラーが発生しました",
+				"totalCostLabel": "総コスト",
+				"ibanLabel": "アカウント/UPI",
+				"accountNameLabel": "アカウント名",
+				"copiedToClipboard": "{title} をクリップボードにコピーしました"
 			},
 			"paidNotice": {
-				"title": "Report has been paid",
-				"description": "This report was paid on {date} and can no longer be edited. You can still view and export it."
+				"title": "レポートは支払われました",
+				"description": "このレポートは {date} に支払われたため、現在は編集できません。引き続き表示およびエクスポートできます。"
 			},
 			"reasoning": {
-				"title": "Reason",
-				"loadErrorTitle": "Error loading report",
-				"unknownError": "An unknown error occurred",
-				"emptyTitle": "No reason provided",
-				"emptyDescription": "The user provided no explanation for this report.",
-				"byLabel": "From"
+				"title": "理由",
+				"loadErrorTitle": "レポートの読み込みエラー",
+				"unknownError": "不明なエラーが発生しました",
+				"emptyTitle": "理由は示されていない",
+				"emptyDescription": "ユーザーはこの報告書について何も説明しなかった。",
+				"byLabel": "から"
 			}
 		},
 		"reports": {
 			"columns": {
 				"actions": {
-					"label": "Actions",
-					"placeholder": "Action"
+					"label": "アクション",
+					"placeholder": "アクション"
 				},
 				"status": {
-					"label": "Status",
-					"placeholder": "Status"
+					"label": "状態",
+					"placeholder": "状態"
 				},
 				"reportId": {
-					"label": "Report ID",
-					"placeholder": "Report ID"
+					"label": "レポートID",
+					"placeholder": "レポートID"
 				},
 				"title": {
-					"label": "Title",
-					"placeholder": "Title"
+					"label": "タイトル",
+					"placeholder": "タイトル"
 				},
 				"owner": {
-					"label": "Creator",
-					"placeholder": "Creator"
+					"label": "クリエイター",
+					"placeholder": "クリエイター"
 				},
 				"lastUpdatedAt": {
-					"label": "Last updated",
-					"placeholder": "Last updated"
+					"label": "最終更新日",
+					"placeholder": "最終更新日"
 				},
 				"costUnit": {
-					"label": "Cost Center",
-					"placeholder": "Cost Center"
+					"label": "コストセンター",
+					"placeholder": "コストセンター"
 				},
 				"createdAt": {
-					"label": "Created on",
-					"placeholder": "Created on",
-					"tooltip": "Created on {date} at {time}"
+					"label": "作成日",
+					"placeholder": "作成日",
+					"tooltip": "{date}、{time} に作成されました"
 				}
 			},
 			"empty": {
-				"title": "No reports created yet",
-				"description": "You haven't created any reports yet. Create one to get started.",
-				"createButton": "New Report"
+				"title": "まだレポートが作成されていません",
+				"description": "まだレポートを作成していません。まずは作成してください。",
+				"createButton": "新しいレポート"
 			},
 			"noResults": {
-				"title": "No reports found",
-				"description": "No reports found matching your current filters. Try adjusting your filters.",
-				"clearFilters": "Reset filters"
+				"title": "レポートが見つかりませんでした",
+				"description": "現在のフィルターに一致するレポートが見つかりませんでした。フィルターを調整してみてください。",
+				"clearFilters": "フィルターをリセットする"
 			},
 			"quickActions": {
-				"all": "All",
-				"draft": "Draft",
-				"completed": "Completed"
+				"all": "全て",
+				"draft": "下書き",
+				"completed": "完了しました"
 			},
 			"pagination": {
-				"indicator": "Page {page} of {pageCount}"
+				"indicator": "ページ {page}/{pageCount}"
 			}
 		},
 		"report": {
 			"common": {
 				"fields": {
-					"description": "Description",
-					"descriptionPlaceholder": "Catering team event",
-					"descriptionHelper": "Expense description or comment",
-					"startDate": "Start Date",
-					"endDate": "End Date",
-					"datePlaceholder": "01/01/2026",
-					"amount": "Amount",
-					"attachments": "Attachments"
+					"description": "説明",
+					"descriptionPlaceholder": "ケータリングチームのイベント",
+					"descriptionHelper": "経費の説明またはコメント",
+					"startDate": "開始日",
+					"endDate": "終了日",
+					"datePlaceholder": "2026 年 1 月 1 日",
+					"amount": "額",
+					"attachments": "添付ファイル"
 				},
 				"actions": {
-					"cancel": "Cancel",
-					"delete": "Delete",
-					"save": "Save",
-					"create": "Create"
+					"cancel": "キャンセル",
+					"delete": "消去",
+					"save": "保存",
+					"create": "作成する"
 				},
 				"toasts": {
-					"unexpectedError": "An unexpected error occurred",
-					"uploadFailedTitle": "Upload failed",
-					"uploadCleanupFailedDescription": "Partially uploaded files could not be cleaned up",
-					"uploadPartialFailureDescription": "Not all files could be uploaded",
-					"downloadPreparing": "Preparing download…",
-					"downloadStarted": "Download started"
+					"unexpectedError": "予期しないエラーが発生しました",
+					"uploadFailedTitle": "アップロードに失敗しました",
+					"uploadCleanupFailedDescription": "部分的にアップロードされたファイルをクリーンアップできませんでした",
+					"uploadPartialFailureDescription": "すべてのファイルをアップロードできませんでした",
+					"downloadPreparing": "ダウンロードを準備しています…",
+					"downloadStarted": "ダウンロードが開始されました"
 				}
 			},
 			"createExpense": {
 				"menu": {
-					"receipts": "Receipts & Invoices",
-					"travelAllowance": "Travel Allowance",
-					"mealAllowance": "Meal Allowance"
+					"receipts": "領収書と請求書",
+					"travelAllowance": "出張手当",
+					"mealAllowance": "食事手当"
 				},
 				"receiptSheet": {
-					"title": "Add receipts and invoices",
-					"submit": "Add",
+					"title": "領収書と請求書の追加",
+					"submit": "追加",
 					"toasts": {
-						"createSuccess": "Expense created successfully",
-						"createErrorTitle": "Error creating expense"
+						"createSuccess": "経費が正常に作成されました",
+						"createErrorTitle": "経費作成エラー"
 					},
-					"descriptionHelper": "Optional. Add a brief description to this expense."
+					"descriptionHelper": "オプション。この経費に簡単な説明を追加します。"
 				}
 			},
 			"createReport": {
-				"sheetTitle": "New Report",
-				"submit": "Create report",
-				"cancel": "Cancel",
+				"sheetTitle": "新しいレポート",
+				"submit": "レポートの作成",
+				"cancel": "キャンセル",
 				"errors": {
-					"costUnitsTitle": "Error loading cost centers.",
-					"costUnitsDescription": "Cost centers could not be loaded. Code: {code}",
-					"bankingDetailsTitle": "Error loading bank accounts.",
-					"bankingDetailsDescription": "Bank accounts could not be loaded. Code: {code}"
+					"costUnitsTitle": "コストセンターのロード中にエラーが発生しました。",
+					"costUnitsDescription": "コストセンターをロードできませんでした。コード: {code}",
+					"bankingDetailsTitle": "銀行口座の読み込みエラー。",
+					"bankingDetailsDescription": "銀行口座をロードできませんでした。コード: {code}"
 				},
 				"noBankingDetails": {
-					"title": "No bank account available",
-					"textPrefix": "To create a report, you must first add a",
-					"linkText": "bank account"
+					"title": "利用可能な銀行口座がありません",
+					"textPrefix": "レポートを作成するには、まず、",
+					"linkText": "銀行口座"
 				},
 				"fields": {
-					"title": "Title",
-					"titlePlaceholder": "Catering team event",
-					"description": "Description",
-					"descriptionPlaceholder": "Beschreibung des Reports",
-					"descriptionHelper": "Optional. Added as the first note on your report.",
-					"bankingDetails": "Bank Account",
-					"bankingDetailsPlaceholder": "Select bank account",
-					"bankingDetailsHelperPrefix": "To receive reimbursements, you must provide a bank account. You can set this up in",
-					"bankingDetailsHelperLink": "Settings",
-					"bankingDetailsHelperSuffix": "manage.",
-					"costUnit": "Cost Center",
-					"costUnitPlaceholder": "Select cost center",
-					"costUnitExamplesTitle": "The selected cost center applies to the following items:"
+					"title": "タイトル",
+					"titlePlaceholder": "ケータリングチームのイベント",
+					"description": "説明",
+					"descriptionPlaceholder": "レポートの説明",
+					"descriptionHelper": "オプション。レポートの最初のメモとして追加されました。",
+					"bankingDetails": "銀行口座",
+					"bankingDetailsPlaceholder": "銀行口座を選択してください",
+					"bankingDetailsHelperPrefix": "払い戻しを受け取るには、銀行口座を提供する必要があります。これを設定できます",
+					"bankingDetailsHelperLink": "設定",
+					"bankingDetailsHelperSuffix": "管理。",
+					"costUnit": "コストセンター",
+					"costUnitPlaceholder": "コストセンターの選択",
+					"costUnitExamplesTitle": "選択したコスト センターは次の項目に適用されます。"
 				},
 				"toasts": {
-					"createSuccess": "Report created successfully",
-					"createErrorTitle": "Error creating report"
+					"createSuccess": "レポートが正常に作成されました",
+					"createErrorTitle": "レポート作成エラー"
 				}
 			},
 			"foodExpenseForm": {
-				"days": "Duration",
-				"daysUnit": "Days",
-				"breakfastDeduction": "Breakfast Deduction",
-				"breakfastDeductionHelper": "Automatically calculated: - ₹{amount} per day",
-				"lunchDeduction": "Lunch Deduction",
-				"lunchDeductionHelper": "Automatically calculated: - ₹{amount} per day",
-				"dinnerDeduction": "Dinner Deduction",
-				"dinnerDeductionHelper": "Automatically calculated: - ₹{amount} per day",
-				"amountHelper": "Automatically calculated: ₹{amount} per day - deductions",
-				"submit": "Create",
+				"days": "間隔",
+				"daysUnit": "日数",
+				"breakfastDeduction": "朝食控除",
+				"breakfastDeductionHelper": "自動計算: - 1 日あたり ₹{amount}",
+				"lunchDeduction": "昼食控除",
+				"lunchDeductionHelper": "自動計算: - 1 日あたり ₹{amount}",
+				"dinnerDeduction": "夕食控除",
+				"dinnerDeductionHelper": "自動計算: - 1 日あたり ₹{amount}",
+				"amountHelper": "自動計算: 1 日あたり ₹{amount} - 控除",
+				"submit": "作成する",
 				"toasts": {
-					"createSuccess": "Expense created successfully",
-					"createErrorTitle": "Error creating expense"
+					"createSuccess": "経費が正常に作成されました",
+					"createErrorTitle": "経費作成エラー"
 				}
 			},
 			"receiptExpenseForm": {
-				"submit": "Create",
+				"submit": "作成する",
 				"toasts": {
-					"createSuccess": "Receipt expense created successfully",
-					"createErrorTitle": "Error creating receipt expense"
+					"createSuccess": "領収書経費が正常に作成されました",
+					"createErrorTitle": "領収書経費作成エラー"
 				}
 			},
 			"travelExpenseForm": {
-				"from": "Starting Point",
-				"fromPlaceholder": "Bengaluru",
-				"to": "Endpoint",
-				"toPlaceholder": "Bengaluru",
-				"distance": "Distance",
+				"from": "出発点",
+				"fromPlaceholder": "バンガロール",
+				"to": "終点",
+				"toPlaceholder": "バンガロール",
+				"distance": "距離",
 				"distanceUnit": "km",
-				"distanceHelper": "Distance traveled in km",
-				"amountHelper": "Automatically calculated: ₹{rate} per kilometer",
-				"submit": "Create",
+				"distanceHelper": "走行距離 (km)",
+				"amountHelper": "自動計算: 1 キロメートルあたり ₹{rate}",
+				"submit": "作成する",
 				"toasts": {
-					"createSuccess": "Expense created successfully",
-					"createErrorTitle": "Error creating expense"
+					"createSuccess": "経費が正常に作成されました",
+					"createErrorTitle": "経費作成エラー"
 				}
 			},
 			"activity": {
-				"header": "Activity",
-				"commentPlaceholder": "Write a comment",
-				"commentErrorTitle": "Error sending message",
-				"commentErrorDescription": "An unknown error occurred",
-				"loadError": "Error: {message}",
+				"header": "活動",
+				"commentPlaceholder": "コメントを書く",
+				"commentErrorTitle": "メッセージ送信エラー",
+				"commentErrorDescription": "不明なエラーが発生しました",
+				"loadError": "エラー: {message}",
 				"fieldLabels": {
-					"title": "\"Title\"",
-					"description": "\"Description\""
+					"title": "\"タイトル\"",
+					"description": "\"説明\""
 				},
 				"events": {
-					"created": "created this report",
-					"updated": "edited <bold>{labels}</bold>",
-					"deleted": "deleted this report",
-					"submittedPrefix": "has the report",
-					"resubmittedWord": "again",
-					"submittedSuffix": "submitted",
-					"revisionRequestedPrefix": "Revision requested by",
-					"acceptedPrefix": "Report was marked as accepted by",
+					"created": "このレポートを作成しました",
+					"updated": "<bold>{labels}</bold> を編集しました",
+					"deleted": "このレポートを削除しました",
+					"submittedPrefix": "報告書があります",
+					"resubmittedWord": "また",
+					"submittedSuffix": "提出された",
+					"revisionRequestedPrefix": "修正要求者",
+					"acceptedPrefix": "レポートは受理済みとしてマークされました",
 					"acceptedSuffix": "",
-					"paidPrefix": "Report was marked as paid by",
+					"paidPrefix": "レポートは支払済みとしてマークされました",
 					"paidSuffix": "",
-					"rejectedPrefix": "Report was rejected by",
+					"rejectedPrefix": "レポートが拒否されました",
 					"rejectedSuffix": "",
-					"commented": "commented",
-					"expenseAddedPrefix": "added an expense of type",
-					"expenseAddedSuffix": "added",
-					"expenseUpdated": "updated an expense",
-					"expenseDeleted": "removed an expense",
-					"attachmentAdded": "added a file:",
-					"attachmentDeleted": "removed a file:"
+					"commented": "コメントした",
+					"expenseAddedPrefix": "タイプの経費を追加しました",
+					"expenseAddedSuffix": "追加した",
+					"expenseUpdated": "経費を更新しました",
+					"expenseDeleted": "経費を削除しました",
+					"attachmentAdded": "ファイルを追加しました:",
+					"attachmentDeleted": "ファイルを削除しました:"
 				}
 			},
 			"attachments": {
-				"header": "Attachments",
-				"loadError": "Error",
-				"emptyTitle": "No attachments found",
-				"emptyDescription": "Create a new expense and upload an attachment to see it here.",
-				"downloadAriaLabel": "Download attachment",
+				"header": "添付ファイル",
+				"loadError": "エラー",
+				"emptyTitle": "添付ファイルが見つかりませんでした",
+				"emptyDescription": "新しい経費を作成し、添付ファイルをアップロードすると、ここに表示されます。",
+				"downloadAriaLabel": "添付ファイルをダウンロードする",
 				"toasts": {
-					"deleteSuccess": "Attachment deleted successfully.",
-					"deleteErrorTitle": "Error deleting attachment",
-					"deleteErrorDescription": "An unexpected error occurred.",
-					"downloadErrorTitle": "Error downloading attachment",
-					"downloadErrorDescription": "An unknown error occurred"
+					"deleteSuccess": "添付ファイルは正常に削除されました。",
+					"deleteErrorTitle": "添付ファイルの削除中にエラーが発生しました",
+					"deleteErrorDescription": "予期しないエラーが発生しました。",
+					"downloadErrorTitle": "添付ファイルのダウンロード中にエラーが発生しました",
+					"downloadErrorDescription": "不明なエラーが発生しました"
 				}
 			},
 			"details": {
-				"title": "Details",
-				"loadError": "Report details could not be loaded",
-				"sum": "Total",
+				"title": "詳細",
+				"loadError": "レポートの詳細をロードできませんでした",
+				"sum": "合計",
 				"amountValue": "₹{amount}",
-				"iban": "Account / UPI",
-				"accountName": "Account Name",
-				"submitter": "Applicant",
-				"costUnit": "Cost Center",
+				"iban": "アカウント/UPI",
+				"accountName": "アカウント名",
+				"submitter": "申請者",
+				"costUnit": "コストセンター",
 				"costUnitValue": "{tag} · {title}",
-				"created": "Created",
-				"lastUpdated": "Last updated"
+				"created": "作成されました",
+				"lastUpdated": "最終更新日"
 			},
 			"expenses": {
-				"header": "Expenses",
-				"add": "Add",
+				"header": "経費",
+				"add": "追加",
 				"table": {
-					"type": "Type",
-					"description": "Description",
-					"date": "Date",
-					"amount": "Amount",
-					"sum": "Total"
+					"type": "タイプ",
+					"description": "説明",
+					"date": "日付",
+					"amount": "額",
+					"sum": "合計"
 				},
-				"emptyTitle": "You haven't added any expenses yet.",
-				"emptyDescription": "Add a new expense to get reimbursed.",
+				"emptyTitle": "まだ経費を追加していません。",
+				"emptyDescription": "払い戻しを受けるには、新しい経費を追加します。",
 				"menu": {
-					"edit": "Edit",
-					"delete": "Delete"
+					"edit": "編集",
+					"delete": "消去"
 				},
 				"deleteDialog": {
-					"title": "Are you sure you want to delete this expense?",
-					"description": "This action cannot be undone.",
-					"confirm": "Delete"
+					"title": "この経費を削除してもよろしいですか?",
+					"description": "この操作は元に戻すことができません。",
+					"confirm": "消去"
 				},
 				"toasts": {
-					"deleteErrorTitle": "Error deleting expense"
+					"deleteErrorTitle": "経費の削除エラー"
 				}
 			},
 			"header": {
-				"breadcrumb": "Reports",
-				"submittedBy": "Report submitted by <bold>{ownerName}</bold>",
-				"createdAgo": "Created {timeAgo}",
+				"breadcrumb": "レポート",
+				"submittedBy": "<bold>{ownerName}</bold> によって提出されたレポート",
+				"createdAgo": "{timeAgo} を作成しました",
 				"actions": {
-					"copy": "Copy",
-					"edit": "Edit",
-					"submit": "Submit"
+					"copy": "コピー",
+					"edit": "編集",
+					"submit": "提出する"
 				},
 				"copyAction": {
 					"id": "ID",
-					"iban": "Account / UPI",
-					"accountName": "Account Name",
-					"sum": "Total",
-					"title": "Title",
-					"copyLabel": "Copy {title}",
-					"copiedToast": "{title} copied to clipboard"
+					"iban": "アカウント/UPI",
+					"accountName": "アカウント名",
+					"sum": "合計",
+					"title": "タイトル",
+					"copyLabel": "{title} をコピーします",
+					"copiedToast": "{title} をクリップボードにコピーしました"
 				},
 				"editMenu": {
-					"editTitle": "Edit title",
-					"delete": "Delete"
+					"editTitle": "タイトルの編集",
+					"delete": "消去"
 				},
 				"editTitleDialog": {
-					"title": "Edit title",
-					"description": "Edit the public title of your report.",
-					"fieldLabel": "Description",
-					"fieldPlaceholder": "Shopping for holiday party",
-					"fieldHelper": "The title is visible to you and administrators.",
-					"cancel": "Cancel",
-					"save": "Save"
+					"title": "タイトルの編集",
+					"description": "レポートの公開タイトルを編集します。",
+					"fieldLabel": "説明",
+					"fieldPlaceholder": "ホリデーパーティーのための買い物",
+					"fieldHelper": "タイトルはあなたと管理者に表示されます。",
+					"cancel": "キャンセル",
+					"save": "保存"
 				},
 				"deleteDialog": {
-					"title": "Are you sure you want to delete your report?",
-					"description": "This action cannot be undone.",
-					"cancel": "Cancel",
-					"confirm": "Delete"
+					"title": "レポートを削除してもよろしいですか?",
+					"description": "この操作は元に戻すことができません。",
+					"cancel": "キャンセル",
+					"confirm": "消去"
 				},
 				"submitDialog": {
-					"title": "Are you sure you want to submit your report?",
-					"description": "You cannot edit this report once submitted.",
-					"cancel": "Cancel",
-					"confirm": "Submit"
+					"title": "レポートを提出してもよろしいですか?",
+					"description": "このレポートは、送信後に編集することはできません。",
+					"cancel": "キャンセル",
+					"confirm": "提出する"
 				},
 				"toasts": {
-					"titleUpdated": "Title updated successfully.",
-					"deleteSuccess": "Report deleted successfully",
-					"deleteErrorTitle": "Report could not be deleted",
-					"deleteErrorDescription": "An unknown error occurred",
-					"submitSuccess": "Report submitted successfully",
-					"submitErrorTitle": "Report could not be submitted",
-					"submitErrorDescription": "An unknown error occurred"
+					"titleUpdated": "タイトルが正常に更新されました。",
+					"deleteSuccess": "レポートは正常に削除されました",
+					"deleteErrorTitle": "レポートを削除できませんでした",
+					"deleteErrorDescription": "不明なエラーが発生しました",
+					"submitSuccess": "レポートは正常に送信されました",
+					"submitErrorTitle": "レポートを提出できませんでした",
+					"submitErrorDescription": "不明なエラーが発生しました"
 				}
 			},
 			"paidNotice": {
-				"title": "Report has been paid",
+				"title": "レポートは支払われました",
 				"description": "Your report was accepted and paid {hasDate, select, yes {on {date} } other {}}. Contact your organization admin if you have questions."
 			},
 			"updateExpense": {
-				"sheetTitle": "Expense",
-				"loadError": "Error loading expense.",
-				"saving": "Saving…",
-				"save": "Save",
+				"sheetTitle": "費用",
+				"loadError": "経費の読み込みエラー。",
+				"saving": "保存中…",
+				"save": "保存",
 				"toasts": {
-					"updateSuccess": "Expense updated successfully",
-					"updateErrorTitle": "Error updating expense"
+					"updateSuccess": "経費が正常に更新されました",
+					"updateErrorTitle": "経費更新エラー"
 				},
 				"attachments": {
-					"header": "Attachments",
-					"loadError": "Error loading attachments",
-					"empty": "No attachments available",
-					"addHeader": "Add attachment",
+					"header": "添付ファイル",
+					"loadError": "添付ファイルの読み込みエラー",
+					"empty": "利用可能な添付ファイルはありません",
+					"addHeader": "添付ファイルを追加する",
 					"toasts": {
-						"addSuccess": "Attachments successfully added",
-						"addErrorTitle": "Error adding attachments",
-						"deleteSuccess": "Attachment deleted successfully",
-						"deleteErrorTitle": "Error deleting attachment",
-						"downloadFailed": "Download failed"
+						"addSuccess": "添付ファイルが正常に追加されました",
+						"addErrorTitle": "添付ファイルの追加エラー",
+						"deleteSuccess": "添付ファイルは正常に削除されました",
+						"deleteErrorTitle": "添付ファイルの削除中にエラーが発生しました",
+						"downloadFailed": "ダウンロードに失敗しました"
 					}
 				}
 			}
 		},
 		"reporting": {
 			"banner": {
-				"title": "Reporting is an experimental feature",
-				"description": "Reporting is an experimental feature in active development. You can explore it now, but please expect occasional issues."
+				"title": "レポート機能は実験的な機能です",
+				"description": "レポート機能は現在開発中の実験的な機能です。今すぐ探索できますが、時折問題が発生することが予想されます。"
 			},
 			"header": {
-				"title": "Reporting",
-				"exportButton": "Export",
+				"title": "報告",
+				"exportButton": "輸出",
 				"datePicker": {
-					"placeholder": "Select date"
+					"placeholder": "日付を選択してください"
 				}
 			},
 			"card": {
-				"emptyTitle": "No data",
-				"emptyDescription": "No data available for the specified period."
+				"emptyTitle": "データなし",
+				"emptyDescription": "指定された期間のデータはありません。"
 			},
 			"common": {
-				"lastUpdated": "Last updated {time}",
-				"loadError": "Error loading data"
+				"lastUpdated": "最終更新日 {time}",
+				"loadError": "データのロード中にエラーが発生しました"
 			},
 			"overview": {
-				"title": "Report Overview"
+				"title": "レポートの概要"
 			},
 			"byCostUnit": {
-				"loadingTitle": "Top Spenders",
-				"description": "By cost centers",
-				"tooltip": "In the {count} most popular cost centers, <highlight>{amount}</highlight> was spent."
+				"loadingTitle": "支出上位者",
+				"description": "コストセンター別",
+				"tooltip": "{count} の最も人気のあるコスト センターでは、<highlight>{amount}</highlight> が費やされました。"
 			},
 			"byMember": {
-				"loadingTitle": "Top Spenders",
-				"description": "By members",
-				"tooltip": "In the selected period, the <highlight>{count} top spenders</highlight> spent a combined total of <highlight>{amount}</highlight>."
+				"loadingTitle": "支出上位者",
+				"description": "メンバーによる",
+				"tooltip": "選択した期間において、<highlight>{count} 件の支出上位者</highlight> は合計 <highlight>{amount}</highlight> を支出しました。"
 			},
 			"timeline": {
-				"description": "Reimbursement History",
+				"description": "償還履歴",
 				"chart": {
-					"amountLabel": "Total"
+					"amountLabel": "合計"
 				},
 				"metrics": {
-					"reimbursed": "Reimbursed",
-					"submitted": "Submitted"
+					"reimbursed": "払い戻されました",
+					"submitted": "提出済み"
 				}
 			}
 		},
 		"settings": {
 			"actions": {
-				"save": "Save",
-				"saving": "Saving…",
-				"cancel": "Cancel",
-				"delete": "Delete",
-				"create": "Create",
-				"creating": "Creating…",
-				"update": "Update",
-				"updating": "Updating…",
-				"back": "Back",
-				"edit": "Edit",
-				"tryAgain": "Try again"
+				"save": "保存",
+				"saving": "保存中…",
+				"cancel": "キャンセル",
+				"delete": "消去",
+				"create": "作成する",
+				"creating": "作成…",
+				"update": "アップデート",
+				"updating": "更新中…",
+				"back": "戻る",
+				"edit": "編集",
+				"tryAgain": "もう一度やり直してください"
 			},
 			"nav": {
 				"groups": {
-					"personal": "Personal Preferences",
-					"organisation": "Organization",
-					"platform": "Platform",
-					"developer": "Developer"
+					"personal": "個人的な好み",
+					"organisation": "組織",
+					"platform": "プラットフォーム",
+					"developer": "開発者"
 				},
 				"items": {
 					"general": {
-						"label": "General",
-						"description": "Change your personal preferences"
+						"label": "一般的な",
+						"description": "個人設定を変更する"
 					},
 					"notifications": {
-						"label": "Notifications",
-						"description": "Customize the emails, SMS, and push notifications you receive"
+						"label": "通知",
+						"description": "受信する電子メール、SMS、プッシュ通知をカスタマイズする"
 					},
 					"bankDetails": {
-						"label": "Bank Accounts",
-						"description": "Update your bank account to receive payments"
+						"label": "銀行口座",
+						"description": "支払いを受け取るために銀行口座を更新してください"
 					},
 					"orgGeneral": {
-						"label": "Organization",
-						"description": "Manage your organization settings"
+						"label": "組織",
+						"description": "組織の設定を管理する"
 					},
 					"orgMembers": {
-						"label": "Members",
-						"description": "Manage your organization members"
+						"label": "メンバー",
+						"description": "組織のメンバーを管理する"
 					},
 					"orgAllowances": {
-						"label": "Allowances",
-						"description": "Manage allowances and deductions for expense reports"
+						"label": "手当",
+						"description": "経費報告書の手当と控除を管理する"
 					},
 					"orgCostUnits": {
-						"label": "Cost Centers",
-						"description": "Cost centers are used to easily categorize expenses"
+						"label": "コストセンター",
+						"description": "コストセンターは経費を簡単に分類するために使用されます"
 					},
 					"adminOrgs": {
-						"label": "Organizations",
-						"description": "Manage all organizations on this platform"
+						"label": "組織",
+						"description": "このプラットフォーム上のすべての組織を管理します"
 					},
 					"orgBilling": {
-						"label": "Billing",
-						"description": "Manage your organization's subscription"
+						"label": "請求する",
+						"description": "組織のサブスクリプションを管理する"
 					},
 					"projectMap": {
-						"label": "Project Map",
-						"description": "Architecture and engineering decisions for this project; available only in local development."
+						"label": "プロジェクトマップ",
+						"description": "このプロジェクトのアーキテクチャとエンジニアリングに関する決定。ローカル開発でのみ利用可能です。"
 					}
 				},
-				"sidebarOrgHeading": "Organization",
-				"sidebarAdminHeading": "Admin",
-				"noSession": "No active session found"
+				"sidebarOrgHeading": "組織",
+				"sidebarAdminHeading": "管理者",
+				"noSession": "アクティブなセッションが見つかりません"
 			},
 			"overview": {
-				"contactText": "Having trouble or need support? <link>Contact us here</link>."
+				"contactText": "問題が発生したりサポートが必要ですか? <link>こちらからお問い合わせください</link>。"
 			},
 			"shared": {
-				"loadFormErrorTitle": "The form could not be loaded",
-				"unknownError": "An unknown error occurred."
+				"loadFormErrorTitle": "フォームを読み込めませんでした",
+				"unknownError": "不明なエラーが発生しました。"
 			},
 			"general": {
-				"title": "Organization",
-				"description": "Manage your organization settings.",
-				"editButton": "Edit",
+				"title": "組織",
+				"description": "組織の設定を管理します。",
+				"editButton": "編集",
 				"rows": {
-					"logo": "Logo",
-					"name": "Name",
+					"logo": "ロゴ",
+					"name": "名前",
 					"id": "ID",
 					"tenantId": "Microsoft-Mandats-ID",
-					"slug": "Slug",
-					"createdAt": "Created on",
-					"reviewer": "Reviewer",
-					"reviewerEmpty": "Not provided"
+					"slug": "ナメクジ",
+					"createdAt": "作成日",
+					"reviewer": "査読者",
+					"reviewerEmpty": "提供されません"
 				},
 				"sections": {
-					"general": "General",
-					"reviewer": "Reviewer"
+					"general": "一般的な",
+					"reviewer": "査読者"
 				},
 				"updateDialog": {
-					"title": "Organisation aktualisieren",
-					"logoLabel": "Logo",
-					"logoDescription": "Provide a URL to a logo.",
+					"title": "組織運営",
+					"logoLabel": "ロゴ",
+					"logoDescription": "ロゴへの URL を指定します。",
 					"logoPlaceholder": "https://example.com/logo.svg",
-					"nameLabel": "Name",
-					"nameDescription": "This name is visible to all members of your organization.",
-					"namePlaceholder": "Your Organization"
+					"nameLabel": "名前",
+					"nameDescription": "この名前は組織のすべてのメンバーに表示されます。",
+					"namePlaceholder": "あなたの組織"
 				},
 				"reviewerDialog": {
-					"title": "Reviewer aktualisieren",
-					"fieldLabel": "Reviewer",
-					"fieldDescription": "Notifications about new reports will be sent to this email address.",
+					"title": "レビュアー アクトゥアリシエレン",
+					"fieldLabel": "査読者",
+					"fieldDescription": "新しいレポートに関する通知は、この電子メール アドレスに送信されます。",
 					"placeholder": "you@example.com"
 				},
-				"savedToast": "Settings saved successfully",
-				"saveErrorTitle": "Settings could not be saved",
-				"saveErrorFallback": "An unknown error occurred",
-				"reviewerSavedToast": "Reviewer saved successfully",
-				"reviewerSaveErrorTitle": "Reviewer could not be saved"
+				"savedToast": "設定が正常に保存されました",
+				"saveErrorTitle": "設定を保存できませんでした",
+				"saveErrorFallback": "不明なエラーが発生しました",
+				"reviewerSavedToast": "レビュー担当者が正常に保存されました",
+				"reviewerSaveErrorTitle": "レビュー担当者を保存できませんでした"
 			},
 			"generalLegacy": {
-				"title": "Organization",
-				"description": "Manage your organization settings",
+				"title": "組織",
+				"description": "組織の設定を管理する",
 				"sections": {
-					"general": "General",
-					"reviewer": "Reviewer"
+					"general": "一般的な",
+					"reviewer": "査読者"
 				},
 				"orgName": {
-					"label": "Organization Name",
-					"ariaLabel": "Organization Name",
-					"description": "The name of your organization as displayed in the application.",
-					"savedToast": "Organization name saved"
+					"label": "組織名",
+					"ariaLabel": "組織名",
+					"description": "アプリケーションに表示される組織の名前。",
+					"savedToast": "組織名が保存されました"
 				},
 				"slug": {
-					"label": "Slug",
-					"description": "For unique and user-friendly identification"
+					"label": "ナメクジ",
+					"description": "ユニークでユーザーフレンドリーな識別のために"
 				},
 				"tenantId": {
-					"label": "Microsoft Tenant ID",
-					"description": "Users whose Entra ID tenant matches this UUID will automatically join this organization."
+					"label": "Microsoft テナント ID",
+					"description": "Entra ID テナントがこの UUID と一致するユーザーは、自動的にこの組織に参加します。"
 				},
 				"reviewerEmail": {
-					"label": "Reviewer Email",
-					"ariaLabel": "Reviewer Email",
-					"description": "Expense reports will be forwarded to this email address once submitted.",
+					"label": "レビュー担当者のメールアドレス",
+					"ariaLabel": "レビュー担当者のメールアドレス",
+					"description": "経費レポートは、送信されるとこのメール アドレスに転送されます。",
 					"placeholder": "reviewer@example.com",
-					"savedToast": "Reviewer email saved",
-					"invalid": "Invalid email address"
+					"savedToast": "レビュー担当者の電子メールが保存されました",
+					"invalid": "無効なメールアドレス"
 				},
-				"saveErrorTitle": "Error saving",
-				"saveErrorFallback": "An unexpected error occurred"
+				"saveErrorTitle": "保存エラー",
+				"saveErrorFallback": "予期しないエラーが発生しました"
 			},
 			"allowances": {
-				"title": "Allowances & Deductions",
-				"description": "Manage allowances and deductions for expense reports.",
+				"title": "手当と控除",
+				"description": "経費報告書の手当と控除を管理します。",
 				"sections": {
-					"travel": "Travel Allowance",
-					"food": "Meal Allowance"
+					"travel": "出張手当",
+					"food": "食事手当"
 				},
 				"kilometerRate": {
-					"label": "Mileage Allowance",
-					"description": "This amount is calculated per kilometer for travel expenses."
+					"label": "マイル手当",
+					"description": "この金額は交通費として1キロあたりに計算されます。"
 				},
 				"dailyFoodAllowance": {
-					"label": "Daily Meal Allowance",
-					"description": "This amount is charged per day for meals."
+					"label": "1日の食事手当",
+					"description": "この金額は 1 日あたりの食事料金として請求されます。"
 				},
 				"breakfastDeduction": {
-					"label": "Breakfast Deduction"
+					"label": "朝食控除"
 				},
 				"lunchDeduction": {
-					"label": "Lunch Deduction"
+					"label": "昼食控除"
 				},
 				"dinnerDeduction": {
-					"label": "Dinner Deduction"
+					"label": "夕食控除"
 				},
-				"savedToast": "Settings saved successfully",
-				"saveErrorTitle": "Settings could not be saved",
-				"saveErrorFallback": "An unknown error occurred"
+				"savedToast": "設定が正常に保存されました",
+				"saveErrorTitle": "設定を保存できませんでした",
+				"saveErrorFallback": "不明なエラーが発生しました"
 			},
 			"allowancesLegacy": {
-				"title": "Allowances & Deductions",
-				"description": "Manage allowances and deductions for expense reports.",
+				"title": "手当と控除",
+				"description": "経費報告書の手当と控除を管理します。",
 				"sections": {
-					"travel": "Travel Allowance",
-					"meal": "Meal Allowance"
+					"travel": "出張手当",
+					"meal": "食事手当"
 				},
 				"mealToggle": {
-					"title": "Meal allowances enabled",
-					"description": "Determines if users can submit meal allowances"
+					"title": "食事手当あり",
+					"description": "ユーザーが食事手当を提出できるかどうかを決定します"
 				},
 				"mealSettings": {
-					"title": "Settings",
-					"description": "Set rates for meal allowance"
+					"title": "設定",
+					"description": "食事手当の料金を設定する"
 				},
 				"kilometerRate": {
-					"label": "Mileage Allowance",
-					"description": "This amount is calculated per kilometer for travel expenses."
+					"label": "マイル手当",
+					"description": "この金額は交通費として1キロあたりに計算されます。"
 				},
 				"dailyFoodAllowance": {
-					"label": "Daily Meal Allowance",
-					"description": "This amount is charged per day for meals."
+					"label": "1日の食事手当",
+					"description": "この金額は 1 日あたりの食事料金として請求されます。"
 				},
 				"breakfastDeduction": {
-					"label": "Breakfast Deduction"
+					"label": "朝食控除"
 				},
 				"lunchDeduction": {
-					"label": "Lunch Deduction"
+					"label": "昼食控除"
 				},
 				"dinnerDeduction": {
-					"label": "Dinner Deduction"
+					"label": "夕食控除"
 				},
-				"savedToast": "Allowances updated successfully",
-				"saveErrorTitle": "Error updating allowances",
-				"saveErrorFallback": "An unexpected error occurred"
+				"savedToast": "手当が正常に更新されました",
+				"saveErrorTitle": "許容量の更新中にエラーが発生しました",
+				"saveErrorFallback": "予期しないエラーが発生しました"
 			},
 			"members": {
-				"title": "Members",
-				"description": "The following users are members of your organization.",
+				"title": "メンバー",
+				"description": "次のユーザーは組織のメンバーです。",
 				"table": {
-					"name": "Name",
-					"email": "Email",
-					"role": "Role",
-					"createdAt": "Joined",
-					"noResults": "No results.",
-					"unitsCount": "{count} units",
-					"pageIndicator": "Page {current} / {total}"
+					"name": "名前",
+					"email": "電子メール",
+					"role": "役割",
+					"createdAt": "参加しました",
+					"noResults": "結果はありません。",
+					"unitsCount": "{count} 単位",
+					"pageIndicator": "ページ {current} / {total}"
 				},
 				"roles": {
-					"owner": "Owner",
-					"admin": "Admin",
-					"member": "Member"
+					"owner": "所有者",
+					"admin": "管理者",
+					"member": "メンバー"
 				},
 				"updateSheet": {
-					"title": "Edit member",
-					"nameLabel": "Name",
-					"emailLabel": "Email",
-					"createdAtLabel": "Joined",
-					"roleLabel": "Role",
-					"rolePlaceholder": "Select a role",
-					"savedToast": "Role updated successfully",
-					"saveErrorTitle": "Error updating role",
-					"saveErrorFallback": "An unknown error occurred",
+					"title": "メンバーの編集",
+					"nameLabel": "名前",
+					"emailLabel": "電子メール",
+					"createdAtLabel": "参加しました",
+					"roleLabel": "役割",
+					"rolePlaceholder": "役割を選択してください",
+					"savedToast": "役割が正常に更新されました",
+					"saveErrorTitle": "ロールの更新中にエラーが発生しました",
+					"saveErrorFallback": "不明なエラーが発生しました",
 					"roleOptions": {
-						"member": "Member",
-						"admin": "Administrator"
+						"member": "メンバー",
+						"admin": "管理者"
 					}
 				}
 			},
 			"costUnits": {
-				"title": "Cost Centers",
-				"description": "Cost centers are used to easily categorize expenses",
-				"newGroupButton": "New Group",
-				"newCostUnitButton": "New Cost Center",
+				"title": "コストセンター",
+				"description": "コストセンターは経費を簡単に分類するために使用されます",
+				"newGroupButton": "新しいグループ",
+				"newCostUnitButton": "新しいコストセンター",
 				"table": {
-					"tag": "Tag",
-					"title": "Title",
-					"examplesCount": "{count} examples",
-					"createdAt": "Created",
-					"group": "Group",
-					"noGroup": "No group",
-					"examples": "Examples",
-					"status": "Status",
-					"statusActive": "Active",
+					"tag": "タグ",
+					"title": "タイトル",
+					"examplesCount": "{count} の例",
+					"createdAt": "作成されました",
+					"group": "グループ",
+					"noGroup": "グループなし",
+					"examples": "例",
+					"status": "状態",
+					"statusActive": "アクティブ",
 					"statusArchived": "Archived",
-					"noResults": "No results.",
-					"unitsCount": "{count} units",
-					"pageIndicator": "Page {current} / {total}",
-					"loading": "Loading…",
-					"loadError": "Cost centers could not be loaded.",
-					"searchLabel": "Search cost centers",
-					"searchPlaceholder": "Search by tag or title",
-					"retry": "Try again",
-					"filterUnsupported": "An active filter is not supported and was ignored."
+					"noResults": "結果はありません。",
+					"unitsCount": "{count} 単位",
+					"pageIndicator": "ページ {current} / {total}",
+					"loading": "読み込み中…",
+					"loadError": "コストセンターをロードできませんでした。",
+					"searchLabel": "コストセンターを検索する",
+					"searchPlaceholder": "タグやタイトルから探す",
+					"retry": "もう一度やり直してください",
+					"filterUnsupported": "アクティブなフィルターはサポートされていないため、無視されました。"
 				},
 				"createSheet": {
-					"title": "New Cost Center",
-					"tagLabel": "Tag",
-					"tagTooltip": "Each cost center consists of a unique tag and a title",
+					"title": "新しいコストセンター",
+					"tagLabel": "タグ",
+					"tagTooltip": "各コストセンターは一意のタグとタイトルで構成されます",
 					"tagPlaceholder": "ENG-01",
-					"titleLabel": "Title",
-					"titlePlaceholder": "Summer Event",
-					"tagTitleDescription": "Used for unique identification of the cost center.",
-					"groupLabel": "Group",
-					"noGroupOption": "No group",
-					"groupOptGroupLabel": "Groups",
-					"groupDescription": "Help users find the right cost center faster by grouping them.",
-					"createGroupButton": "Create new group",
-					"examplesLabel": "Examples",
-					"examplesPlaceholder": "e.g. Drinks ",
-					"examplesDescription": "Examples help users understand if they've selected the right cost center for their report.",
-					"savedToast": "Cost center created successfully",
-					"saveErrorTitle": "Error creating cost center",
-					"saveErrorFallback": "An unknown error occurred",
-					"colorLabel": "Color",
-					"colorDescription": "Optionally select a color to easily identify cost centers visually."
+					"titleLabel": "タイトル",
+					"titlePlaceholder": "夏のイベント",
+					"tagTitleDescription": "コストセンターを一意に識別するために使用されます。",
+					"groupLabel": "グループ",
+					"noGroupOption": "グループなし",
+					"groupOptGroupLabel": "グループ",
+					"groupDescription": "グループ化することで、ユーザーが適切なコストセンターをより迅速に見つけられるようにします。",
+					"createGroupButton": "新しいグループを作成する",
+					"examplesLabel": "例",
+					"examplesPlaceholder": "例えばドリンク",
+					"examplesDescription": "例は、レポートに適切なコスト センターを選択したかどうかをユーザーが理解するのに役立ちます。",
+					"savedToast": "コストセンターが正常に作成されました",
+					"saveErrorTitle": "コストセンター作成エラー",
+					"saveErrorFallback": "不明なエラーが発生しました",
+					"colorLabel": "色",
+					"colorDescription": "オプションで色を選択すると、コストセンターを視覚的に簡単に識別できます。"
 				},
 				"createGroupSheet": {
-					"title": "New Cost Center Group",
-					"nameLabel": "Group Name",
-					"namePlaceholder": "Projekte, Werbung, Sonstiges...",
-					"description": "Help users find the right cost center faster by grouping them. The title is publicly visible.",
-					"savedToast": "Cost center group created successfully",
-					"saveErrorTitle": "Error creating cost center group",
-					"saveErrorFallback": "An unknown error occurred"
+					"title": "新コストセンターグループ",
+					"nameLabel": "グループ名",
+					"namePlaceholder": "プロジェクト、ヴェルブン、ソンステージ...",
+					"description": "グループ化することで、ユーザーが適切なコストセンターをより迅速に見つけられるようにします。タイトルは一般に公開されます。",
+					"savedToast": "コストセンターグループが正常に作成されました",
+					"saveErrorTitle": "コストセンターグループの作成中にエラーが発生しました",
+					"saveErrorFallback": "不明なエラーが発生しました"
 				},
 				"updateSheet": {
-					"title": "Edit cost center",
-					"tagLabel": "Tag",
-					"tagTooltip": "Each cost center consists of a unique tag and a title",
+					"title": "コストセンターの編集",
+					"tagLabel": "タグ",
+					"tagTooltip": "各コストセンターは一意のタグとタイトルで構成されます",
 					"tagPlaceholder": "ENG-01",
-					"titleLabel": "Title",
-					"titlePlaceholder": "Summer Event",
-					"tagTitleDescription": "Used for unique identification of the cost center.",
-					"colorLabel": "Color",
-					"colorDescription": "Optionally select a color to easily identify cost centers visually.",
-					"statusLabel": "Status",
-					"statusPlaceholder": "Select a role",
-					"statusActive": "Active",
+					"titleLabel": "タイトル",
+					"titlePlaceholder": "夏のイベント",
+					"tagTitleDescription": "コストセンターを一意に識別するために使用されます。",
+					"colorLabel": "色",
+					"colorDescription": "オプションで色を選択すると、コストセンターを視覚的に簡単に識別できます。",
+					"statusLabel": "状態",
+					"statusPlaceholder": "役割を選択してください",
+					"statusActive": "アクティブ",
 					"statusArchived": "Archived",
-					"statusDescription": "When a cost center is archived, it cannot be selected for new reports.",
-					"groupLabel": "Group",
-					"noGroupOption": "No group",
-					"groupOptGroupLabel": "Groups",
-					"groupDescription": "Help users find the right cost center faster by grouping them.",
-					"examplesLabel": "Examples",
-					"examplesPlaceholder": "e.g. Drinks ",
-					"examplesDescription": "Examples help users understand if they've selected the right cost center for their report.",
-					"deleteSectionLabel": "Delete cost center",
-					"deleteSectionDescriptionAllowed": "This action cannot be undone. Cost centers can only be deleted if no reports are using them.",
-					"deleteSectionDescriptionBlocked": "You cannot delete this cost center because reports are already using it. Archive it instead.",
-					"deleteDialogTitle": "Delete cost center",
-					"deleteDialogDescription": "Are you sure you want to delete this cost center? This action cannot be undone.",
-					"savedToast": "Cost center updated successfully",
-					"saveErrorTitle": "Error updating cost center",
-					"saveErrorFallback": "An unknown error occurred",
-					"deletedToast": "Cost center deleted successfully",
-					"deleteErrorTitle": "Error deleting cost center",
-					"deleteErrorFallback": "An unknown error occurred"
+					"statusDescription": "コスト センターがアーカイブされると、新しいレポート用にコスト センターを選択できなくなります。",
+					"groupLabel": "グループ",
+					"noGroupOption": "グループなし",
+					"groupOptGroupLabel": "グループ",
+					"groupDescription": "グループ化することで、ユーザーが適切なコストセンターをより迅速に見つけられるようにします。",
+					"examplesLabel": "例",
+					"examplesPlaceholder": "例えばドリンク",
+					"examplesDescription": "例は、レポートに適切なコスト センターを選択したかどうかをユーザーが理解するのに役立ちます。",
+					"deleteSectionLabel": "コストセンターの削除",
+					"deleteSectionDescriptionAllowed": "この操作は元に戻すことができません。コスト センターを削除できるのは、コスト センターを使用しているレポートがない場合のみです。",
+					"deleteSectionDescriptionBlocked": "このコスト センターはレポートですでに使用されているため、削除できません。代わりにアーカイブしてください。",
+					"deleteDialogTitle": "コストセンターの削除",
+					"deleteDialogDescription": "このコストセンターを削除してもよろしいですか?この操作は元に戻すことができません。",
+					"savedToast": "コストセンターが正常に更新されました",
+					"saveErrorTitle": "コストセンターの更新エラー",
+					"saveErrorFallback": "不明なエラーが発生しました",
+					"deletedToast": "コストセンターは正常に削除されました",
+					"deleteErrorTitle": "コストセンターの削除エラー",
+					"deleteErrorFallback": "不明なエラーが発生しました"
 				}
 			},
 			"banking": {
-				"title": "Bank Accounts",
-				"description": "To receive reimbursements, you must set up at least one bank account.",
-				"listHeading": "Your Bank Details",
-				"createButton": "Create",
-				"emptyTitle": "No bank account added yet",
-				"emptyDescription": "Add a bank account to receive payments",
-				"loadErrorFallback": "No details found - error",
-				"createdOn": "Created on {date} at {time}",
+				"title": "銀行口座",
+				"description": "払い戻しを受け取るには、少なくとも 1 つの銀行口座を設定する必要があります。",
+				"listHeading": "銀行の詳細",
+				"createButton": "作成する",
+				"emptyTitle": "銀行口座はまだ追加されていません",
+				"emptyDescription": "支払いを受け取るために銀行口座を追加する",
+				"loadErrorFallback": "詳細が見つかりません - エラー",
+				"createdOn": "{date}、{time} に作成されました",
 				"createDialog": {
-					"title": "New Bank Account",
-					"description": "Add a new bank account to receive payments.",
-					"titleLabel": "Title",
-					"titleDescription": "Use this title to easily recognize this bank account later.",
-					"ibanLabel": "Account / UPI",
-					"nameLabel": "Name",
-					"nameDescription": "Make sure the name matches the account holder name registered with your bank.",
-					"submitCreating": "Creating…",
-					"submitIdle": "Create",
-					"savedToast": "Bank account created successfully",
-					"saveErrorTitle": "Error creating bank account",
-					"saveErrorFallback": "An unexpected error occurred"
+					"title": "新しい銀行口座",
+					"description": "支払いを受け取るための新しい銀行口座を追加します。",
+					"titleLabel": "タイトル",
+					"titleDescription": "このタイトルを使用すると、後でこの銀行口座を簡単に認識できます。",
+					"ibanLabel": "アカウント/UPI",
+					"nameLabel": "名前",
+					"nameDescription": "名前が銀行に登録されている口座名義人と一致していることを確認してください。",
+					"submitCreating": "作成…",
+					"submitIdle": "作成する",
+					"savedToast": "銀行口座が正常に作成されました",
+					"saveErrorTitle": "銀行口座作成エラー",
+					"saveErrorFallback": "予期しないエラーが発生しました"
 				}
 			},
 			"preferences": {
 				"general": {
-					"title": "General",
-					"description": "Manage your personal information",
-					"sectionProfile": "Profile",
-					"nameLabel": "Name",
-					"nameAriaLabel": "Name",
-					"nameDescription": "Your full name as displayed in the application.",
-					"emailLabel": "Email",
-					"emailAriaLabel": "Email",
-					"emailDescription": "Your email address is managed by your provider and cannot be changed here.",
-					"avatarLabel": "Avatar",
-					"avatarAriaLabel": "Avatar",
-					"avatarDescription": "Your avatar is managed by your provider and cannot be changed here.",
-					"savedToast": "Name saved",
-					"saveErrorTitle": "Error saving",
-					"saveErrorFallback": "An unexpected error occurred"
+					"title": "一般的な",
+					"description": "個人情報の管理",
+					"sectionProfile": "プロフィール",
+					"nameLabel": "名前",
+					"nameAriaLabel": "名前",
+					"nameDescription": "アプリケーションに表示されるあなたのフルネーム。",
+					"emailLabel": "電子メール",
+					"emailAriaLabel": "電子メール",
+					"emailDescription": "あなたのメールアドレスはプロバイダーによって管理されており、ここで変更することはできません。",
+					"avatarLabel": "アバター",
+					"avatarAriaLabel": "アバター",
+					"avatarDescription": "あなたのアバターはプロバイダーによって管理されており、ここで変更することはできません。",
+					"savedToast": "名前が保存されました",
+					"saveErrorTitle": "保存エラー",
+					"saveErrorFallback": "予期しないエラーが発生しました"
 				},
 				"notifications": {
-					"title": "Notifications",
-					"description": "Choose which notifications you want to receive",
-					"sectionNotifications": "Notifications",
-					"fieldLabel": "Notifications",
-					"fieldDescription": "Choose which notifications you want to receive",
-					"allTitle": "All notifications",
+					"title": "通知",
+					"description": "受け取りたい通知を選択してください",
+					"sectionNotifications": "通知",
+					"fieldLabel": "通知",
+					"fieldDescription": "受け取りたい通知を選択してください",
+					"allTitle": "すべての通知",
 					"allDescription": "You receive notifications for all changes to your reports.",
 					"statusTitle": "Status changes",
-					"statusDescription": "You receive notifications when the status of your reports changes.",
-					"noneTitle": "No notifications",
-					"noneDescription": "You receive no notifications.",
-					"savedToast": "Settings saved successfully",
+					"statusDescription": "レポートのステータスが変化すると通知を受け取ります。",
+					"noneTitle": "通知はありません",
+					"noneDescription": "通知は届きません。",
+					"savedToast": "設定が正常に保存されました",
 					"saveErrorTitle": "Error saving settings",
-					"saveErrorFallback": "An unexpected error occurred"
+					"saveErrorFallback": "予期しないエラーが発生しました"
 				}
 			},
 			"adminOrgs": {
-				"title": "Organizations",
-				"description": "Manage organizations and their tenant mapping.",
-				"newOrgTitle": "New Organization",
-				"newOrgDescription": "Create a new organization to collaborate",
-				"listHeading": "Organizations",
-				"emptyTitle": "Noch keine Organisationen hinterlegt",
-				"emptyDescription": "Add a new organization to manage members",
-				"loadErrorFallback": "Error loading organizations",
+				"title": "組織",
+				"description": "組織とそのテナント マッピングを管理します。",
+				"newOrgTitle": "新組織",
+				"newOrgDescription": "共同作業するための新しい組織を作成する",
+				"listHeading": "組織",
+				"emptyTitle": "ノッホ・ケイネ・ヒンターレッグ組織",
+				"emptyDescription": "新しい組織を追加してメンバーを管理する",
+				"loadErrorFallback": "組織の読み込みエラー",
 				"createDialog": {
-					"title": "Create new organization",
-					"nameLabel": "Name",
-					"namePlaceholder": "My Organization",
-					"tenantIdLabel": "Microsoft Tenant ID",
-					"tenantIdPlaceholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-					"tenantIdDescription": "The tenant ID from Microsoft Entra ID. All users from this tenant will automatically be assigned to this organization.",
-					"savedToast": "Organization created successfully.",
-					"submitCreating": "Creating…",
-					"submitIdle": "Create",
-					"triggerButton": "Create organization"
+					"title": "新しい組織を作成する",
+					"nameLabel": "名前",
+					"namePlaceholder": "私の組織",
+					"tenantIdLabel": "Microsoft テナント ID",
+					"tenantIdPlaceholder": "xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+					"tenantIdDescription": "Microsoft Entra ID のテナント ID。このテナントのすべてのユーザーが自動的にこの組織に割り当てられます。",
+					"savedToast": "組織が正常に作成されました。",
+					"submitCreating": "作成…",
+					"submitIdle": "作成する",
+					"triggerButton": "組織の作成"
 				},
 				"details": {
-					"backLink": "Back",
-					"description": "Manage organizations and their tenant mapping.",
-					"loadErrorFallback": "An error occurred",
+					"backLink": "戻る",
+					"description": "組織とそのテナント マッピングを管理します。",
+					"loadErrorFallback": "エラーが発生しました",
 					"metrics": {
-						"members": "Members",
-						"reports": "Reports",
-						"admins": "Admins",
-						"invitations": "Invitations"
+						"members": "メンバー",
+						"reports": "レポート",
+						"admins": "管理者",
+						"invitations": "招待状"
 					},
-					"generalSectionTitle": "General",
+					"generalSectionTitle": "一般的な",
 					"generalForm": {
-						"nameLabel": "Name",
-						"nameDescription": "Displayed to users in app and emails",
-						"namePlaceholder": "My Organization",
-						"slugLabel": "Slug",
-						"slugDescription": "For unique and user-friendly identification",
-						"slugPlaceholder": "my-org",
-						"tenantIdLabel": "Microsoft Tenant ID",
-						"tenantIdDescription": "Users whose Entra ID tenant matches this UUID will automatically join this organization.",
-						"tenantIdPlaceholder": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-						"logoUrlLabel": "Logo URL",
-						"logoUrlDescription": "URL to organization logo",
+						"nameLabel": "名前",
+						"nameDescription": "アプリやメールでユーザーに表示される",
+						"namePlaceholder": "私の組織",
+						"slugLabel": "ナメクジ",
+						"slugDescription": "ユニークでユーザーフレンドリーな識別のために",
+						"slugPlaceholder": "私の組織",
+						"tenantIdLabel": "Microsoft テナント ID",
+						"tenantIdDescription": "Entra ID テナントがこの UUID と一致するユーザーは、自動的にこの組織に参加します。",
+						"tenantIdPlaceholder": "xxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+						"logoUrlLabel": "ロゴのURL",
+						"logoUrlDescription": "組織ロゴへの URL",
 						"logoUrlPlaceholder": "https://example.com/logo.png",
-						"savedToast": "Organization settings saved."
+						"savedToast": "組織設定が保存されました。"
 					},
-					"adminsSectionTitle": "Admins",
-					"adminsEmptyTitle": "No admins",
-					"adminsEmptyDescription": "No administrators found in this organization"
+					"adminsSectionTitle": "管理者",
+					"adminsEmptyTitle": "管理者がいません",
+					"adminsEmptyDescription": "この組織には管理者が見つかりません"
 				}
 			},
 			"billing": {
-				"title": "Billing",
-				"description": "Manage what your organization pays for.",
+				"title": "請求する",
+				"description": "組織が支払う金額を管理します。",
 				"open": {
-					"opening": "Opening billing …",
-					"failed": "This organization could not be opened. You may no longer be a member of it.",
-					"back": "Go to the overview"
+					"opening": "請求を開始します…",
+					"failed": "この組織を開くことができませんでした。もうメンバーではない可能性があります。",
+					"back": "概要に移動"
 				},
 				"sections": {
 					"subscription": "Current subscription",
-					"tiers": "Available tiers",
-					"custom": "Custom arrangement"
+					"tiers": "利用可能な階層",
+					"custom": "カスタムアレンジメント"
 				},
 				"current": {
-					"tier": "Tier",
-					"tierDescription": "The tier your organization currently pays for.",
-					"seats": "Seats",
-					"seatsDescription": "One member occupies one seat, whatever their role.",
+					"tier": "階層",
+					"tierDescription": "組織が現在支払っているレベル。",
+					"seats": "席",
+					"seatsDescription": "役割に関係なく、1 人のメンバーが 1 つの議席を占有します。",
 					"seatsUsed": "{used} of {included}",
-					"seatsUsedOnly": "{used} in use",
-					"overSeatLimit": "Over limit",
-					"renews": "Renews on",
-					"renewsDescription": "The next period is charged at the end of this one.",
-					"ends": "Ends on",
-					"endsDescription": "Cancellation takes effect at the end of the paid period, not immediately.",
-					"cancelling": "Cancelling",
+					"seatsUsedOnly": "{used} は使用中です",
+					"overSeatLimit": "オーバーリミット",
+					"renews": "更新日",
+					"renewsDescription": "次の期間は、この期間の終了時に請求されます。",
+					"ends": "に終了します",
+					"endsDescription": "キャンセルは即時ではなく、支払い期間の終了時に有効になります。",
+					"cancelling": "キャンセルする",
 					"lapsed": "Lapsed",
-					"lapsedDescription": "The subscription has ended. The tier shows what was last held — nothing is being charged and nothing will renew.",
-					"tierDescriptionLapsed": "The tier your organization last held.",
-					"manage": "Manage subscription",
-					"manageDescription": "Change the payment method, download invoices, switch tier or cancel.",
-					"openPortal": "Open portal"
+					"lapsedDescription": "購読は終了しました。層には最後に保持された内容が表示されます。何も請求されず、何も更新されません。",
+					"tierDescriptionLapsed": "組織が最後に保有していた層。",
+					"manage": "サブスクリプションの管理",
+					"manageDescription": "支払い方法の変更、請求書のダウンロード、レベルの切り替え、またはキャンセルを行います。",
+					"openPortal": "ポータルを開く"
 				},
 				"tier": {
-					"name": "Tier {name}",
-					"includedSeats": "Includes {seats} seats.",
+					"name": "層 {name}",
+					"includedSeats": "{seats} 個のシートが含まれます。",
 					"perInterval": "{amount} / {interval}",
-					"choose": "Choose"
+					"choose": "選ぶ"
 				},
 				"intervals": {
-					"day": "day",
-					"week": "week",
-					"month": "month",
+					"day": "日",
+					"week": "週",
+					"month": "月",
 					"year": "year"
 				},
 				"custom": {
-					"label": "Larger than the available tiers?",
-					"description": "For organizations that outgrow the published tiers, we arrange a tier of their own.",
-					"action": "Get in touch",
+					"label": "利用可能な階層よりも大きいですか?",
+					"description": "公開されている階層を超える規模の組織には、独自の階層を用意します。",
+					"action": "連絡する",
 					"contactEmail": "billing@maheshs.site"
 				},
-				"noTiers": "No tiers are available right now",
-				"noTiersDescription": "Tiers appear here once they have been set up.",
-				"checkoutErrorTitle": "Checkout could not be started",
-				"portalErrorTitle": "The portal could not be opened",
-				"errorFallback": "Please try again later.",
+				"noTiers": "現在利用可能な階層はありません",
+				"noTiersDescription": "階層が設定されると、ここに表示されます。",
+				"checkoutErrorTitle": "チェックアウトを開始できませんでした",
+				"portalErrorTitle": "ポータルを開けませんでした",
+				"errorFallback": "後でもう一度試してください。",
 				"confirming": {
 					"label": "Confirming your payment",
-					"description": "Your payment went through. The tier appears here as soon as the billing provider confirms it, which usually takes a few seconds.",
-					"slowLabel": "Still waiting for confirmation",
+					"description": "お支払いは完了しました。課金プロバイダーが確認するとすぐにレベルがここに表示されます (通常は数秒かかります)。",
+					"slowLabel": "まだ確認を待っています",
 					"slowDescription": "Your payment went through, but the tier has not reached this page yet. That is rare and is not something you did — check again in a moment, and get in touch if it stays this way.",
-					"retry": "Check again",
-					"waiting": "Checking …"
+					"retry": "もう一度確認してください",
+					"waiting": "チェック中 …"
 				},
 				"cancelled": {
-					"label": "Checkout cancelled",
-					"description": "Nothing was charged and nothing about your organization changed."
+					"label": "チェックアウトがキャンセルされました",
+					"description": "何も請求されず、組織については何も変わりませんでした。"
 				}
 			}
 		},
 		"auth": {
 			"content": {
 				"title": "Welcome back!",
-				"subtitle": "Sign up or log in to continue.",
-				"legal": "By creating an account, you accept the <terms>Terms of Use</terms> and confirm that you have read the <privacy>Privacy Policy</privacy> and the <platform>Platform Policies</platform>."
+				"subtitle": "続行するにはサインアップまたはログインしてください。",
+				"legal": "アカウントを作成すると、<terms>利用規約</terms>に同意し、<プライバシー>プライバシー ポリシー</プライバシー>と<プラットフォーム>プラットフォーム ポリシー</プラットフォーム>を読んだことを確認したことになります。"
 			},
 			"form": {
-				"continueWithMicrosoft": "Continue with Microsoft",
+				"continueWithMicrosoft": "マイクロソフトを続ける",
 				"signInError": "Something went wrong",
 				"signInSuccessTitle": "Signed in",
-				"signInSuccessDescription": "You will be redirected shortly",
-				"emailLabel": "Email address",
+				"signInSuccessDescription": "まもなくリダイレ​​クトされます",
+				"emailLabel": "電子メールアドレス",
 				"emailPlaceholder": "you@university.edu",
 				"continueWithEmail": "Send sign-in link",
 				"orSeparator": "or",
-				"magicLinkError": "The sign-in link could not be sent",
-				"emailRequired": "Please enter a valid email address"
+				"magicLinkError": "サインインリンクを送信できませんでした",
+				"emailRequired": "有効なメールアドレスを入力してください"
 			},
 			"magicLink": {
-				"title": "Sign in to ReimburseX",
-				"body": "Confirm with one click that you want to sign in.",
-				"submit": "Sign in now"
+				"title": "RemburseX にサインインする",
+				"body": "ワンクリックでサインインすることを確認します。",
+				"submit": "今すぐサインイン"
 			},
 			"magicLinkSent": {
-				"title": "Please check your inbox",
-				"body": "We have sent a sign-in link to <address>{email}</address>. Open it to confirm your email address.",
-				"bodyWithoutAddress": "We have sent you a sign-in link. Open it to confirm your email address.",
-				"back": "Go back"
+				"title": "受信箱を確認してください",
+				"body": "サインイン リンクを <address>{email}</address> に送信しました。それを開いてメールアドレスを確認します。",
+				"bodyWithoutAddress": "サインインリンクを送信しました。それを開いてメールアドレスを確認します。",
+				"back": "戻る"
 			},
 			"error": {
-				"accountNotLinked": "An account with this email address already exists and could not be connected to this Microsoft account. Sign in with a sign-in link to that address instead.",
-				"accountPendingVerification": "An account for this email address was created with a Microsoft account and has not been confirmed yet. Sign in with that Microsoft account and confirm your address there. If it isn't yours, please contact ReimburseX support.",
+				"accountNotLinked": "この電子メール アドレスのアカウントは既に存在するため、この Microsoft アカウントに接続できませんでした。代わりに、そのアドレスへのサインイン リンクを使用してサインインします。",
+				"accountPendingVerification": "このメール アドレスのアカウントは Microsoft アカウントで作成されましたが、まだ確認されていません。その Microsoft アカウントでサインインし、そこで住所を確認します。自分のものでない場合は、ReimburseX サポートにお問い合わせください。",
 				"generic": "Sign-in could not be completed. Please try again."
 			}
 		},
 		"legal": {
 			"document": {
-				"version": "Version {version}"
+				"version": "バージョン {version}"
 			},
 			"footer": {
-				"privacyPolicy": "Privacy Policy",
-				"termsAndConditions": "Terms and Conditions",
-				"platformPolicies": "Platform Policies",
-				"imprint": "Imprint"
+				"privacyPolicy": "プライバシーポリシー",
+				"termsAndConditions": "利用規約",
+				"platformPolicies": "プラットフォームポリシー",
+				"imprint": "インプリント"
 			}
 		},
 		"shared": {
 			"sidebarMenu": {
-				"triggerLoadError": "Organization could not be loaded.",
-				"settings": "Settings",
-				"signOut": "Sign out",
-				"signOutLoading": "You are being signed out",
-				"signOutSuccess": "You have been signed out successfully",
+				"triggerLoadError": "組織をロードできませんでした。",
+				"settings": "設定",
+				"signOut": "サインアウト",
+				"signOutLoading": "サインアウト中です",
+				"signOutSuccess": "正常にサインアウトされました",
 				"signOutError": "Error signing out",
-				"orgsLoadError": "Organizations could not be loaded.",
+				"orgsLoadError": "組織をロードできませんでした。",
 				"yourOrganizations": "Your Organizations",
-				"switchError": "The organization could not be switched.",
-				"headerLoadError": "Active organization could not be loaded."
+				"switchError": "組織を切り替えることができませんでした。",
+				"headerLoadError": "アクティブな組織をロードできませんでした。"
 			},
 			"command": {
-				"searchPlaceholder": "Search..."
+				"searchPlaceholder": "検索..."
 			},
 			"sidebar": {
 				"nav": {
-					"dashboard": "Dashboard",
-					"myReports": "My Reports",
-					"settings": "Settings"
+					"dashboard": "ダッシュボード",
+					"myReports": "私のレポート",
+					"preSpend": "事前支出",
+					"connectAi": "AIを接続（MCP）",
+					"settings": "設定"
 				},
 				"admin": {
-					"label": "Administration",
-					"reporting": "Reporting",
-					"reports": "Reports"
+					"label": "管理",
+					"reporting": "報告",
+					"reports": "レポート"
 				}
 			},
 			"datePicker": {
-				"openCalendar": "Open calendar"
+				"openCalendar": "カレンダーを開く"
 			},
 			"adminSettingsSidebar": {
 				"nav": {
-					"general": "General",
-					"users": "User",
-					"allowances": "Allowances",
-					"costUnits": "Cost Centers"
+					"general": "一般的な",
+					"users": "ユーザー",
+					"allowances": "手当",
+					"costUnits": "コストセンター"
 				},
-				"settingsLabel": "Settings"
+				"settingsLabel": "設定"
 			},
 			"themeToggle": {
-				"tooltip": "Toggle Theme"
+				"tooltip": "テーマの切り替え"
+			},
+			"productTour": {
+				"trigger": "ツアー",
+				"skip": "Skip",
+				"muteTips": "Mute tips",
+				"back": "戻る",
+				"next": "次",
+				"done": "わかった"
 			},
 			"preferencesForm": {
-				"notificationsLabel": "Notifications",
-				"notificationsDescription": "Choose which notifications you want to receive",
-				"allLabel": "All notifications",
+				"notificationsLabel": "通知",
+				"notificationsDescription": "受け取りたい通知を選択してください",
+				"allLabel": "すべての通知",
 				"allDescription": "You receive notifications for all changes to your reports.",
 				"statusLabel": "Status changes",
-				"statusDescription": "You receive notifications when the status of your reports changes.",
-				"noneLabel": "No notifications",
-				"noneDescription": "You receive no notifications.",
-				"saveSuccess": "Settings saved successfully",
+				"statusDescription": "レポートのステータスが変化すると通知を受け取ります。",
+				"noneLabel": "通知はありません",
+				"noneDescription": "通知は届きません。",
+				"saveSuccess": "設定が正常に保存されました",
 				"saveError": "Error saving settings",
-				"saveErrorFallback": "An unexpected error occurred"
+				"saveErrorFallback": "予期しないエラーが発生しました"
 			},
 			"adminSettingsForm": {
-				"kilometerRateLabel": "Mileage Allowance",
-				"kilometerRateDescription": "This amount is calculated per kilometer for travel expenses.",
-				"reviewerEmailLabel": "Reviewer Email",
-				"reviewerEmailDescription": "This email address will receive a notification when an expense report is submitted.",
-				"saveSuccess": "Settings saved successfully",
+				"kilometerRateLabel": "マイル手当",
+				"kilometerRateDescription": "この金額は交通費として1キロあたりに計算されます。",
+				"reviewerEmailLabel": "レビュー担当者のメールアドレス",
+				"reviewerEmailDescription": "経費報告書が提出されると、この電子メール アドレスに通知が届きます。",
+				"saveSuccess": "設定が正常に保存されました",
 				"saveError": "Error saving settings",
-				"saveErrorFallback": "An unexpected error occurred"
+				"saveErrorFallback": "予期しないエラーが発生しました"
 			},
 			"dataDisplay": {
-				"layout": "Layout",
-				"layoutCompact": "Compact",
-				"layoutDefault": "Default",
-				"layoutLoose": "Casual",
-				"grouping": "Grouping",
-				"sorting": "Sorting",
-				"columnVisibility": "Column visibility",
-				"noGrouping": "No grouping",
+				"layout": "レイアウト",
+				"layoutCompact": "コンパクト",
+				"layoutDefault": "デフォルト",
+				"layoutLoose": "カジュアル",
+				"grouping": "グループ化",
+				"sorting": "仕分け",
+				"columnVisibility": "列の可視性",
+				"noGrouping": "グループ化なし",
 				"noSorting": "No sorting"
 			},
 			"filterList": {
-				"clearAll": "Clear all filters"
+				"clearAll": "すべてのフィルターをクリア"
 			},
 			"filterMenu": {
-				"ariaLabel": "Filter Options"
+				"ariaLabel": "フィルターオプション"
 			},
 			"filterRegistry": {
-				"search": "Search…",
-				"noResults": "No matches found",
-				"is": "is",
-				"isNot": "is not",
-				"contains": "contains",
-				"containsNot": "does not contain",
-				"removeFilter": "Clear filter",
-				"selectedCount": "{count} selected",
-				"daysAgo": "ago",
-				"daysIn": "in",
+				"search": "検索…",
+				"noResults": "一致するものが見つかりませんでした",
+				"is": "は",
+				"isNot": "ではありません",
+				"contains": "含まれています",
+				"containsNot": "含まれていない",
+				"removeFilter": "クリアフィルター",
+				"selectedCount": "{count} が選択されました",
+				"daysAgo": "前",
+				"daysIn": "で",
 				"days": "{count, plural, one {1 day} other {# days}}"
 			},
 			"dataList": {
-				"unknown": "Unknown"
+				"unknown": "未知"
 			},
 			"expenseForm": {
 				"fields": {
-					"description": "Description",
-					"descriptionPlaceholder": "Catering team event",
-					"descriptionHint": "Expense description or comment",
-					"startDate": "Start Date",
-					"endDate": "End Date",
-					"amount": "Amount"
+					"description": "説明",
+					"descriptionPlaceholder": "ケータリングチームのイベント",
+					"descriptionHint": "経費の説明またはコメント",
+					"startDate": "開始日",
+					"endDate": "終了日",
+					"amount": "額"
 				},
-				"datePlaceholder": "01/01/2026",
-				"createSuccess": "Expense created successfully",
-				"createError": "Error creating expense",
-				"unexpectedError": "An unexpected error occurred",
+				"datePlaceholder": "2026 年 1 月 1 日",
+				"createSuccess": "経費が正常に作成されました",
+				"createError": "経費作成エラー",
+				"unexpectedError": "予期しないエラーが発生しました",
 				"travel": {
-					"fromLabel": "Starting Point",
-					"fromPlaceholder": "Bengaluru",
-					"toLabel": "Endpoint",
-					"toPlaceholder": "Bengaluru",
-					"distanceLabel": "Distance",
-					"distanceHint": "Distance traveled in km",
-					"amountHint": "Automatically calculated: ₹{rate} per kilometer"
+					"fromLabel": "出発点",
+					"fromPlaceholder": "バンガロール",
+					"toLabel": "終点",
+					"toPlaceholder": "バンガロール",
+					"distanceLabel": "距離",
+					"distanceHint": "走行距離 (km)",
+					"amountHint": "自動計算: 1 キロメートルあたり ₹{rate}"
 				},
 				"food": {
-					"durationLabel": "Duration",
-					"durationUnit": "Days",
-					"breakfastLabel": "Breakfast Deduction",
-					"breakfastHint": "Automatically calculated: - ₹{amount} per day",
-					"lunchLabel": "Lunch Deduction",
-					"lunchHint": "Automatically calculated: - ₹{amount} per day",
-					"dinnerLabel": "Dinner Deduction",
-					"dinnerHint": "Automatically calculated: - ₹{amount} per day",
-					"amountHint": "Automatically calculated: ₹{amount} per day - deductions"
+					"durationLabel": "間隔",
+					"durationUnit": "日数",
+					"breakfastLabel": "朝食控除",
+					"breakfastHint": "自動計算: - 1 日あたり ₹{amount}",
+					"lunchLabel": "昼食控除",
+					"lunchHint": "自動計算: - 1 日あたり ₹{amount}",
+					"dinnerLabel": "夕食控除",
+					"dinnerHint": "自動計算: - 1 日あたり ₹{amount}",
+					"amountHint": "自動計算: 1 日あたり ₹{amount} - 控除"
 				},
 				"receipt": {
-					"createSuccess": "Receipt expense created successfully",
-					"createError": "Error creating receipt expense",
-					"attachmentsLabel": "Attachments",
-					"uploadFailedTitle": "Upload failed",
-					"uploadFailedCleanupDescription": "Partially uploaded files could not be cleaned up",
-					"uploadFailedDescription": "Not all files could be uploaded"
+					"createSuccess": "領収書経費が正常に作成されました",
+					"createError": "領収書経費作成エラー",
+					"attachmentsLabel": "添付ファイル",
+					"uploadFailedTitle": "アップロードに失敗しました",
+					"uploadFailedCleanupDescription": "部分的にアップロードされたファイルをクリーンアップできませんでした",
+					"uploadFailedDescription": "すべてのファイルをアップロードできませんでした"
 				}
 			},
 			"billingBanner": {
 				"overSeatLimit": {
-					"title": "Your organization is over its seat limit",
+					"title": "あなたの組織はシート数の制限を超えています",
 					"description": "{used} of {included} included seats are in use. Nothing is blocked — a larger tier brings the subscription back in line with the organization."
 				},
 				"paymentFailing": {
-					"title": "A payment for your organization failed",
-					"description": "ReimburseX keeps working while the payment is retried. Updating the payment method now keeps the subscription from lapsing."
+					"title": "組織への支払いが失敗しました",
+					"description": "ReimburseX は、支払いが再試行されている間も動作し続けます。支払い方法を更新すると、サブスクリプションが失効することがなくなりました。"
 				},
 				"readOnly": {
-					"title": "Your organization's subscription has lapsed",
-					"description": "While the subscription is inactive, no new reports or expenses can be created and no reports can be submitted. Everything already recorded stays readable, exportable and reviewable."
+					"title": "組織のサブスクリプションが期限切れになりました",
+					"description": "サブスクリプションが非アクティブの間は、新しいレポートや経費を作成したり、レポートを送信したりすることはできません。すでに記録されているものはすべて、引き続き読み取り、エクスポート、レビュー可能です。"
 				},
 				"refused": {
-					"title": "Your organization's subscription has lapsed",
-					"description": "New reports and expenses can be created and submitted again once the subscription has been renewed."
+					"title": "組織のサブスクリプションが期限切れになりました",
+					"description": "サブスクリプションが更新されると、新しいレポートと経費を作成して再度送信できます。"
 				},
-				"action": "Manage billing",
+				"action": "請求の管理",
 				"memberHint": "Contact your organization owner to resolve this.",
 				"trial": {
-					"title": "Trial in progress",
+					"title": "トライアル中",
 					"description": "You have {days, plural, one {one day} other {# days}} left of your ReimburseX trial. Add payment details so your organization can keep working afterwards.",
 					"descriptionEnded": "Your trial has ended. Without payment details your organization becomes read-only shortly.",
-					"descriptionNoDate": "You are trying ReimburseX. Add payment details so your organization can keep working after the trial."
+					"descriptionNoDate": "ReimburseX を試しています。トライアル終了後も組織が業務を継続できるように、支払いの詳細を追加します。"
 				}
 			}
 		},
 		"preferences": {
 			"page": {
-				"title": "Settings",
+				"title": "設定",
 				"description": "Manage your personal preferences",
-				"bankingDetailsTitle": "Bank Accounts",
-				"bankingDetailsDescription": "To receive reimbursements, you must set up at least one bank account."
+				"bankingDetailsTitle": "銀行口座",
+				"bankingDetailsDescription": "払い戻しを受け取るには、少なくとも 1 つの銀行口座を設定する必要があります。"
 			},
 			"bankingDetailsList": {
 				"addNew": "Neue Bankverbindung anlegen",
-				"createdAt": "Created on {date} at {time}",
-				"deleteSuccess": "Bank account deleted successfully",
-				"deleteError": "Error deleting bank account",
-				"unexpectedError": "An unexpected error occurred",
-				"deleteDialogTitle": "Delete bank account?",
-				"deleteDialogDescription": "The bank account \"{title}\" will be permanently deleted. This action cannot be undone."
+				"createdAt": "{date}、{time} に作成されました",
+				"deleteSuccess": "銀行口座が正常に削除されました",
+				"deleteError": "銀行口座の削除エラー",
+				"unexpectedError": "予期しないエラーが発生しました",
+				"deleteDialogTitle": "銀行口座を削除しますか?",
+				"deleteDialogDescription": "銀行口座「{title}」は完全に削除されます。この操作は元に戻すことができません。"
 			},
 			"bankingDetailsForm": {
-				"titleLabel": "Title",
-				"titleHint": "Use this title to easily recognize this bank account later.",
-				"ibanLabel": "Account / UPI",
-				"nameLabel": "Name",
-				"nameHint": "Make sure the name matches the account holder name registered with your bank."
+				"titleLabel": "タイトル",
+				"titleHint": "このタイトルを使用すると、後でこの銀行口座を簡単に認識できます。",
+				"ibanLabel": "アカウント/UPI",
+				"nameLabel": "名前",
+				"nameHint": "名前が銀行に登録されている口座名義人と一致していることを確認してください。"
 			},
 			"editBankingDetails": {
 				"dialogTitle": "Edit bank account",
@@ -1416,114 +1426,114 @@
 				"loadError": "Error loading bank account",
 				"updateSuccess": "Bank account updated successfully",
 				"updateError": "Error updating bank account",
-				"unexpectedError": "An unexpected error occurred",
-				"saving": "Saving..."
+				"unexpectedError": "予期しないエラーが発生しました",
+				"saving": "保存中..."
 			},
 			"createBankingDetails": {
-				"dialogTitle": "New Bank Account",
-				"dialogDescription": "Add a new bank account to receive payments.",
-				"createSuccess": "Bank account created successfully",
-				"createError": "Error creating bank account",
-				"unexpectedError": "An unexpected error occurred",
+				"dialogTitle": "新しい銀行口座",
+				"dialogDescription": "支払いを受け取るための新しい銀行口座を追加します。",
+				"createSuccess": "銀行口座が正常に作成されました",
+				"createError": "銀行口座作成エラー",
+				"unexpectedError": "予期しないエラーが発生しました",
 				"creating": "Creating..."
 			}
 		},
 		"adminReports": {
 			"page": {
-				"title": "Admin Dashboard",
-				"description": "Manage your expense reports"
+				"title": "管理者ダッシュボード",
+				"description": "経費レポートを管理する"
 			}
 		},
 		"acceptInvitation": {
 			"title": "Accept invitation",
 			"signOutFailed": "You could not be signed out. Please try again.",
-			"description": "You have been invited to an organization. Confirm to join.",
+			"description": "あなたは組織に招待されました。参加することを確認します。",
 			"acceptButton": "Accept invitation",
-			"acceptError": "The invitation could not be accepted",
-			"unexpectedError": "An unexpected error occurred",
+			"acceptError": "招待は受け入れられませんでした",
+			"unexpectedError": "予期しないエラーが発生しました",
 			"invitedTo": "You have been invited to {organization}.",
 			"wrongAccountTitle": "This invitation belongs to a different address",
 			"wrongAccountBody": "This invitation was sent to {invited}. You are signed in as {current}.",
 			"wrongAccountHint": "Sign in as {invited} to accept it — or ask for a new invitation to {current}.",
-			"switchAccount": "Sign in with a different account",
+			"switchAccount": "別のアカウントでサインインする",
 			"needsVerificationTitle": "Confirm your email address first",
-			"needsVerificationBody": "Before you can accept an invitation, you need to confirm that {email} belongs to you.",
+			"needsVerificationBody": "招待を受け入れる前に、{email} が自分のものであることを確認する必要があります。",
 			"unavailableTitle": "This invitation is no longer valid",
 			"unavailableBody": "It has already been accepted or has expired. Ask your organization for a new invitation."
 		},
 		"noOrg": {
-			"title": "No organization yet",
+			"title": "まだ組織がありません",
 			"subtitle": "Your account ({email}) does not belong to an organization yet.",
-			"invitationsTitle": "Open invitations",
-			"invitationsHint": "Accept an invitation to join that organization.",
-			"openInvitation": "Open invitation",
+			"invitationsTitle": "招待状を開く",
+			"invitationsHint": "その組織に参加するための招待を受け入れます。",
+			"openInvitation": "招待状を開く",
 			"createTitle": "Create your own organization",
 			"createHint": "Create an organization for your initiative. You get 30 days of ReimburseX free, with no payment details.",
-			"nameLabel": "Organization name",
+			"nameLabel": "組織名",
 			"namePlaceholder": "e.g. Robotics Society",
-			"createButton": "Create organization",
-			"createFailed": "The organization could not be created",
-			"needsVerification": "Confirm your email address ({email}) first to create an organization.",
+			"createButton": "組織の作成",
+			"createFailed": "組織を作成できませんでした",
+			"needsVerification": "組織を作成するには、まずメール アドレス ({email}) を確認してください。",
 			"manageOrgs": "Manage organizations",
-			"signOut": "Sign out",
-			"sendVerification": "Send confirmation email",
-			"verificationSent": "We have sent an email to {email}.",
-			"verificationFailed": "The confirmation email could not be sent"
+			"signOut": "サインアウト",
+			"sendVerification": "確認メールを送信する",
+			"verificationSent": "{email} にメールを送信しました。",
+			"verificationFailed": "確認メールを送信できませんでした"
 		},
 		"onboarding": {
-			"signOut": "Sign out",
+			"signOut": "サインアウト",
 			"signOutFailed": "You could not be signed out. Please try again.",
-			"signedInAs": "Signed in as",
+			"signedInAs": "としてサインインしました",
 			"confirmEmail": {
-				"title": "Confirm your email address",
-				"subtitle": "We need to confirm that {email} belongs to you before you can continue.",
-				"sendButton": "Send confirmation email",
+				"title": "メールアドレスを確認してください",
+				"subtitle": "続行する前に、{email} があなたのものであることを確認する必要があります。",
+				"sendButton": "確認メールを送信する",
 				"sent": "A confirmation email to {email} is on its way. If it has not arrived within a few minutes, check your spam folder or ask for another.",
-				"sendFailed": "The confirmation email could not be sent",
-				"afterHint": "Open the link in the email, then return to this page."
+				"sendFailed": "確認メールを送信できませんでした",
+				"afterHint": "メール内のリンクを開いて、このページに戻ります。"
 			},
 			"name": {
 				"title": "What should we call you?",
 				"subtitle": "Your name appears on the reports you submit and in the emails ReimburseX sends about them.",
-				"label": "Full name",
-				"placeholder": "e.g. Alex Braun",
-				"submit": "Continue",
+				"label": "フルネーム",
+				"placeholder": "例えばアレックス・ブラウン",
+				"submit": "続く",
 				"required": "Please enter your name",
-				"saveFailed": "Your name could not be saved"
+				"saveFailed": "あなたの名前は保存できませんでした"
 			},
 			"organization": {
 				"title": "Join an organization",
 				"subtitle": "You have been invited to the following organizations.",
-				"emptyTitle": "Create your organization",
-				"emptySubtitle": "Nothing has invited you yet. Create an organization for your initiative to get started.",
+				"emptyTitle": "組織を作成する",
+				"emptySubtitle": "まだ何も招待されていません。イニシアティブを開始するための組織を作成します。",
 				"join": "Join",
 				"joinFailed": "You could not be added to that organization",
 				"createInstead": "Create organization instead",
 				"or": "Or"
 			},
 			"create": {
-				"title": "Create your organization",
-				"subtitle": "You become its owner. ReimburseX is free for 30 days, with no payment details.",
-				"nameLabel": "Organization name",
+				"title": "組織を作成する",
+				"subtitle": "あなたはその所有者になります。 ReimburseX は 30 日間無料で、支払いの詳細はありません。",
+				"nameLabel": "組織名",
 				"namePlaceholder": "e.g. Robotics Society",
 				"nameRequired": "Please enter a name",
-				"submit": "Create organization",
-				"createFailed": "The organization could not be created",
-				"needsVerification": "Confirm your email address ({email}) first to create an organization.",
+				"submit": "組織の作成",
+				"createFailed": "組織を作成できませんでした",
+				"needsVerification": "組織を作成するには、まずメール アドレス ({email}) を確認してください。",
 				"back": "Back to invitations"
 			},
 			"progress": {
 				"stepOf": "Step {current} of {total}"
 			},
 			"invite": {
-				"title": "Invite your colleagues",
-				"subtitle": "They get an email with a link to {organizationName}. You can also do this later in settings.",
+				"title": "同僚を招待する",
+				"subtitle": "{organizationName} へのリンクが記載された電子メールを受け取ります。これは後から設定で行うこともできます。",
 				"emailPlaceholder": "colleague@university.edu",
-				"emailLabel": "Email address {number}",
+				"emailLabel": "メールアドレス {number}",
 				"addAnother": "Add another address",
-				"submit": "Send invitations",
+				"submit": "招待状を送信する",
 				"skip": "Skip for now",
-				"invalidEmail": "Please enter a valid email address",
+				"invalidEmail": "有効なメールアドレスを入力してください",
 				"inviteFailed": "The invitations could not be sent",
 				"inviteSent": "{count, plural, one {One invitation sent} other {# invitations sent}}"
 			},
@@ -1539,7 +1549,7 @@
 					"export": "Export reports as PDF, including the banking details for the payout"
 				},
 				"footnote": "Every tier includes the same functionality and differs only in the number of members it includes.",
-				"continue": "Continue",
+				"continue": "続く",
 				"subscribe": {
 					"title": "Choose a tier",
 					"subtitle": "You have already used your free trial, so this organization starts read-only. Choose a tier to work in it — until then, everything recorded stays readable.",
@@ -1554,10 +1564,10 @@
 	},
 	"validation": {
 		"report": {
-			"titleRequired": "Please enter a title.",
+			"titleRequired": "タイトルを入力してください。",
 			"costUnitRequired": "Please select a cost center.",
 			"bankingDetailsRequired": "Please select a bank account.",
-			"editTitleRequired": "Title cannot be empty."
+			"editTitleRequired": "タイトルを空にすることはできません。"
 		},
 		"banking": {
 			"invalidIban": "Invalid Account / IFSC or UPI ID"
@@ -1565,13 +1575,13 @@
 		"expense": {
 			"startDateRequired": "Start date is required",
 			"invalidStartDate": "Invalid start date",
-			"endDateRequired": "End date is required",
+			"endDateRequired": "終了日は必須です",
 			"invalidEndDate": "Invalid end date"
 		},
 		"organization": {
 			"nameRequired": "Name is required",
 			"slugRequired": "Slug is required",
-			"slugFormat": "Only lowercase letters, numbers, and \"-\" allowed",
+			"slugFormat": "小文字、数字、および「-」のみを使用できます",
 			"logoInvalid": "Please enter a valid logo URL",
 			"tenantIdInvalid": "Microsoft Tenant ID must be a valid UUID"
 		}
@@ -1588,7 +1598,7 @@
 			"preview": "\"{title}\" from {from}",
 			"greeting": "Hello,",
 			"body": "User <strong>{from}</strong> has submitted a new expense report via ReimburseX. You can review the report <link>here</link>.",
-			"footer": "You received this email because you are registered as a reviewer in ReimburseX. If you are not a reviewer, please ignore this email."
+			"footer": "ReimburseX にレビュアーとして登録されている方にこのメールをお送りしました。査読者ではない場合は、このメールを無視してください。"
 		},
 		"reportSubmitted": {
 			"subject": "Expense report submitted",
@@ -1609,15 +1619,15 @@
 			"preview": "{inviter} invited you to {organization}",
 			"heading": "Invitation to {organization}",
 			"greeting": "Hello,",
-			"body": "<strong>{inviter}</strong> invited you to <strong>{organization}</strong> on ReimburseX.",
+			"body": "<strong>{inviter}</strong> が ReimburseX の <strong>{organization}</strong> に招待しました。",
 			"cta": "Accept invitation",
 			"expiry": "This link expires in 48 hours.",
 			"footer": "You received this email because you were invited to an organization in ReimburseX. If you did not expect this, please ignore this email."
 		},
 		"emailVerification": {
-			"subject": "Confirm your email address",
+			"subject": "メールアドレスを確認してください",
 			"preview": "Confirm your email address for ReimburseX",
-			"heading": "Confirm your email address",
+			"heading": "メールアドレスを確認してください",
 			"greeting": "Hello,",
 			"body": "Please confirm that this email address belongs to you. Until you do, you cannot accept an invitation or create an organization.",
 			"cta": "Confirm email address",
@@ -1625,9 +1635,9 @@
 			"footer": "You are receiving this email because this address was used at ReimburseX. If that was not you, you can ignore this email."
 		},
 		"magicLink": {
-			"subject": "Your sign-in link for ReimburseX",
-			"preview": "Your sign-in link for ReimburseX",
-			"heading": "Sign in to ReimburseX",
+			"subject": "ReimburseX のサインイン リンク",
+			"preview": "ReimburseX のサインイン リンク",
+			"heading": "RemburseX にサインインする",
 			"greeting": "Hello,",
 			"body": "Use the button below to sign in. Opening it also confirms that this email address belongs to you.",
 			"cta": "Sign in",

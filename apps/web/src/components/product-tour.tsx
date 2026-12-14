@@ -9,6 +9,7 @@ import {
 	XIcon,
 } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import {
 	Suspense,
 	useCallback,
@@ -110,6 +111,8 @@ const ROUTE_GUIDES: RouteGuide[] = [
 		steps: [
 			{
 				id: "reports-overview",
+				selector:
+					'[data-slot="reports-list-header"], [data-slot="reports-list"], [data-slot="reports-list-empty"]',
 				title: "Your Expense Reports & Lifecycle",
 				description:
 					"Track every claim from Draft → Pending Approval → Accepted → Paid. Click any row to attach receipts, add mileage, or submit.",
@@ -129,9 +132,17 @@ const ROUTE_GUIDES: RouteGuide[] = [
 		steps: [
 			{
 				id: "prespend-flow",
+				selector: '[data-tour="prespend-form"]',
 				title: "Approve Budget Before Spending",
 				description:
-					"Submit estimated travel or event costs here first. Once an admin approves, click 'Convert to Report' to pre-fill a draft claim—or prompt Claude via request_pre_spend.",
+					"Submit estimated travel or event costs here first. Once an admin approves, click 'Convert to Report' below to pre-fill a draft claim—or prompt Claude via request_pre_spend.",
+			},
+			{
+				id: "prespend-list",
+				selector: '[data-tour="prespend-list"]',
+				title: "Track & Convert Approved Requests",
+				description:
+					"Filter requests by status, approve or reject as an admin, and convert approved budgets directly into draft expense reports.",
 			},
 		],
 	},
@@ -141,6 +152,7 @@ const ROUTE_GUIDES: RouteGuide[] = [
 		steps: [
 			{
 				id: "mcp-oauth",
+				selector: '[data-tour="mcp-connect-actions"]',
 				title: "Zero-Token-Leak OAuth 2.1 & 1-Click Setup",
 				description:
 					"Click 'Add to Cursor (1-Click)' or 'Copy 1-Click Agent Prompt'—your AI opens your default browser to /mcp/authorize so you approve safely without pasting secrets in chat.",
@@ -153,6 +165,7 @@ const ROUTE_GUIDES: RouteGuide[] = [
 		steps: [
 			{
 				id: "admin-review",
+				selector: '[data-slot="admin-reports-grid"]',
 				title: "Audit, Bulk Approve & Settle via UPI QR",
 				description:
 					"Review duplicate warnings and 15-char GSTIN checksums, bulk-approve or reject claims, generate HMAC-signed /r/[token] auditor links, and settle via UPI QR or UTR.",
@@ -165,6 +178,7 @@ const ROUTE_GUIDES: RouteGuide[] = [
 		steps: [
 			{
 				id: "admin-reporting",
+				selector: '[data-slot="reporting-header"]',
 				title: "Tally Prime XML & Zoho/QuickBooks Exports",
 				description:
 					"Filter any date range and export ready-to-import CSVs, Tally Prime XML journal vouchers, or Zoho Books / QuickBooks / Xero journal entries.",
@@ -177,9 +191,10 @@ const ROUTE_GUIDES: RouteGuide[] = [
 		steps: [
 			{
 				id: "user-prefs",
+				selector: '[data-slot="user-settings-language-currency"]',
 				title: "Language & Display Currency",
 				description:
-					"Set your personal interface language (7 languages including Arabic RTL) and your preferred display currency right here.",
+					"Set your personal interface language (7 languages including Arabic RTL) and your preferred display currency—every monetary figure converts live.",
 			},
 		],
 	},
@@ -189,6 +204,7 @@ const ROUTE_GUIDES: RouteGuide[] = [
 		steps: [
 			{
 				id: "org-members",
+				selector: '[data-slot="org-settings-members"]',
 				title: "Manage Roles, Remove Members & Auto-Join",
 				description:
 					"Click the ⋯ action button on any member to promote/demote or remove them from the organization, or configure Domain Auto-Join below.",
@@ -201,6 +217,7 @@ const ROUTE_GUIDES: RouteGuide[] = [
 		steps: [
 			{
 				id: "org-allowances",
+				selector: '[data-tour="org-policy-guardrails"]',
 				title: "Allowances & Automated Guardrails",
 				description:
 					"Configure km mileage rates, meal per-diems, receipt-required thresholds, auto-approval below a limit, Owner sign-off thresholds, and per-category caps.",
@@ -213,6 +230,7 @@ const ROUTE_GUIDES: RouteGuide[] = [
 		steps: [
 			{
 				id: "org-cost-units",
+				selector: 'main, [data-slot="settings-page"]',
 				title: "Cost Centers & Budget Caps",
 				description:
 					"Create Cost Centers and Groups for departments, projects, or clubs, and set spend caps enforced on both web and MCP.",
@@ -225,6 +243,7 @@ const ROUTE_GUIDES: RouteGuide[] = [
 		steps: [
 			{
 				id: "org-developers",
+				selector: '[data-tour="org-dev-apikeys"]',
 				title: "REST API v1 Keys & Signed Webhooks",
 				description:
 					"Generate scoped rx_live_ API keys for Zapier/n8n/ERP sync (GET /api/v1/reports) and configure HMAC-SHA256 outbound webhooks.",
@@ -279,6 +298,7 @@ interface RectBox {
 }
 
 export function ProductTourTriggerButton() {
+	const t = useTranslations("modules.shared.productTour");
 	return (
 		<Button
 			aria-label="Start interactive product tour"
@@ -290,12 +310,13 @@ export function ProductTourTriggerButton() {
 			variant="ghost"
 		>
 			<CompassIcon className="size-4 text-primary" />
-			<span className="hidden sm:inline">Tour</span>
+			<span className="hidden sm:inline">{t("trigger")}</span>
 		</Button>
 	);
 }
 
 function ProductTourInner() {
+	const t = useTranslations("modules.shared.productTour");
 	const pathname = usePathname();
 	const router = useRouter();
 	const searchParams = useSearchParams();
@@ -512,31 +533,59 @@ function ProductTourInner() {
 			className="fixed inset-0 z-[100]"
 			role="dialog"
 		>
-			{/* Click-away backdrop */}
-			<div
-				aria-hidden="true"
-				className={
-					rect
-						? "fixed inset-0 bg-transparent"
-						: "fixed inset-0 bg-black/50 backdrop-blur-[2px]"
-				}
-				onClick={() => finishTour(false)}
-			/>
-
-			{/* Spotlight cutout ring */}
+			{/* 4-Quadrant Backdrop Cutout + Spotlight Highlight Ring */}
 			{rect ? (
+				<>
+					<div
+						aria-hidden="true"
+						className="fixed top-0 right-0 left-0 bg-black/55 backdrop-blur-[1px] transition-all duration-200"
+						onClick={() => finishTour(false)}
+						style={{ height: rect.top }}
+					/>
+					<div
+						aria-hidden="true"
+						className="fixed right-0 bottom-0 left-0 bg-black/55 backdrop-blur-[1px] transition-all duration-200"
+						onClick={() => finishTour(false)}
+						style={{ top: rect.top + rect.height }}
+					/>
+					<div
+						aria-hidden="true"
+						className="fixed left-0 bg-black/55 backdrop-blur-[1px] transition-all duration-200"
+						onClick={() => finishTour(false)}
+						style={{
+							top: rect.top,
+							height: rect.height,
+							width: rect.left,
+						}}
+					/>
+					<div
+						aria-hidden="true"
+						className="fixed right-0 bg-black/55 backdrop-blur-[1px] transition-all duration-200"
+						onClick={() => finishTour(false)}
+						style={{
+							top: rect.top,
+							height: rect.height,
+							left: rect.left + rect.width,
+						}}
+					/>
+					<div
+						aria-hidden="true"
+						className="pointer-events-none fixed rounded-xl ring-2 ring-primary ring-offset-2 ring-offset-background transition-[top,left,width,height] duration-200 ease-out"
+						style={{
+							top: rect.top,
+							left: rect.left,
+							width: rect.width,
+							height: rect.height,
+						}}
+					/>
+				</>
+			) : (
 				<div
 					aria-hidden="true"
-					className="pointer-events-none fixed rounded-xl ring-2 ring-primary transition-[top,left,width,height] duration-200 ease-out"
-					style={{
-						top: rect.top,
-						left: rect.left,
-						width: rect.width,
-						height: rect.height,
-						boxShadow: "0 0 0 9999px rgba(0, 0, 0, 0.52)",
-					}}
+					className="fixed inset-0 bg-black/55 backdrop-blur-[2px]"
+					onClick={() => finishTour(false)}
 				/>
-			) : null}
+			)}
 
 			{/* Popover Card */}
 			<div
@@ -639,14 +688,14 @@ function ProductTourInner() {
 							type="button"
 							variant="ghost"
 						>
-							Skip
+							{t("skip")}
 						</Button>
 						<button
 							className="text-[11px] text-muted-foreground underline-offset-2 hover:text-foreground hover:underline"
 							onClick={() => finishTour(true)}
 							type="button"
 						>
-							Mute tips
+							{t("muteTips")}
 						</button>
 					</div>
 
@@ -660,7 +709,7 @@ function ProductTourInner() {
 								variant="outline"
 							>
 								<ArrowLeftIcon className="size-3.5" />
-								Back
+								{t("back")}
 							</Button>
 						) : null}
 						<Button
@@ -674,7 +723,7 @@ function ProductTourInner() {
 							size="sm"
 							type="button"
 						>
-							{isLast ? "Got it" : "Next"}
+							{isLast ? t("done") : t("next")}
 							{!isLast ? <ArrowRightIcon className="size-3.5" /> : null}
 						</Button>
 					</div>

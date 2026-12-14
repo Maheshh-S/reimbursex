@@ -50,7 +50,7 @@ const sidebarItems = [
 		},
 	},
 	{
-		label: "Pre-Spend",
+		label: t("nav.preSpend"),
 		href: ROUTES.USER_PRE_SPEND(),
 		icon: ClipboardCheckIcon,
 		tourId: "nav-prespend",
@@ -59,7 +59,7 @@ const sidebarItems = [
 		},
 	},
 	{
-		label: "Connect AI (MCP)",
+		label: t("nav.connectAi"),
 		href: ROUTES.MCP(),
 		icon: SparklesIcon,
 		tourId: "nav-mcp",

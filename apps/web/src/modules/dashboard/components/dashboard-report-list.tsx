@@ -6,6 +6,7 @@ import { format } from "date-fns";
 import { ArrowRightIcon } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import { CurrencyAmount } from "@/components/currency-amount";
 import { reportStatusKeys } from "@/lib/i18n-labels";
 import { StatusIcons } from "@/lib/icons";
 import { ROUTES } from "@/lib/routes";
@@ -166,7 +167,9 @@ function ReportList({
 								<td className="p-3 text-muted-foreground text-sm">
 									{format(report.createdAt, "dd.MM.yyyy")}
 								</td>
-								<td className="p-3 text-muted-foreground text-sm">₹{report.sum}</td>
+								<td className="p-3 text-muted-foreground text-sm tabular-nums">
+									<CurrencyAmount amount={Number(report.sum)} />
+								</td>
 								<td className="p-3">
 									<span
 										className={cn(

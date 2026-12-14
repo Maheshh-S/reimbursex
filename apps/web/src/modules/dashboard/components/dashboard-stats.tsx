@@ -19,6 +19,7 @@ import { format, subDays } from "date-fns";
 import { useTranslations } from "next-intl";
 import React from "react";
 import { CartesianGrid, Line, LineChart, XAxis } from "recharts";
+import { CurrencyAmount } from "@/components/currency-amount";
 import { cn } from "@/lib/utils";
 import { api } from "@/trpc/react";
 
@@ -117,8 +118,8 @@ function DashboardChart({ className, ...props }: React.ComponentProps<"div">) {
 				/>
 			</div>
 			<div className="mt-2">
-				<p className="font-medium text-slate-800 text-xl">
-					{total.toFixed(2)} <span className="ml-1">₹</span>
+				<p className="font-medium text-slate-800 text-xl tabular-nums">
+					<CurrencyAmount amount={total} />
 				</p>
 			</div>
 			<ChartContainer className="mt-6 h-48 w-full" config={chartConfig}>

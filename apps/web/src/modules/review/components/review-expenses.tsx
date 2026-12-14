@@ -6,15 +6,12 @@ import { format, isSameDay } from "date-fns";
 import { DownloadIcon, EllipsisIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type React from "react";
+import { CurrencyAmount } from "@/components/currency-amount";
 import { expenseTypeLabel, useExpenseTypeLabel } from "@/lib/i18n-labels";
 import { cn } from "@/lib/utils";
 import type { ReviewExpense, ReviewLoadState } from "./review-types";
 
 const CSV_MIME_TYPE = "text/csv;charset=utf-8";
-const EUR_FORMATTER = new Intl.NumberFormat("en-IN", {
-	currency: "INR",
-	style: "currency",
-});
 
 function escapeCsvValue(value: string | number): string {
 	const stringValue = String(value);
@@ -179,8 +176,8 @@ function ExpensesTable({
 					>
 						{t("total")}
 					</td>
-					<td className="border-t py-3 text-right font-medium text-sm">
-						{EUR_FORMATTER.format(totalAmount)}
+					<td className="border-t py-3 text-right font-medium text-sm tabular-nums">
+						<CurrencyAmount amount={totalAmount} />
 					</td>
 					<td className="rounded-br-md" />
 				</tr>
@@ -217,8 +214,8 @@ function ExpenseRow({
 					)}
 				</span>
 			</td>
-			<td className="py-3 text-right font-medium text-sm text-zinc-800">
-				{EUR_FORMATTER.format(expense.amount)}
+			<td className="py-3 text-right font-medium text-sm text-zinc-800 tabular-nums">
+				<CurrencyAmount amount={expense.amount} />
 			</td>
 			<td className="text-right">
 				<Button size={"icon-sm"} variant={"ghost"}>

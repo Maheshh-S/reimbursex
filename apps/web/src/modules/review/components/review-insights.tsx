@@ -10,13 +10,11 @@ import {
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { useCurrency } from "@/components/currency-provider";
 import { api } from "@/trpc/react";
 
-function formatInr(amount: number): string {
-	return `₹${amount.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-}
-
 export function ReviewInsights({ reportId }: { reportId: string }) {
+	const { formatConverted } = useCurrency();
 	const utils = api.useUtils();
 	const { data: review } = api.report.review.useQuery({ id: reportId });
 	const { data: insights } = api.report.insights.useQuery({ id: reportId });
@@ -91,8 +89,8 @@ export function ReviewInsights({ reportId }: { reportId: string }) {
 									: "text-muted-foreground"
 							}
 						>
-							{formatInr(budget.currentSpend)} / {formatInr(budget.budgetLimit)} (
-							{budget.utilizationPct ?? 0}%)
+							{formatConverted(budget.currentSpend)} /{" "}
+							{formatConverted(budget.budgetLimit)} ({budget.utilizationPct ?? 0}%)
 						</span>
 					</div>
 					<div className="h-2 w-full overflow-hidden rounded-full bg-muted">

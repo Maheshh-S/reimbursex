@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale } from "next-intl";
+import { useCurrency } from "@/components/currency-provider";
 import { formatMoney } from "@/lib/currency";
 
 interface CurrencyAmountProps {
@@ -21,14 +22,15 @@ export function CurrencyAmount({
 	className,
 }: CurrencyAmountProps) {
 	const locale = useLocale();
+	const { preferredCurrency, formatConverted } = useCurrency();
 	const showOriginal =
 		originalCurrency &&
 		originalAmount != null &&
-		originalCurrency.toUpperCase() !== baseCurrency.toUpperCase();
+		originalCurrency.toUpperCase() !== preferredCurrency.toUpperCase();
 
 	return (
 		<span className={className}>
-			<span>{formatMoney(amount, baseCurrency, locale)}</span>
+			<span>{formatConverted(amount, baseCurrency)}</span>
 			{showOriginal ? (
 				<span className="ml-1.5 text-muted-foreground text-xs">
 					({formatMoney(originalAmount, originalCurrency, locale)}

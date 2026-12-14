@@ -97,6 +97,7 @@ export function OrgPolicyGuardrailsCard() {
 	return (
 		<form
 			className="mt-6 space-y-5 rounded-xl border bg-card p-6"
+			data-tour="org-policy-guardrails"
 			onSubmit={handleSave}
 		>
 			<div className="flex items-start justify-between gap-4">

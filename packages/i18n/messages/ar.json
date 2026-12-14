@@ -1240,6 +1240,8 @@
 				"nav": {
 					"dashboard": "Dashboard",
 					"myReports": "My Reports",
+					"preSpend": "Pre-Spend",
+					"connectAi": "Connect AI (MCP)",
 					"settings": "Settings"
 				},
 				"admin": {
@@ -1262,6 +1264,14 @@
 			},
 			"themeToggle": {
 				"tooltip": "Toggle Theme"
+			},
+			"productTour": {
+				"trigger": "Tour",
+				"skip": "Skip",
+				"muteTips": "Mute tips",
+				"back": "Back",
+				"next": "Next",
+				"done": "Got it"
 			},
 			"preferencesForm": {
 				"notificationsLabel": "Notifications",
