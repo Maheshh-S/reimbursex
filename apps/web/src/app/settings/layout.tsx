@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ProductTour } from "@/components/product-tour";
 import { isOrganizationOwnerRole } from "@/lib/organization";
 import { SettingsLayout } from "@/modules/settings";
 import { BillingBanner } from "@/modules/shared";
@@ -43,6 +44,7 @@ export default async function ServerLayout({
 				/>
 			</HydrateClient>
 			{children}
+			<ProductTour />
 		</SettingsLayout>
 	);
 }

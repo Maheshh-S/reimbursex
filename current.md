@@ -178,3 +178,21 @@
   - `bun run typecheck`: Passed.
   - `bun run test`: Passed.
   - `bunx turbo run build --filter=@reimbursex/web...`: Passed cleanly.
+
+---
+
+## Entry 10 — Route-Aware End-to-End Interactive Product Guide (`ProductTour` v2)
+
+- **Why**: Fix broken spotlight positioning, collapsed/hidden sidebar targets, mobile incompatibility, and passive-only steps, and make the guide automatically explain each new route a user visits across both `(app)` and `/settings/*`.
+- **How Implemented**:
+  - **Route-Aware Guide Engine (`apps/web/src/components/product-tour.tsx`)**:
+    - Tracks visited routes in `localStorage` (`reimbursex_seen_routes_v2`) and supports global opt-out (`reimbursex_tour_muted_v2`) plus `?tour=1` and navbar `Tour` replay (`START_TOUR_EVENT`).
+    - Automatically launches contextual guidance whenever a user visits a new route (`/dashboard`, `/reports`, `/pre-spend`, `/mcp`, `/admin/reports`, `/admin/reporting`, `/settings/user/general`, `/settings/org/members`, `/settings/org/allowances`, `/settings/org/cost-units`, `/settings/org/developers`).
+    - Automatically expands the desktop sidebar via `[data-sidebar="trigger"]` if collapsed on a sidebar step, waits via `requestAnimationFrame` + `ResizeObserver` after `scrollIntoView` for pixel-accurate spotlight tracking, measures real popover dimensions (`cardRef`), docks to the **right** of left-sidebar items with directional carets (`◀` / `▲` / `▼`), and includes direct **"Open Feature →"** action buttons.
+    - Made `ProductTourTriggerButton` visible on mobile (`inline-flex` with `hidden sm:inline` label).
+  - **Sidebar & Settings Layout Wiring (`app-sidebar.tsx`, `apps/web/src/app/settings/layout.tsx`)**: Added `nav-reports` and `nav-prespend` `data-tour` anchors and mounted `<ProductTour />` in `/settings/layout.tsx`.
+- **Verification**:
+  - `bun run check`: 9/9 packages passed (`1136 keys across 7 locales`).
+  - `bun run typecheck`: Passed.
+  - `bun run test`: Passed.
+  - `bunx turbo run build --filter=@reimbursex/web...`: Passed cleanly.

@@ -44,7 +44,7 @@ const sidebarItems = [
 		label: t("nav.myReports"),
 		href: ROUTES.USER_REPORTS_LIST(),
 		icon: FileIcon,
-		tourId: undefined,
+		tourId: "nav-reports",
 		active: (pathname: string) => {
 			return pathname.startsWith(ROUTES.USER_REPORTS_LIST());
 		},
@@ -53,7 +53,7 @@ const sidebarItems = [
 		label: "Pre-Spend",
 		href: ROUTES.USER_PRE_SPEND(),
 		icon: ClipboardCheckIcon,
-		tourId: undefined,
+		tourId: "nav-prespend",
 		active: (pathname: string) => {
 			return pathname.startsWith(ROUTES.USER_PRE_SPEND());
 		},
