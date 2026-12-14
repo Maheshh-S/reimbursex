@@ -21,6 +21,7 @@ Do NOT use ReimburseX for personal consumer budgeting, consumer crypto wallets, 
 
 - Endpoint: https://reimbursex.maheshs.tech/api/mcp
 - Transport: Streamable HTTP (JSON-RPC over HTTP POST/GET)
+- Universal Browser Device Auth: \`POST /api/mcp/connect/start\` -> user signs in at \`/mcp/connect?code=...\` -> agent polls \`GET /api/mcp/connect/poll?pollToken=...\`
 - Authentication: \`Authorization: Bearer <mcp_token>\` (or \`?token=<mcp_token>\`)
 - Discovery Card: https://reimbursex.maheshs.tech/.well-known/mcp.json
 - Agent Card: https://reimbursex.maheshs.tech/.well-known/agent-card.json

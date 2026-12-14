@@ -327,6 +327,23 @@ export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedIntNullableFilter<$PrismaModel>
 }
 
+export type EnumMcpConnectStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.McpConnectStatus | Prisma.EnumMcpConnectStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.McpConnectStatus[] | Prisma.ListEnumMcpConnectStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.McpConnectStatus[] | Prisma.ListEnumMcpConnectStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMcpConnectStatusFilter<$PrismaModel> | $Enums.McpConnectStatus
+}
+
+export type EnumMcpConnectStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.McpConnectStatus | Prisma.EnumMcpConnectStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.McpConnectStatus[] | Prisma.ListEnumMcpConnectStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.McpConnectStatus[] | Prisma.ListEnumMcpConnectStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMcpConnectStatusWithAggregatesFilter<$PrismaModel> | $Enums.McpConnectStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMcpConnectStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMcpConnectStatusFilter<$PrismaModel>
+}
+
 export type EnumJoiningRuleTypeFilter<$PrismaModel = never> = {
   equals?: $Enums.JoiningRuleType | Prisma.EnumJoiningRuleTypeFieldRefInput<$PrismaModel>
   in?: $Enums.JoiningRuleType[] | Prisma.ListEnumJoiningRuleTypeFieldRefInput<$PrismaModel>
@@ -865,6 +882,23 @@ export type NestedFloatNullableFilter<$PrismaModel = never> = {
   gt?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   gte?: number | Prisma.FloatFieldRefInput<$PrismaModel>
   not?: Prisma.NestedFloatNullableFilter<$PrismaModel> | number | null
+}
+
+export type NestedEnumMcpConnectStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.McpConnectStatus | Prisma.EnumMcpConnectStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.McpConnectStatus[] | Prisma.ListEnumMcpConnectStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.McpConnectStatus[] | Prisma.ListEnumMcpConnectStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMcpConnectStatusFilter<$PrismaModel> | $Enums.McpConnectStatus
+}
+
+export type NestedEnumMcpConnectStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.McpConnectStatus | Prisma.EnumMcpConnectStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.McpConnectStatus[] | Prisma.ListEnumMcpConnectStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.McpConnectStatus[] | Prisma.ListEnumMcpConnectStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMcpConnectStatusWithAggregatesFilter<$PrismaModel> | $Enums.McpConnectStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMcpConnectStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMcpConnectStatusFilter<$PrismaModel>
 }
 
 export type NestedEnumJoiningRuleTypeFilter<$PrismaModel = never> = {

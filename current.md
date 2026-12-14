@@ -218,3 +218,26 @@
   - `bun run test`: Passed.
   - `bunx turbo run build --filter=@reimbursex/web...`: Passed cleanly.
   - Committed locally (not pushed, per user instruction).
+
+---
+
+## Entry 12 — Universal Browser Device-Authorization MCP Flow & Demo Workspace Feature Seeding
+
+- **Why**:
+  1. Replace the Cursor-only `cursor://` deeplink on `/mcp` with an agent-agnostic **Universal Browser Device-Authorization** flow so any AI agent (Claude, Cursor, ChatGPT, Antigravity, or CLI) can initiate pairing, send the user to their browser to sign in and approve workspace access, and receive an encrypted one-time HMAC-SHA256 bearer token without exposing secrets in chat.
+  2. Populate all 5 organizations owned by `demo@maheshs.site` with non-empty Pre-Spend requests, Policy Guardrails v2 settings, sample Developer API keys & webhooks, and a USD→INR foreign-currency expense.
+- **How Implemented**:
+  - **Prisma Pairing Model (`packages/db/prisma/schema/developer.prisma`)**: Added `McpConnectStatus` (`PENDING`, `AUTHORIZED`, `CONSUMED`) and `McpConnectSession` (`pairCode`, `pollTokenHash`, `userId`, `organizationId`, `encryptedToken`, `expiresAt`). Pushed schema to Neon and regenerated Prisma Client 7.8.0.
+  - **Device-Auth API & Browser Consent (`apps/web/src/app/api/mcp/connect/start/route.ts`, `approve/route.ts`, `poll/route.ts`, `apps/web/src/app/mcp/connect/page.tsx`, `consent-client.tsx`)**:
+    - `POST /api/mcp/connect/start`: Rate-limited via Upstash Redis (`checkMcpRateLimit`), cleans expired sessions, issues `RX-XXXX-XXXX` `pairCode` + SHA-256-hashed `pollToken` (5-min TTL) and returns `connectUrl` and `pollUrl`.
+    - `/mcp/connect`: Server-rendered consent page with session check, workspace selector, and `McpConnectConsentClient` approval action.
+    - `POST /api/mcp/connect/approve`: Verifies Better Auth session and org membership, mints `createMcpToken()`, encrypts it with AES-256-GCM (`@/lib/banking/cryptic`), and marks the session `AUTHORIZED`.
+    - `GET /api/mcp/connect/poll`: Atomically claims `AUTHORIZED -> CONSUMED` via `updateMany`, decrypts the token once, and returns `{ status: "authorized", endpoint, accessToken, organizationName }`.
+  - **MCP UI & Docs (`apps/web/src/modules/mcp/components/mcp-connect-view.tsx`, `apps/web/src/app/docs/page.tsx`, `apps/web/src/app/llms.txt/route.ts`)**: Removed `cursorDeepLink`, updated the 1-click prompt to use `/api/mcp/connect/start` → `/mcp/connect` → `/api/mcp/connect/poll`, and documented the flow in `/docs` and `/llms.txt`.
+  - **Demo Feature Seeding (`packages/db/prisma/seed-demo-features.ts`)**: Idempotently seeded all 5 `demo@maheshs.site` organizations (`vistara-club`, `reimbursex-india`, `vistara-vviet`, `gravviety-vviet`, `gdgoc-vviet`) with Policy Guardrails v2 (`Settings`), 3 `PreSpendRequest` rows (`PENDING`, `APPROVED`, `CONVERTED`), sample `OrgApiKey` + `OrgWebhookEndpoint`, and a `$49.00 USD` (`₹4,140.50` @ `84.50`) expense.
+- **Verification**:
+  - `bun run check`: 9/9 tasks passed (Biome + i18n parity 1144 keys across 7 locales).
+  - `bun run typecheck`: 15/15 tasks passed.
+  - `bun run test`: Passed.
+  - `bunx turbo run build --filter=@reimbursex/web...`: 7/7 tasks passed cleanly.
+  - Committed locally (not pushed, per user instruction).

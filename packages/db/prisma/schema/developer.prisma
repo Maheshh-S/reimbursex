@@ -1,4 +1,4 @@
-// Phase 6: Public Developer Platform — Org API Keys & Outbound Webhooks v2
+// Phase 6: Public Developer Platform — Org API Keys, Outbound Webhooks v2 & MCP Pairing
 
 model OrgApiKey {
   id             String       @id @default(cuid())
@@ -32,4 +32,25 @@ model OrgWebhookEndpoint {
 
   @@index([organizationId, active])
   @@map("org_webhook_endpoint")
+}
+
+enum McpConnectStatus {
+  PENDING
+  AUTHORIZED
+  CONSUMED
+}
+
+model McpConnectSession {
+  id             String           @id @default(cuid())
+  pairCode       String           @unique
+  pollTokenHash  String           @unique
+  status         McpConnectStatus @default(PENDING)
+  userId         String?
+  organizationId String?
+  encryptedToken String?
+  expiresAt      DateTime
+  createdAt      DateTime         @default(now())
+
+  @@index([expiresAt])
+  @@map("mcp_connect_session")
 }

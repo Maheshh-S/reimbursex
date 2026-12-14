@@ -83,6 +83,11 @@ export type OrgApiKey = Prisma.OrgApiKeyModel
  */
 export type OrgWebhookEndpoint = Prisma.OrgWebhookEndpointModel
 /**
+ * Model McpConnectSession
+ * 
+ */
+export type McpConnectSession = Prisma.McpConnectSessionModel
+/**
  * Model JoiningRule
  * 
  */

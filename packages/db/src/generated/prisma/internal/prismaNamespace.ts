@@ -397,6 +397,7 @@ export const ModelName = {
   CostUnit: 'CostUnit',
   OrgApiKey: 'OrgApiKey',
   OrgWebhookEndpoint: 'OrgWebhookEndpoint',
+  McpConnectSession: 'McpConnectSession',
   JoiningRule: 'JoiningRule',
   LegalAcceptance: 'LegalAcceptance',
   Organization: 'Organization',
@@ -425,7 +426,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "auditEvent" | "user" | "session" | "account" | "verification" | "bankingDetails" | "reportBankingSnapshot" | "subscription" | "processedStripeEvent" | "costUnitGroup" | "costUnit" | "orgApiKey" | "orgWebhookEndpoint" | "joiningRule" | "legalAcceptance" | "organization" | "member" | "invitation" | "preSpendRequest" | "report" | "expense" | "travelExpenseDetail" | "foodExpenseDetail" | "attachment" | "settings" | "preferences"
+    modelProps: "auditEvent" | "user" | "session" | "account" | "verification" | "bankingDetails" | "reportBankingSnapshot" | "subscription" | "processedStripeEvent" | "costUnitGroup" | "costUnit" | "orgApiKey" | "orgWebhookEndpoint" | "mcpConnectSession" | "joiningRule" | "legalAcceptance" | "organization" | "member" | "invitation" | "preSpendRequest" | "report" | "expense" | "travelExpenseDetail" | "foodExpenseDetail" | "attachment" | "settings" | "preferences"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1388,6 +1389,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.OrgWebhookEndpointCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.OrgWebhookEndpointCountAggregateOutputType> | number
+        }
+      }
+    }
+    McpConnectSession: {
+      payload: Prisma.$McpConnectSessionPayload<ExtArgs>
+      fields: Prisma.McpConnectSessionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.McpConnectSessionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpConnectSessionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.McpConnectSessionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpConnectSessionPayload>
+        }
+        findFirst: {
+          args: Prisma.McpConnectSessionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpConnectSessionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.McpConnectSessionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpConnectSessionPayload>
+        }
+        findMany: {
+          args: Prisma.McpConnectSessionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpConnectSessionPayload>[]
+        }
+        create: {
+          args: Prisma.McpConnectSessionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpConnectSessionPayload>
+        }
+        createMany: {
+          args: Prisma.McpConnectSessionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.McpConnectSessionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpConnectSessionPayload>[]
+        }
+        delete: {
+          args: Prisma.McpConnectSessionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpConnectSessionPayload>
+        }
+        update: {
+          args: Prisma.McpConnectSessionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpConnectSessionPayload>
+        }
+        deleteMany: {
+          args: Prisma.McpConnectSessionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.McpConnectSessionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.McpConnectSessionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpConnectSessionPayload>[]
+        }
+        upsert: {
+          args: Prisma.McpConnectSessionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$McpConnectSessionPayload>
+        }
+        aggregate: {
+          args: Prisma.McpConnectSessionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateMcpConnectSession>
+        }
+        groupBy: {
+          args: Prisma.McpConnectSessionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.McpConnectSessionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.McpConnectSessionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.McpConnectSessionCountAggregateOutputType> | number
         }
       }
     }
@@ -2586,6 +2661,21 @@ export const OrgWebhookEndpointScalarFieldEnum = {
 export type OrgWebhookEndpointScalarFieldEnum = (typeof OrgWebhookEndpointScalarFieldEnum)[keyof typeof OrgWebhookEndpointScalarFieldEnum]
 
 
+export const McpConnectSessionScalarFieldEnum = {
+  id: 'id',
+  pairCode: 'pairCode',
+  pollTokenHash: 'pollTokenHash',
+  status: 'status',
+  userId: 'userId',
+  organizationId: 'organizationId',
+  encryptedToken: 'encryptedToken',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type McpConnectSessionScalarFieldEnum = (typeof McpConnectSessionScalarFieldEnum)[keyof typeof McpConnectSessionScalarFieldEnum]
+
+
 export const JoiningRuleScalarFieldEnum = {
   id: 'id',
   organizationId: 'organizationId',
@@ -2943,6 +3033,20 @@ export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaMo
 
 
 /**
+ * Reference to a field of type 'McpConnectStatus'
+ */
+export type EnumMcpConnectStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'McpConnectStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'McpConnectStatus[]'
+ */
+export type ListEnumMcpConnectStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'McpConnectStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'JoiningRuleType'
  */
 export type EnumJoiningRuleTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'JoiningRuleType'>
@@ -3204,6 +3308,7 @@ export type GlobalOmitConfig = {
   costUnit?: Prisma.CostUnitOmit
   orgApiKey?: Prisma.OrgApiKeyOmit
   orgWebhookEndpoint?: Prisma.OrgWebhookEndpointOmit
+  mcpConnectSession?: Prisma.McpConnectSessionOmit
   joiningRule?: Prisma.JoiningRuleOmit
   legalAcceptance?: Prisma.LegalAcceptanceOmit
   organization?: Prisma.OrganizationOmit

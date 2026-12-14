@@ -276,16 +276,12 @@ export function McpConnectView({
 		2,
 	);
 
-	const cursorConfigJson = JSON.stringify({
-		url: endpointUrl,
-	});
-	const cursorDeepLink = `cursor://anysphere.cursor-deeplink/mcp/install?name=reimbursex&config=${encodeURIComponent(
-		typeof window !== "undefined"
-			? window.btoa(cursorConfigJson)
-			: Buffer.from(cursorConfigJson).toString("base64"),
-	)}`;
-
-	const universalSetupPrompt = `Connect to the ReimburseX MCP server at ${endpointUrl} using OAuth 2.1 browser authorization (when prompted, open my default browser to authorize access to "${organizationName}" — do not ask me for secret tokens in chat). Once connected, run list_cost_centers to verify my active workspace.`;
+	const appOrigin = endpointUrl.replace(/\/api\/mcp$/, "");
+	const universalSetupPrompt = `Connect to my ReimburseX workspace ("${organizationName}") via MCP without asking me for secret tokens in chat:
+1. Run: POST ${appOrigin}/api/mcp/connect/start (no auth needed) to get { connectUrl, pollUrl }.
+2. Show me connectUrl (or open it in my default browser) so I can sign in and click "Authorize & Connect AI Agent".
+3. Poll GET pollUrl every 2 seconds until { status: "authorized", endpoint, accessToken } is returned.
+4. Register the Streamable HTTP MCP server at endpoint with header "Authorization: Bearer <accessToken>", then call list_cost_centers to verify my workspace.`;
 
 	async function testMcpConnection() {
 		setTesting(true);
@@ -368,25 +364,17 @@ export function McpConnectView({
 							data-tour="mcp-connect-actions"
 						>
 							<div className="flex flex-wrap gap-2">
-								<a
-									className="inline-flex h-8 items-center gap-1.5 rounded-md border bg-background px-3 font-medium text-xs hover:bg-muted"
-									href={cursorDeepLink}
-								>
-									<ExternalLinkIcon className="size-3.5" />
-									Add to Cursor (1-Click)
-								</a>
 								<Button
 									disableAnimation
 									onClick={async () => {
 										await navigator.clipboard.writeText(universalSetupPrompt);
-										toast.success("1-Click AI Agent Setup Prompt copied!");
+										toast.success("1-Click Universal AI Agent Prompt copied!");
 									}}
 									size="sm"
 									type="button"
-									variant="outline"
 								>
 									<CopyIcon className="size-3.5" />
-									Copy 1-Click Agent Prompt
+									Copy 1-Click AI Agent Prompt
 								</Button>
 								<Button
 									disabled={testing}

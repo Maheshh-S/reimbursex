@@ -41,6 +41,15 @@ export const CostUnitColor = {
 export type CostUnitColor = (typeof CostUnitColor)[keyof typeof CostUnitColor]
 
 
+export const McpConnectStatus = {
+  PENDING: 'PENDING',
+  AUTHORIZED: 'AUTHORIZED',
+  CONSUMED: 'CONSUMED'
+} as const
+
+export type McpConnectStatus = (typeof McpConnectStatus)[keyof typeof McpConnectStatus]
+
+
 export const JoiningRuleType = {
   MS_TENANT: 'MS_TENANT',
   EMAIL_DOMAIN: 'EMAIL_DOMAIN',

@@ -105,6 +105,16 @@ export default function DocsPage() {
 							</a>
 						</li>
 						<li>
+							<strong className="text-foreground">
+								Universal Browser Device Auth (Recommended for Agents):
+							</strong>{" "}
+							<code className="font-mono text-xs">POST /api/mcp/connect/start</code> →
+							user signs in at{" "}
+							<code className="font-mono text-xs">/mcp/connect?code=...</code> → agent
+							polls{" "}
+							<code className="font-mono text-xs">GET /api/mcp/connect/poll</code>
+						</li>
+						<li>
 							<strong className="text-foreground">OAuth 2.1 Discovery:</strong>{" "}
 							<a className="underline" href="/.well-known/oauth-protected-resource">
 								/.well-known/oauth-protected-resource

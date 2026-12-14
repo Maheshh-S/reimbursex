@@ -64,6 +64,7 @@ export const ModelName = {
   CostUnit: 'CostUnit',
   OrgApiKey: 'OrgApiKey',
   OrgWebhookEndpoint: 'OrgWebhookEndpoint',
+  McpConnectSession: 'McpConnectSession',
   JoiningRule: 'JoiningRule',
   LegalAcceptance: 'LegalAcceptance',
   Organization: 'Organization',
@@ -287,6 +288,21 @@ export const OrgWebhookEndpointScalarFieldEnum = {
 } as const
 
 export type OrgWebhookEndpointScalarFieldEnum = (typeof OrgWebhookEndpointScalarFieldEnum)[keyof typeof OrgWebhookEndpointScalarFieldEnum]
+
+
+export const McpConnectSessionScalarFieldEnum = {
+  id: 'id',
+  pairCode: 'pairCode',
+  pollTokenHash: 'pollTokenHash',
+  status: 'status',
+  userId: 'userId',
+  organizationId: 'organizationId',
+  encryptedToken: 'encryptedToken',
+  expiresAt: 'expiresAt',
+  createdAt: 'createdAt'
+} as const
+
+export type McpConnectSessionScalarFieldEnum = (typeof McpConnectSessionScalarFieldEnum)[keyof typeof McpConnectSessionScalarFieldEnum]
 
 
 export const JoiningRuleScalarFieldEnum = {
